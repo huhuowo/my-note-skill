@@ -5,7 +5,7 @@ description: >-
   and motion graphics (HTML/CSS/JS, HyperFrames, Remotion, or AE/PR/Blender handoff),
   selecting models and harnesses for animation tasks, syncing motion pacing with SRT
   subtitles and sound effects, or distilling human aesthetic corrections into reusable
-  animation rules.
+  animation rules. Also use for time-bounded video analysis and procedural 3D animation reviews.
 ---
 
 > 公开发布脱敏版（已去除本地私有路径与内部协作信息）
@@ -21,6 +21,13 @@ $$\text{Agent} = \text{Model} + \text{Harness}$$
 决定 AI 代码动画成片上限的三根支柱：**① 模型审美理解力（省心度）**、**② 人类审美介入（打破语料平均化）**、**③ Harness（渲染环境选型 + Skill 书架飞轮）**。
 
 ---
+
+## 先看交付目标，再选制作方式
+
+<!-- 协作 Agent -->
+- **解释已有演示**。锁定用户指定的时间区间。能读视频时直接核看，只有图像和音频入口时先按时间戳抽帧、单独听音轨。比如 30 秒先每秒取两帧定位，再对碰撞、切镜、文字闪现处加密或逐帧检查。抽样可能漏掉短事件。截到单张图时只描述静态信息，字幕先对原声。分开写画面所见、作者自述、实现推断和源码复验结果。
+- **制作写实三维镜头**。先用简模验证轮廓、关节、重心、碰撞时刻与机位，再做材质和特效。例如鲸跃先看侧面轮廓和胸鳍转轴，再检查浪面遮挡、飞沫抛落、白沫消散，最后核对落水声。频谱海面与粒子能合成可信的水花，单凭视觉效果不能确认模拟算法。
+- **选择工作窗口**。连续改镜头时，让能直接看到用户反馈、原帧和渲染结果的执行者负责该段。多人协作先锁定帧率、时间基准、音轨和写入范围，再按镜头分派。交接带上基线帧、失败时间码、复现命令和验收条件。下文历史机型、速度和额度仅供回顾，新项目先用代表镜头实测。
 
 ## 一、模型选型：区分「实现力」与「审美理解力」
 
@@ -95,9 +102,9 @@ AI 生成第 1 版片段
 
 ---
 
-## 五、音频与节奏同步规范（绕过 LLM 听觉盲区）
+## 五、音频与节奏同步规范
 
-纯文本/代码向 LLM 无法直接「听」见音频节奏，必须把听觉信息转译为文本/时间轴结构：
+先确认当前会话能否接收音频。能听时用原声检查重音、停顿与转场，无法听取时注明限制，用波形和时间戳辅助定位。制作时将关键事件写入可复现的时间轴。
 
 1. **口播节奏 → 强制先做 SRT 字幕**：
    - 先完成配音并由人工校好节奏，导出精确时间戳的 `.srt` 字幕。
