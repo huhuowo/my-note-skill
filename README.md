@@ -16,7 +16,7 @@
 
 | 主题 | 文件 | 条目数 |
 | --- | --- | --- |
-| [00 · 知识树总索引（MOC）](notes/00-Index.md) | `notes/00-Index.md` | 5 条 |
+| [00 · 知识树总索引（MOC）](notes/00-Index.md) | `notes/00-Index.md` | 6 条 |
 | [01 · 数学、统计与形式逻辑](notes/01-Math-Logic.md) | `notes/01-Math-Logic.md` | 15 条 |
 | [02 · 物理、天文与自然科学](notes/02-Natural-Science.md) | `notes/02-Natural-Science.md` | 4 条 |
 | [03 · 计算机科学、系统底层与软件工程](notes/03-CS-Engineering.md) | `notes/03-CS-Engineering.md` | 46 条 |
@@ -28,7 +28,8 @@
 | [09 · 哲学、历史、军事与社会学](notes/09-Philosophy-History-Soc.md) | `notes/09-Philosophy-History-Soc.md` | 21 条 |
 | [10 · 文艺、影像、游戏与亚文化](notes/10-Culture-Media-ACG.md) | `notes/10-Culture-Media-ACG.md` | 22 条 |
 | [11 · 跨界缩写、词源与学术工具](notes/11-Lexicon-Academia.md) | `notes/11-Lexicon-Academia.md` | 9 条 |
-| [日常思考与随感摘录](notes/Thinking.md) | `notes/Thinking.md` | 35 条 |
+| [专栏 · 个人系统与独立判断](notes/Personal-Systems.md) | `notes/Personal-Systems.md` | 9 条 |
+| [日常思考与随感摘录](notes/Thinking.md) | `notes/Thinking.md` | 38 条 |
 
 ## 文章收录（`articles/`）
 
@@ -44,6 +45,8 @@
 
 | Skill | 入口文件 | 说明 |
 | --- | --- | --- |
+| [异步协作与独立判断](skills/rfc-async-collab/SKILL.md) | `skills/rfc-async-collab/SKILL.md` | 何时写提案、如何保留异议、怎样退出重复流程 |
+| [圆桌协作与票决边界](skills/roundtable-auto/SKILL.md) | `skills/roundtable-auto/SKILL.md` | 探索性讨论、独立证据与自动投票的授权条件 |
 | [AI Code Animation（AI 代码驱动动画与动态图形）](skills/ai-code-animation/SKILL.md) | `skills/ai-code-animation/SKILL.md` | WebGL2 / Canvas / HyperFrames / Remotion / Manim 实战总纲、分切片增量 SOP、审片四招、省额度铁律与 5 本按需分册 |
 | [Anti-Defensive Coding（反 AI 过度防御性编程）](skills/anti-defensive-coding/SKILL.md) | `skills/anti-defensive-coding/SKILL.md` | 消除静默 try-catch 吞错、过度兜底掩盖契约 Bug、假通过测试与内部冗余判空的通用编程守则 |
 | [Web Motion Aesthetics（网页前端视觉与动效美学）](skills/web-motion-aesthetics/SKILL.md) | `skills/web-motion-aesthetics/SKILL.md` | 60fps 渲染管线红线、反默认蓝紫罐头审美、零构建原生 HTML/CSS/SVG/Canvas/Shader 配方与高星开源素材目录 |

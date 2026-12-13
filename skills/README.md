@@ -6,6 +6,8 @@
 
 | Skill | 入口文件 | 说明 |
 | --- | --- | --- |
+| [异步协作与独立判断](rfc-async-collab/SKILL.md) | `skills/rfc-async-collab/SKILL.md` | 何时写提案、如何保留异议、怎样退出重复流程 |
+| [圆桌协作与票决边界](roundtable-auto/SKILL.md) | `skills/roundtable-auto/SKILL.md` | 探索性讨论、独立证据与自动投票的授权条件 |
 | [AI Code Animation（AI 代码驱动动画与动态图形）](ai-code-animation/SKILL.md) | `skills/ai-code-animation/SKILL.md` | WebGL2 / Canvas / HyperFrames / Remotion / Manim 实战总纲、分切片增量 SOP、审片四招、省额度铁律与 5 本按需分册 |
 | [Anti-Defensive Coding（反 AI 过度防御性编程）](anti-defensive-coding/SKILL.md) | `skills/anti-defensive-coding/SKILL.md` | 消除静默 try-catch 吞错、过度兜底掩盖契约 Bug、假通过测试与内部冗余判空的通用编程守则 |
 | [Web Motion Aesthetics（网页前端视觉与动效美学）](web-motion-aesthetics/SKILL.md) | `skills/web-motion-aesthetics/SKILL.md` | 60fps 渲染管线红线、反默认蓝紫罐头审美、零构建原生 HTML/CSS/SVG/Canvas/Shader 配方与高星开源素材目录 |
