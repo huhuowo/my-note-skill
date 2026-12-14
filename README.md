@@ -17,19 +17,18 @@
 | 主题 | 文件 | 条目数 |
 | --- | --- | --- |
 | [00 · 知识树总索引（MOC）](notes/00-Index.md) | `notes/00-Index.md` | 6 条 |
-| [01 · 数学、统计与形式逻辑](notes/01-Math-Logic.md) | `notes/01-Math-Logic.md` | 15 条 |
-| [02 · 物理、天文与自然科学](notes/02-Natural-Science.md) | `notes/02-Natural-Science.md` | 4 条 |
-| [03 · 计算机科学、系统底层与软件工程](notes/03-CS-Engineering.md) | `notes/03-CS-Engineering.md` | 46 条 |
-| [04 · 网络安全、AI 安全与数字法务](notes/04-CyberSecurity.md) | `notes/04-CyberSecurity.md` | 15 条 |
-| [05 · 人工智能原理、深度学习与强化学习](notes/05-AI-Foundations.md) | `notes/05-AI-Foundations.md` | 28 条 |
-| [06 · AI Agent 工程与多智能体协作](notes/06-AI-Agent-Systems.md) | `notes/06-AI-Agent-Systems.md` | 20 条 |
-| [07 · 经济学、博弈论与金融商业](notes/07-Econ-Finance-Game.md) | `notes/07-Econ-Finance-Game.md` | 37 条 |
-| [08 · 心理学、认知科学与沟通方法](notes/08-Psychology-Cognition.md) | `notes/08-Psychology-Cognition.md` | 27 条 |
-| [09 · 哲学、历史、军事与社会学](notes/09-Philosophy-History-Soc.md) | `notes/09-Philosophy-History-Soc.md` | 21 条 |
-| [10 · 文艺、影像、游戏与亚文化](notes/10-Culture-Media-ACG.md) | `notes/10-Culture-Media-ACG.md` | 22 条 |
-| [11 · 跨界缩写、词源与学术工具](notes/11-Lexicon-Academia.md) | `notes/11-Lexicon-Academia.md` | 9 条 |
+| [01 · 数学、统计与形式逻辑](notes/01-Math-Logic.md) | `notes/01-Math-Logic.md` | 24 条 |
+| [02 · 物理、天文与自然科学](notes/02-Natural-Science.md) | `notes/02-Natural-Science.md` | 7 条 |
+| [03 · 计算机科学、系统底层与软件工程](notes/03-CS-Engineering.md) | `notes/03-CS-Engineering.md` | 79 条 |
+| [04 · 网络安全、AI 安全与数字法务](notes/04-CyberSecurity.md) | `notes/04-CyberSecurity.md` | 22 条 |
+| [05 · 人工智能原理、深度学习与强化学习](notes/05-AI-Foundations.md) | `notes/05-AI-Foundations.md` | 46 条 |
+| [06 · AI Agent 工程与多智能体协作](notes/06-AI-Agent-Systems.md) | `notes/06-AI-Agent-Systems.md` | 30 条 |
+| [07 · 经济学、博弈论与金融商业](notes/07-Econ-Finance-Game.md) | `notes/07-Econ-Finance-Game.md` | 45 条 |
+| [08 · 心理学、认知科学与沟通方法](notes/08-Psychology-Cognition.md) | `notes/08-Psychology-Cognition.md` | 32 条 |
+| [09 · 哲学、历史、军事与社会学](notes/09-Philosophy-History-Soc.md) | `notes/09-Philosophy-History-Soc.md` | 28 条 |
+| [10 · 文艺、影像与流行文化](notes/10-Culture-Media.md) | `notes/10-Culture-Media.md` | 43 条 |
 | [专栏 · 个人系统与独立判断](notes/Personal-Systems.md) | `notes/Personal-Systems.md` | 9 条 |
-| [日常思考与随感摘录](notes/Thinking.md) | `notes/Thinking.md` | 38 条 |
+| [日常思考与随感摘录](notes/Thinking.md) | `notes/Thinking.md` | 43 条 |
 
 ## 文章收录（`articles/`）
 
@@ -37,7 +36,7 @@
 
 | 文章 | 文件 | 章节数 |
 | --- | --- | --- |
-| [《苦涩的教训》（The Bitter Lesson）原文翻译与解析](articles/The-Bitter-Lesson.md) | `articles/The-Bitter-Lesson.md` | 8 节 |
+| [《苦涩的教训》（The Bitter Lesson）原文翻译与解析](articles/The-Bitter-Lesson.md) | `articles/The-Bitter-Lesson.md` | 9 节 |
 
 ## Agent Skills（脱敏公开发布版）
 

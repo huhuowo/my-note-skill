@@ -2,7 +2,8 @@
 name: web-motion-aesthetics
 description: >-
   Use this skill when designing, building, or upgrading interactive HTML/CSS/JS
-  web pages, dashboards, lounges, documentation portals, or learning apps.
+  web pages, dashboards, lounges, documentation portals, learning apps, or walkable Three.js scenes.
+  Covers world scale, lighting, materials, atmosphere, streaming and frame time.
   Provides web visual aesthetics rules, 60fps rendering pipeline guardrails,
   anti-defensive-mediocrity design principles, curated high-star GitHub motion
   assets, and zero-build vanilla HTML/CSS/SVG/Canvas/Shader recipes.
@@ -17,7 +18,7 @@ description: >-
 
 ---
 
-## 一、先定场景：两档网页的视觉与动效尺度
+## 一、先定场景：网页用途与动效尺度
 
 动手写第一行 CSS 之前，先给页面定性——**绝不拿展示页的炫技去毁掉工作台的阅读体验**：
 
@@ -25,6 +26,9 @@ description: >-
 | :--- | :--- | :--- | :--- | :--- |
 | **A 档：高频工作台 / 长阅读** | AI 圆桌厅堂、小课堂教程、排障工具台 | **克制静态质感**（低饱和纸纹噪点、极柔和弥散光斑、清晰明暗层级与轻毛玻璃） | **动效即信息**：只用微交互传递状态（AI 思考流光边框、新消息 FLIP 平滑滑入、可折叠区块平滑展开） | 禁常驻全屏高帧率流体/3D 背景抢读字视线；禁无意义的持续跳动元素 |
 | **B 档：沉浸展示页 / 入口厅** | 个人主页、作品展厅、产品落地页、专题封面 | **高辨识度氛围层**（极光/星云 Shader、粒子连线、非对称 Bento 构图、大字号排版反差） | **动效即叙事**：入场交错编排、鼠标聚光灯/微倾反馈、滚动叙事与空间景深 | 禁为堆特效导致首屏卡顿或风扇起飞；必须提供降级与休眠机制 |
+| **可步行三维场景** | 建筑漫游、环境叙事、可探索空间 | 用视点、光源、表面与空气组织近中远景 | 行走、侧看、跨过门槛与回望都能解释空间关系 | 单张截图不足以判断可走范围和实时开销 |
+
+当空间本身是体验主体时，读[可步行网页场景分册](references/walkable-scenes.md)。用同机位单项开关、恢复帧和室内外往返检查真实感。下文 CSS 合成层建议适用于界面，三维画布另测每帧绘制、纹理、光照与暂停。
 
 ---
 
