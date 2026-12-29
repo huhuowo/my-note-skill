@@ -11,24 +11,28 @@
 | 主题 | 文件 | 条目数 |
 | --- | --- | --- |
 | [00 · 知识树总索引（MOC）](notes/00-Index.md) | `notes/00-Index.md` | 6 条 |
-| [01 · 数学、统计与形式逻辑](notes/01-Math-Logic.md) | `notes/01-Math-Logic.md` | 27 条 |
+| [01 · 数学、统计与形式逻辑](notes/01-Math-Logic.md) | `notes/01-Math-Logic.md` | 32 条 |
 | [02 · 物理、天文与自然科学](notes/02-Natural-Science.md) | `notes/02-Natural-Science.md` | 9 条 |
-| [03 · 计算机科学、系统底层与软件工程](notes/03-CS-Engineering.md) | `notes/03-CS-Engineering.md` | 111 条 |
-| [04 · 网络安全、AI 安全与数字法务](notes/04-CyberSecurity.md) | `notes/04-CyberSecurity.md` | 27 条 |
-| [05 · 人工智能原理、深度学习与强化学习](notes/05-AI-Foundations.md) | `notes/05-AI-Foundations.md` | 52 条 |
-| [06 · AI Agent 工程与多智能体协作](notes/06-AI-Agent-Systems.md) | `notes/06-AI-Agent-Systems.md` | 35 条 |
-| [07 · 经济学、博弈论与金融商业](notes/07-Econ-Finance-Game.md) | `notes/07-Econ-Finance-Game.md` | 63 条 |
-| [08 · 心理学、认知科学与沟通方法](notes/08-Psychology-Cognition.md) | `notes/08-Psychology-Cognition.md` | 34 条 |
-| [09 · 哲学、历史、军事与社会学](notes/09-Philosophy-History-Soc.md) | `notes/09-Philosophy-History-Soc.md` | 36 条 |
-| [10 · 文艺、影像与流行文化](notes/10-Culture-Media.md) | `notes/10-Culture-Media.md` | 57 条 |
+| [03 · 计算机科学、系统底层与软件工程](notes/03-CS-Engineering.md) | `notes/03-CS-Engineering.md` | 144 条 |
+| [04 · 网络安全、AI 安全与数字法务](notes/04-CyberSecurity.md) | `notes/04-CyberSecurity.md` | 32 条 |
+| [05 · 人工智能原理、深度学习与强化学习](notes/05-AI-Foundations.md) | `notes/05-AI-Foundations.md` | 61 条 |
+| [06 · AI Agent 工程与多智能体协作](notes/06-AI-Agent-Systems.md) | `notes/06-AI-Agent-Systems.md` | 48 条 |
+| [07 · 经济学、博弈论与金融商业](notes/07-Econ-Finance-Game.md) | `notes/07-Econ-Finance-Game.md` | 79 条 |
+| [08 · 心理学、认知科学与沟通方法](notes/08-Psychology-Cognition.md) | `notes/08-Psychology-Cognition.md` | 39 条 |
+| [09 · 哲学、历史、军事与社会学](notes/09-Philosophy-History-Soc.md) | `notes/09-Philosophy-History-Soc.md` | 47 条 |
+| [10 · 文艺、影像与流行文化](notes/10-Culture-Media.md) | `notes/10-Culture-Media.md` | 80 条 |
 | [专栏 · 个人系统与独立判断](notes/Personal-Systems.md) | `notes/Personal-Systems.md` | 9 条 |
-| [日常思考与随感摘录](notes/Thinking.md) | `notes/Thinking.md` | 46 条 |
+| [日常思考与随感摘录](notes/Thinking.md) | `notes/Thinking.md` | 51 条 |
 
 ## 文章收录
 
 | 文章 | 文件 | 章节数 |
 | --- | --- | --- |
 | [《苦涩的教训》（The Bitter Lesson）原文翻译与解析](articles/The-Bitter-Lesson.md) | `articles/The-Bitter-Lesson.md` | 9 节 |
+| [《递归自我改进与 AI 进步的速度》（Anthropic WP 2026-04）原文精读与解析](articles/Recursive-Self-Improvement.md) | `articles/Recursive-Self-Improvement.md` | 7 节 |
+| [《组织中的双环学习》与《教聪明人如何学习》 · Argyris 原文导读](articles/Double-Loop-Learning-in-Organizations.md) | `articles/Double-Loop-Learning-in-Organizations.md` | 5 节 |
+| [《熟练的无能》（Skilled Incompetence）· Chris Argyris 原文导读](articles/Skilled-Incompetence.md) | `articles/Skilled-Incompetence.md` | 4 节 |
+| [《走出泥潭》（Climbing Out of the Muck）与推论阶梯 · 原文导读](articles/Climbing-Out-of-the-Muck.md) | `articles/Climbing-Out-of-the-Muck.md` | 4 节 |
 
 ---
 

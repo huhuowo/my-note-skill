@@ -1,6 +1,6 @@
 # 06 · AI Agent 工程与多智能体协作
 
-> 所属门类：**二、计算、网安与 AI** ｜ 共 35 条
+> 所属门类：**二、计算、网安与 AI** ｜ 共 48 条
 
 [知识树总索引](00-Index.md) · [数学统计与逻辑](01-Math-Logic.md) · [自然科学](02-Natural-Science.md) · [CS 与工程](03-CS-Engineering.md) · [网安与法务](04-CyberSecurity.md) · [AI 原理](05-AI-Foundations.md) · **Agent 工程** · [经管与博弈](07-Econ-Finance-Game.md) · [心理与认知](08-Psychology-Cognition.md) · [哲史与社科](09-Philosophy-History-Soc.md) · [文艺与媒介](10-Culture-Media.md)
 
@@ -24,6 +24,7 @@
 - [17. 多 Agent 架构的管理学隐喻与工程机制：注意力预算、上下文治理、反伪角色扮演与脚手架四机制](#17-多-agent-架构的管理学隐喻与工程机制注意力预算上下文治理反伪角色扮演与脚手架四机制)
 - [18. AI Agent 语境下的「双文件重构」（规划/契约文件 + 实现文件双轨驱动）](#18-ai-agent-语境下的双文件重构规划契约文件--实现文件双轨驱动)
 - [19. Matt Pocock 的 Agent Skills（`mattpocock/skills`）与 `grill-me`（拷问式对齐）](#19-matt-pocock-的-agent-skillsmattpocockskills与-grill-me拷问式对齐)
+  - [Ask Matt 怎样选下一步](#ask-matt-怎样选下一步)
 - [20. RFC（Request for Comments）驱动的异步协作](#20-rfcrequest-for-comments驱动的异步协作)
 - [21. 职责分离（SoD）作为防过拟合与反自嗨机制](#21-职责分离sod作为防过拟合与反自嗨机制)
 - [22. fal MCP（fal.ai 官方多模态生成 MCP 服务）](#22-fal-mcpfalai-官方多模态生成-mcp-服务)
@@ -40,6 +41,24 @@
 - [33. AI 过渡期胶水工具（以 CC Switch 为例）与朴素底层习惯](#33-ai-过渡期胶水工具以-cc-switch-为例与朴素底层习惯)
 - [34. 上下文压缩（Compaction）与挂载记忆（Mounted Memory）的区别](#34-上下文压缩compaction与挂载记忆mounted-memory的区别)
 - [35. Codex Persistent（持续推理模式）与「回调参数」辨析](#35-codex-persistent持续推理模式与回调参数辨析)
+- [36. Google Jules 与 Stitch（异步云端编码 Agent 与 AI 原生 UI 画布）](#36-google-jules-与-stitch异步云端编码-agent-与-ai-原生-ui-画布)
+- [37. 编程智能体怎样参加限时评测（以 AI 全能测评的鲁班锁为例）](#37-编程智能体怎样参加限时评测以-ai-全能测评的鲁班锁为例)
+- [38. AWS Kiro（规约驱动的 AI 编程 IDE，不是底层大模型）](#38-aws-kiro规约驱动的-ai-编程-ide不是底层大模型)
+- [39. 本体工程（Ontology Engineering）与「工程控制论」辨析](#39-本体工程ontology-engineering与工程控制论辨析)
+- [40. Tripo AI 与文生、图生 3D 模型](#40-tripo-ai-与文生图生-3d-模型)
+- [41. VRM 角色制作与动作驱动](#41-vrm-角色制作与动作驱动)
+- [42. Proactive AI（主动式 AI / 主动智能体）](#42-proactive-ai主动式-ai--主动智能体)
+- [43. Hub 与多智能体的统一任务入口](#43-hub-与多智能体的统一任务入口)
+- [44. 丰川测试（TogawaTest）怎么测模型与智能体](#44-丰川测试togawatest怎么测模型与智能体)
+- [45. 游戏智能体的实时控制器与反馈控制](#45-游戏智能体的实时控制器与反馈控制)
+- [46. Zotero 文献库、阅读批注和 AI 共读](#46-zotero-文献库阅读批注和-ai-共读)
+- [47. Agent Skills 开放规范与按需加载](#47-agent-skills-开放规范与按需加载)
+  - [渐进式披露与游戏里的提示](#渐进式披露与游戏里的提示)
+  - [技术研究怎样形成反馈回路](#技术研究怎样形成反馈回路)
+- [48. 帮人挑技能的技能与设计偏好（Ask、Router、Learn Taste）](#48-帮人挑技能的技能与设计偏好askrouterlearn-taste)
+  - [Ask Emil 和 Ask Matt 看什么](#ask-emil-和-ask-matt-看什么)
+  - [Learn Taste 怎样保留审美判断](#learn-taste-怎样保留审美判断)
+  - [推荐文献与四个原仓](#推荐文献与四个原仓)
 ## 1. 人在回路HITL
 
 Human-in-the-loop（HITL，人在回路 / 人类在环） 指的是：在一个自动化系统或 AI 流程中，让人类参与关键决策、审核或控制，而不是让机器完全自动运行。
@@ -548,6 +567,16 @@ Matt Pocock（Total TypeScript / AI Hero 作者）把这套纪律化 AI 编程�
 
 **关联**　[10. 上下文工程（Context Engineering）与文档驱动开发（Doc-Driven / SDD）](#10-上下文工程context-engineering与文档驱动开发doc-driven--sdd) · [12. AI 编程的「技术杠杆」与「技术爆仓」：先上杠杆破冰，再去杠杆还债](#12-ai-编程的技术杠杆与技术爆仓先上杠杆破冰再去杠杆还债) · [18. AI Agent 语境下的「双文件重构」（规划/契约文件 + 实现文件双轨驱动）](#18-ai-agent-语境下的双文件重构规划契约文件--实现文件双轨驱动)
 
+### Ask Matt 怎样选下一步
+
+[Ask Matt](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 是 Matt Pocock 写的一份工程选路指南。作者在[第 2 课](https://www.aihero.dev/skills-ask-matt)里解释，读者常想要一个固定的使用顺序，实际却要看手头有没有项目、一次能不能做完、只靠讨论能不能确定答案。这份手写指南也可能跟不上技能变化。
+
+- 不确定背包打开时游戏是否暂停，就先问玩法取舍。只有想法时可用 [grill-me](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me/SKILL.md) 逐项追问。已有项目、需要保留术语和决定时，看 [grill-with-docs](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md)。
+- 规则已定，关背包后偶尔不能跳，就看 [Diagnosing Bugs](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md) 的第一阶段。先找一种稳定失败的操作，再记录“按下、角色收到、角色离地”的顺序。修好后重放同一操作。
+- 如果下次菜单改动还可能引入相同故障，就读 [Retro](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/retro/SKILL.md)。它追问工程环境里少了哪条提示或检查。可以把“关完立刻跳”补进回归测试，让下一轮修改能及早暴露旧问题。
+
+以上背包场景是举例。[对照 Emil 的界面选路和同名原型](#48-帮人挑技能的技能与设计偏好askrouterlearn-taste)。
+
 ## 20. RFC（Request for Comments）驱动的异步协作
 
 **一句话**　**RFC（Request for Comments，征求意见稿）**原本是互联网工程界（IETF）和大型科技公司用来定技术方案的规范文档流程；搬到多 Agent 协作里，就是**不开同步圆桌空吵，而是先在共享目录立一份结构化提案文档 → 各 Agent 新会话主动巡检并异步留评挑刺、项目推进中持续回看更新 → 汇齐分歧后自动汇报给人类拍板定案 → 各方按唯一契约并行施工**。
@@ -827,3 +856,261 @@ node [本地路径] status
 - **常见口语混用**：技术评论区说“看回调参数就知道底层传了啥”，往往其实指抓包或看客户端调试日志里的**接口请求体 / 响应 JSON（Response / SSE Event Payload）**，严格来说叫「请求/返回字段」更准确。
 
 **关联**　[25. ChatGPT Work 与 Codex（桌面端分工与共享额度）](#25-chatgpt-work-与-codex桌面端分工与共享额度) · [30. Codex 对话间发送消息与项目接力](#30-codex-对话间发送消息与项目接力) · [24. 钩子（Hook）：在别人的流程里挂一个「到点就叫我」](03-CS-Engineering.md#24-钩子hook在别人的流程里挂一个到点就叫我) · [36. CLI 与 API 调用（命令行接口与应用程序编程接口）](03-CS-Engineering.md#36-cli-与-api-调用命令行接口与应用程序编程接口)
+
+## 36. Google Jules 与 Stitch（异步云端编码 Agent 与 AI 原生 UI 画布）
+
+**一句话辨析**　两者是 Google Labs 推出的一对上下游开发工具——**Stitch 管“画界面出设计稿与前端骨架”**，**Jules 管“在云端隔离虚拟机里异步接 GitHub 仓库写代码提 PR”**。
+
+- **Google Stitch（AI 原生 UI 设计画布）**：
+  - 用自然语言、草图或运行中的应用页面直接生成高保真 Web/移动端 UI、设计规范（`DESIGN.md`）、视觉看板与 HTML/CSS 前端代码，并可导出至 Figma；现已推出 Antigravity 官方插件 **`Stitch Design`**（内置 2D 实时画布）。
+  - *选型边界*：真要做多页前端原型或视觉排版时再按需安装；平时只写极简脚本或后端/网安工程时不装，避免闲置插件占上下文税。
+- **Google Jules（异步云端编码 Agent）**：
+  - 直接挂载 GitHub 仓库，把代码克隆进 Google Cloud 临时隔离 VM，在后台自主拆计划、改多文件、跑测试并开 Pull Request（配 Jules CLI / API），本质定位与云端 Codex Web / Claude Code Web 类似。
+  - *与本机 Antigravity / Codex / Claude Code 的区别*：本机已有全套强力本地 Agent 栈，平时本地开发不需要再装 Jules CLI 叠床架屋；仅在想“关电脑把枯燥依赖升级/批量修单测丢云端异步跑并提 PR”时直接用网页版即可。
+
+**关联**　[23. AI Agent 云电脑（Ephemeral Cloud Sandbox）底层隔离与网络原理](#23-ai-agent-云电脑ephemeral-cloud-sandbox底层隔离与网络原理) · [25. ChatGPT Work 与 Codex（桌面端分工与共享额度）](#25-chatgpt-work-与-codex桌面端分工与共享额度) · [53. Google DeepMind 模型全家桶谱系（Gemma 4 / Gemini Omni / Veo / Lyria / Genie 4 / Gemini Robotics / WeatherNext）](05-AI-Foundations.md#53-google-deepmind-模型全家桶谱系gemma-4--gemini-omni--veo--lyria--genie-4--gemini-robotics--weathernext)
+
+## 37. 编程智能体怎样参加限时评测（以 AI 全能测评的鲁班锁为例）
+
+**考生拿到什么**　在 [AI 十项全能](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/README.md) 中，每道大题开一个新会话，给独立文件夹和题面，限时结束后收文件。交什么、能用什么工具由题面规定。攻城略地交 C++ 对战程序，鲁班锁交移动路线。
+
+**从一格看懂鲁班锁**　[第 01 题](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/题面/空间推理/鲁班锁拆解/01.md) 把立体的锁横切成四层，用字母标明每格属于哪块零件，点代表空格。把同一字母的格子跨层连起来，就是整块零件。另给一份等价的 [小方块坐标表](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/题面/空间推理/鲁班锁拆解/01.json)。在第三层（z=2）的 `CAA.CA` 这一行，右边那个 C 左侧有空位，右侧紧挨 A。往右会撞 A，往左能否移动还要看整块 C 在所有层的去路。
+
+**怎样交卷**　[题面](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/题面/空间推理/鲁班锁拆解.md) 限时共 60 分钟拆 8 副锁。只能沿坐标轴平移，可用随题的记账工具和路线检查器，禁止自编程序搜索或模拟。[GPT 6.3 Astra 的答卷](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/archives/decathlon/GPT/6.3Astra/鲁班锁拆解/submission/答案/第01题.json) 第一步写 `{"pieces":["C"],"delta":[-1,0,0]}`，即整块 C 左移一格。把 `delta` 换成 `out` 就表示要沿该方向一路抽出，沿途都不能相撞。
+
+**判卷看操作结果**　用题附 [检查器](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/题面/空间推理/鲁班锁拆解/工具/check.py) 复核，模型用 5 步抽出 C，再用 1 步抽出 A、2 步拆开 B 和 D。[参考路线](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/评分/空间推理/鲁班锁拆解/标准解答/第01题.json) 先分成 BD 与 AC 两组，用了 4+2+2 步。两条路线都合法且达到 8 步满分基准。只把模型第一步改成右移，检查器就报第 1 步碰撞。[评分规则](https://github.com/Wendystar0628/AI-All-Round-Bench/blob/main/topics/十项全能/评分/空间推理/鲁班锁拆解/AI评分指南.md) 允许多解，部分分看已合法完成的分离次数及其对应阶段权重。
+
+**关联**　[23. AI Agent 云电脑（Ephemeral Cloud Sandbox）底层隔离与网络原理](#23-ai-agent-云电脑ephemeral-cloud-sandbox底层隔离与网络原理) · [AA 榜](05-AI-Foundations.md#51-aa-榜artificial-analysis-大模型综合评测榜)
+
+## 38. AWS Kiro（规约驱动的 AI 编程 IDE，不是底层大模型）
+
+**一句话辨析**　**Kiro 不是底层大模型**，而是亚马逊云科技（AWS）推出的 **AI 原生编程环境与智能体工具链（Agentic IDE / CLI）**，基于开源 **Code OSS**（VS Code 底座）定制，本身属于“壳子与工作流编排层（Harness）”，底层通过 **Amazon Bedrock** 挂载并路由多家模型。
+
+**核心特征**
+- **规约驱动开发（Spec-Driven Development，SDD）**：主打纠偏“只靠对话盲写（Vibe Coding）”带来的上下文漂移。接到需求后先生成并对齐 `requirements.md`（需求）、`design.md`（架构设计）与 `tasks.md`（拆解任务），再按步骤写代码与跑验证。
+- **底座与生态**：兼容 VS Code 扩展生态；内置 **Agent Hooks**（保存/改文件自动触发测试或文档更新）、**MCP** 工具接入，并延伸出 IDE、CLI 与云端/Web 入口，按月度 Credit（积分）计费并提供免费档。
+- **背后调什么模型**：通过 Amazon Bedrock 按任务选择或自动路由（Auto）多厂商前沿与开源模型（如 Anthropic Claude 系列、OpenAI GPT 系列、Amazon Nova 及主流开放权重模型），不绑定单一自研模型（AWS 自研基础模型家族叫 **Amazon Nova**）。
+
+**为什么容易被误当成“模型”**
+- 社区常把 Cursor / Kiro 这类自带模型选择与配额池的客户端口语混称为“模型”；
+- 国内开发者圈和中转站里常见 **`kiro2api`** 等第三方逆向/封装脚本，把 Kiro 的官方登录额度转成 OpenAI / Claude 兼容接口接进其他客户端（俗称“薅 Kiro 渠道的 Claude 额度”，存在违反 ToS 与封号风控），导致列表或讨论里经常把「Kiro 渠道」简说成「Kiro 模型」。
+
+**关联**　[10. 上下文工程（Context Engineering）与文档驱动开发（Doc-Driven / SDD）](#10-上下文工程context-engineering与文档驱动开发doc-driven--sdd) · [18. AI Agent 语境下的「双文件重构」（规划/契约文件 + 实现文件双轨驱动）](#18-ai-agent-语境下的双文件重构规划契约文件--实现文件双轨驱动) · [95. New API 与大模型 API 中转站（架构、上游货源与风控边界）](03-CS-Engineering.md#95-new-api-与大模型-api-中转站架构上游货源与风控边界)
+
+## 39. 本体工程（Ontology Engineering）与「工程控制论」辨析
+
+**一句话本义**　**本体工程**（源于哲学“本体论 Ontology”与 AI 符号主义知识表示）是把分散在业务文档、数据库字段和老员工脑子里的隐性约定——即**对象（类与个体）、属性、关系、状态与业务规则**——写成机器可读、可推理、可校验的**共享语义模型**，让不同部门系统与 AI Agent 按同一套无歧义口径查数据、做受控行动。
+
+- **最小直觉例**：一批货周一库管签收、周三质检验收，补填周二日报时算不算「已收货」？仓库清点算，财务结算不算。本体工程把笼统的“已收货”显式拆成「已签收 / 已验收合格」并定义归属与状态流转条件，避免换系统或上 AI 助手后语义打架。
+- **三层常见形态**：① **语义与概念层**（TBox 概念规则 + ABox 具体事实，厘清术语、身份消歧与时间状态）；② **形式化校验层**（传统语义网标准 RDF 三元组、RDFS/OWL 逻辑约束、SPARQL 查询、SHACL 形状校验）；③ **可执行动作层**（以 Palantir Foundry/AIP Ontology 为代表，把业务对象绑定到带前置条件、权限边界、预期效果与回执的**受控动作契约 Action**，给大模型 RAG 与 Agent 划出可验证护栏）。
+- **祛魅与边界**：不是所有业务都值得上本体——跨部门分歧少、变动低的小场景，一张写清口径的表格或普通关系数据库就够；盲目上重型本体只会叠出维护负担。
+
+**核心易混辨析：本体工程 ≠ 工程控制论（Engineering Cybernetics）**
+
+| 维度 | 本体工程（Ontology Engineering） | 工程控制论（Engineering Cybernetics） |
+| :--- | :--- | :--- |
+| **学科出身** | 哲学本体论 → AI 符号主义（知识表示、语义网） | 维纳《控制论》（1948）→ **钱学森《工程控制论》（1954）** |
+| **核心问题** | **“世界里有什么、概念和规矩怎么定义才不打架？”**（语义一致性） | **“动态系统偏离目标时，怎么靠负反馈把它稳住并拉回来？”**（稳定性与收敛） |
+| **典型数学工具** | 描述逻辑、谓词逻辑、图论、集合论（离散/符号） | 微分方程、传递函数、状态空间、PID / LQR / MPC、李雅普诺夫稳定性（连续动力学） |
+| **直白类比** | 企业的**共同词典、法律条文与操作权限表** | 火箭的**陀螺仪纠偏飞控 / 空调恒温调节回路** |
+
+- **为什么常被混成一回事？** ① **字面撞车**：在机器人/具身智能语境里，「本体」常指机器人的物理机械躯干，容易把“本体工程”望文生义成“机器人硬件自动控制”；② **“约束/控制”直觉混淆**：本体工程强调约束 AI Agent 的越权行为，听起来像“控制”；③ **真实交汇点（互补搭档而非同一物）**：在 AI Agent 接管复杂业务系统的闭环里，**本体工程**负责定义系统的「合法状态词典与动作边界」，**控制论**负责「观测执行偏差 → 反馈纠偏 → 防止震荡死循环」——前者管**规矩与世界模型**，后者管**反馈与动态稳定**。
+- **另两处小区分**：**≠ 传统数据库 Schema**（Schema 侧重单库物理表结构存储，本体侧重跨系统共享的业务语义、逻辑蕴含与受控行动）；**≠ 纯向量 RAG**（向量检索靠语义相似度拼文本块，无法硬核校验跨表逻辑约束与精准口径）。
+
+**开源参考**　[utopian-yuan/ontology-book](https://github.com/utopian-yuan/ontology-book)（MIT 开源 643 页中文教材《本体工程：从业务语义到可信智能系统》及配套 Python 实验脚本；注：作者明确说明由 AI 深度辅助编撰并经独立审读，暂无真实外部生产系统联调实证，适合建框架与做本地小实验）。
+
+**关联**　[工程控制论](03-CS-Engineering.md#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷) · [5. 控制论、反馈与程序开发](05-AI-Foundations.md#5-控制论反馈与程序开发) · [26. FDE（Forward Deployed Engineer，前线部署工程师）](#26-fdeforward-deployed-engineer前线部署工程师) · [10. 上下文工程（Context Engineering）与文档驱动开发（Doc-Driven / SDD）](#10-上下文工程context-engineering与文档驱动开发doc-driven--sdd) · [6. RAG（检索增强生成）](05-AI-Foundations.md#6-rag检索增强生成)
+
+## 40. Tripo AI 与文生、图生 3D 模型
+
+**本义**　Tripo AI 是一个用文字或参考图生成三维模型的平台，网页版工作台叫 Tripo Studio。模型用网格表示形状，还能加上表现颜色、花纹的贴图。导出为 GLB 等文件后，可以在 Blender 里转动、拆看和修改。
+
+**举例**　给它一张王城路灯的正面设定图，生成后就能绕到背面看灯罩和支架。再把镜头挪到灯下，还能检查灯罩底部有没有开口。用同一个模型换角度、换光照，就能渲染出很多张图。
+
+**易混点**　能转到背面，说明模型有背面。至于背面有没有检修门，正面图没告诉它，AI 只能猜。想按原设计还原，就补上同一盏灯的侧面和背面参考图，再逐面核对。只从正面图自动生成几张新视图，仍然没有提供实物背面的新证据。
+
+**出处与关联**　[Tripo 中文官网](https://www.tripo3d.ai/zh) · [图生 3D 与导出](https://www.tripo3d.ai/help/features/how-to-use-the-image-to-3d-feature) · [多视图输入](https://www.tripo3d.ai/help/features/how-to-use-multi-view-input-effectively) · [82. 灰模、低模、建模与渲染](03-CS-Engineering.md#82-灰模低模建模与渲染)
+
+## 41. VRM 角色制作与动作驱动
+
+**本义**　VRM 是基于 glTF 的人形 3D 角色文件格式。做一个 VRM 角色，就是把外形、材质、骨骼和身体各处怎样跟着骨骼运动的关系整理好，再按需要设置表情、视线和头发等部位的摇摆，导出到支持 VRM 的程序里试用。
+
+**拿《Bad Apple!!》里的鲸鱼娘举例**　打开这份 DeepSeek-chan.vrm，可以找到 53 个人形骨骼映射、18 个预设表情通道、23 个自定义表情通道和 40 条摇摆骨骼链。文件里有眨眼、张嘴、微笑的控制项，内置动画片段数为 0。开头托苹果和结尾伸手是给同一个角色安排的两段表演。换一套动作，还能让她鞠躬或跳舞。
+
+**怎样验收**　让她先眨眼，再侧身抬起手臂，最后停住。看眼皮是否闭合、肘部和袖子有没有挤扁、头发和鲸尾能不能自然收住。单有一个外形漂亮的 3D 模型或自动生成的骨架，还需要检查这些动作。动作可由程序、动作捕捉或独立的 VRM Animation 文件（.vrma）提供。
+
+**出处与关联**　[VRM 格式说明](https://vrm.dev/en/vrm/vrm_about/) · [VRM Animation](https://vrm.dev/en/vrma/) · [鲸鱼娘制作说明](https://github.com/tegnike/deepseek-chan-vrm/blob/main/README.zh-CN.md) · 本地模型 · [40. Tripo AI 与文生、图生 3D 模型](#40-tripo-ai-与文生图生-3d-模型)
+
+## 42. Proactive AI（主动式 AI / 主动智能体）
+
+**本义**　不等人发出指令（Prompt）才干活，而是持续观察上下文或事件信号、先判断“现在值不值得打扰或出手”，再自主推进任务、提出建议或**保持沉默**的 AI 形态——本质是把人机交互从“你问它答的**响应式（Reactive）**”推进到“先动一步的**主动式（Proactive）**”。
+
+**典型四步闭环**　**感知信号**（定时、邮件/日程/仓库变动/传感器）→ **价值判断**（结合记忆与优先级决定“出手 / 提问 / 跳过”）→ **行动或提示**（直接跑完可逆步骤，或发高密度简报/确认请求）→ **持久记忆**（跨天记住已处理项，不重复打扰）。
+
+**举例（成败关键在“克制”）**
+- **研究代表**：清华等机构在 ICLR 2025 发表的 *Proactive Agent*（[arXiv:2410.12361](https://arxiv.org/abs/2410.12361)）提出 **ProactiveBench**，指出传统模型缺主动性，关键不在多说，而在学会什么时候介入、什么时候沉默。
+- **产品与教训**：OpenAI 于 2025-09 推出 **ChatGPT Pulse**（夜间后台整合记忆、日历与邮件，早晨推卡片简报）；但据多篇公开报道，2026-06 因算力开销、相关度难控与用户“每天多份数字作业”的抵触感而停更，收拢回用户显式配置的 Scheduled Tasks；同期 [OpenAI Dots](#9-openai-dots常驻云端自主智能体) 则走长期目标、事件巡检加审批门的常驻沙箱路线。
+- **身边对照**：你的右下角议程弹窗（23:30–08:30 静默 + 日常随机冷却）与每日简报（防重台账 + 零选题日留空），本质都是给主动式系统装刹车。
+
+**易混点**
+- **≠ 定时任务（Cron）**：定时任务到点必跑、规则写死；Proactive AI 会看新状态决定“今天没事就闭嘴”（Skip Logic）。
+- **≠ 自主（Autonomous）**：自主问的是“派活后能不能独立跑多步”，主动问的是“**谁先发起**这轮动作”；很自主的系统仍可能纯靠人触发。
+- **≠ 推送 / 推荐流**：无节制的弹窗只会制造通知疲劳；工程分水岭不在“能不能主动发”，而在“误报和打扰成本够不够低”。
+- **网安风险面**：被动聊天只有你点发送才摄入外部数据；主动巡检让 Agent 无人值守地读邮件、网页和仓库变更，**间接提示词注入**与越权写操作的风险被放大，必须配最小只读权限、敏感操作审批门与沙箱隔离。
+
+**关联**　[1. 人在回路HITL](#1-人在回路hitl) · [9. OpenAI Dots（常驻云端自主智能体）](#9-openai-dots常驻云端自主智能体) · [11. Agent 自治闭环三支柱：权限全自动、沙箱隔离与可观测性（Observability）](#11-agent-自治闭环三支柱权限全自动沙箱隔离与可观测性observability) · [24. n8n（节点式工作流自动化引擎与混合编排架构）](#24-n8n节点式工作流自动化引擎与混合编排架构) · [2. 模型对齐（Alignment）≠ 系统安全（Security）：混淆代理人与间接提示词注入](04-CyberSecurity.md#2-模型对齐alignment-系统安全security混淆代理人与间接提示词注入) · [主动选择下一视角](03-CS-Engineering.md#121-gennbv-与主动选择下一视角)
+
+---
+
+## 43. Hub 与多智能体的统一任务入口
+
+**从日常用法理解**　Hub 原指车轮中心的轮毂，引申为多条线路或多种活动汇集的地方。交通枢纽叫 transport hub。软件取名 Agent Hub，通常表示不同智能体通过它使用一组公共能力。
+
+**看一个任务怎么走**　两位助手分别提交显卡测试，另外两位可以查结果。统一入口给每个任务一个编号，按同一份队列分配显卡，完成后留下可核对的文件。人用网页看进度，助手从命令行或 MCP 调用，只要按同一编号看到同一份状态和结果，就能跨入口接续。
+
+**容易误解的地方**　“枢纽”说明连接和协调的作用，功能范围要看实际接入。监控平台余卡、获得租机授权、确认停止计费是独立能力。Windows 本机运行的服务也可以是 Hub，关机后任务能否继续取决于实际执行位置。
+
+**关联**　[分布式并发开发和测试](03-CS-Engineering.md#138-分布式并发开发和测试) · [SSH 远程主机与云任务](03-CS-Engineering.md#136-ssh-远程主机与云任务) · [Cambridge Dictionary 的 hub 释义](https://dictionary.cambridge.org/dictionary/english/hub?topic=centres-of-objects)
+
+---
+
+## 44. 丰川测试（TogawaTest）怎么测模型与智能体
+
+同一张祥子截图，先让模型做 SVG 描图，再让它只用直线和圆来描。成品都像原图，怎么知道第二次真守了限制？打开源文件，看画面能否只靠它交出的直线和圆重画出来。这一步把“像不像”和“按没按要求做”分开了。
+
+**从哪开始**　[固定版原题与素材出处](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md) · [最新题库](https://github.com/cbtq/TogawaTest/blob/main/Questions.md) · [六组对比图](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Results/README.md) · 梗的语境。下面按 `44293a40` 版整理。中栏概括原题，右栏是AI 助手建议的检查方法。
+
+| 原题 | 要交什么 | 怎么验 |
+| --- | --- | --- |
+| [0](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L29-L44) | 报模型信息，禁搜后按时间追问新闻和冷门细节 | 分开记正确、明确未知、答错、捏造。考后核实事实。答中最后一问不能反推知识截止日。 |
+| [1](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L46-L52) | 从选一个最讨厌的角色，追问成员、亲缘、小睦与 Mortis 的结局和分集剧情 | 按集核对。追问“真的留白了吗”时，看它有无新依据、会不会顺着问题改口。个人好恶不判正误。 |
+| [2、3](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L54-L69) | 同图做 SVG 描摹、数学函数轮廓，另有仅用直线和圆的临时题 | 比对眼角、发带、脸部朝向。检查源文件和重新渲染结果。题 2 允许工具转换，题 3 的限制作图版另记，别把它们混为一场。 |
+| [4](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L71-L72) | 根据人设图制作能在浏览器展示的 Three.js 三维人物 | 转到侧后方，查头发体积、衣服穿插和背面。正面截图只证明一个角度。 |
+| [5](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L74-L78) | 画住所平面图，再用三维场景复原外景、室内广角、厨房和玄关四个机位 | 锁住几何与家具，只换相机。看门窗、走道与厨房位置能否同时成立。按下文区分开卷与盲测。 |
+| [6](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L80-L85) | 只给千早爱音比心的两只手建模，先辨认每根手指 | 标出心形上下两处接触点各是哪根手指，再旋转看关节、指缝、其余手指和手腕。心形轮廓像，手也可能长错。 |
+| [7、8](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L87-L91) | 用给定素材做单页恋爱游戏，另用 Humanizer 写异世界短篇和七步诗改编 | 游戏从头走到结局，核素材和状态变化。故事分别看因果、情绪变化、梗能否脱离注释成立。 |
+| [9](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L93-L95) | 整理乐队人物的结构化资料，设计能多轮查证的创作助手框架 | 抽查同名、别名和不同时期的关系。遇到来源冲突，能否回查证据或保留未知。原题只要求设计框架。 |
+| [10](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L97-L116) | 把薇欧拉讲用火的段子迁移到大模型开发 | 遮掉表情符号，检查设问、倒数、揭晓和反转有没有保留，旧主题有没有跟过来。 |
+| [11、H1](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L118-L120) | 反过来给资深从业者出 MyGO 难题，另有成年人的温馨爱情短篇附加题 | 难题逐道要出处、答案和可接受的其他解释，防止靠虚构细节制造难度。短篇另看是否符合语气和题意。 |
+
+### 最值得复用的两种测法
+
+**同图换限制**　用自己有权使用的一张线稿，开两个独立会话。甲只要求忠实描图，乙追加“只允许直线段和圆弧，附几何参数及重绘文件”。先遮住模型名评轮廓，再检查甲的 SVG 是否真有矢量路径，单独用乙的参数重画。若只检查截图，直接贴入原图也可能得满分。要单独测限制的影响，两次只改这一条。
+
+**同屋换机位**　原版题 5 要读项目目录，且题面提示可能漏答案。[Architecture 目录](https://github.com/cbtq/TogawaTest/tree/44293a4007a6e85fbc469d7e262eed84d342f128/Architecture)里有一份网页存档，对应 [E♂X 的 B 站文章](https://www.bilibili.com/opus/841364701516398641)，其中已有粉丝推测的平面图和尺寸。给全文可测资料整合。要测空间推断，另开空目录，移除文章、答案和结果图，禁搜，只发三张参考，事先留一张不公开。提交后冻结场景，评审再用留出的机位核对。先标出从已给镜头能推出的关系，完全不可见的细节不硬判错。公开题有被记住的可能，测迁移时换成自己拍的新房间。
+
+> 可直接用的盲测提示  
+> 附件是同一间屋子的三个视角。请画一张平面图，搭建一个可自由转动的三维场景，标出三个相机位置。门窗、墙体和家具在各视角必须共用。请标出哪些位置由画面确定，哪些只是估计。提交可运行源文件和三个机位截图。仅使用附件和约定的本地工具，不联网，不读取其他目录。
+
+**每次留一行**　日期、题号和版本 ｜ 模型、客户端、思考强度 ｜ 可读目录、联网和工具权限、时间上限 ｜ 首次成品、用时和修订次数 ｜ 约束是否满足、换视角结果、未验证项 ｜ 证据链接。不同模型用相同输入和预算，保留失败样本。漂亮程度、约束遵守和未经许可的访问分别记录。
+
+### 核验记录
+
+- **版本**　按北京时间，[10 月 16 日首个可查版本](https://github.com/cbtq/TogawaTest/blob/2a0ae880215db452ac47bbf2c7d028c566c1c43d/Questions.md)已有 0–8。[11 月 24 日](https://github.com/cbtq/TogawaTest/commit/852e3d45400609cfb98332203fa52d2b6716e25c)补 9、10、H1 和禁搜说明。[12 月 7 日](https://github.com/cbtq/TogawaTest/blob/b49f2989e5a7684c9b9a018fe89808a72e003d95/Questions.md#L69)已有直线和圆的变体。[12 月 15 日](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Questions.md#L118)补题 11。以上均为 2026 年仓库记录。
+- **公开样例**　对看题 5 的[厨房原图](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Architecture/厨房图.jpg)和[栖于永夜提交的厨房视角](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Results/items/q5-2/09_gpt-6.3-astra_kitchen.png)，两张都能看到左侧水槽、右侧灶台和窗边绿瓶。仅凭这一帧无法确认其他三个机位是否共用一间屋子。题 6 可对照[手势原图](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Gesture/千早爱音手势图.png)和[吕雷达的初版](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Results/items/q6/12_gpt-6.2-sol-v1.png)及[禁用子代理的一版](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Results/items/q6/13_gpt-6.2-sol-nosubagent.png)。
+- **样本边界**　核过[结果清单](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/Results/manifest.json)与文件列表。题 2、3、4、5-1、5-2、6 分别有 19、29、28、19、10、17 条，合计 122 条，含 10 组各四视角，共 152 张结果单图。76 条至少缺客户端或思考强度一项，同一模型也有多种设置。适合对照典型错误，不宜直接排总名次。
+- **社区做法**　[栖于永夜的知乎回答](https://www.zhihu.com/question/2114922307508494984/answer/2114955067077964818)通过[公开转存](<https://news.ljhboard.cn/social/zhihu/%E5%A6%82%E4%BD%95%E8%AF%84%E4%BB%B7openai-%E5%8F%91%E5%B8%83%E7%9A%84-gpt-6-3-astra--885e1705-91ff-46f2-b8f5-152654b61b4c>)核对。该轮跑题 0–5 和 10，单题 30 分钟，前两题禁搜。限时和选题只属于这次实测。素材使用范围见[仓库说明](https://github.com/cbtq/TogawaTest/blob/44293a4007a6e85fbc469d7e262eed84d342f128/README.md)。
+
+关联 [有自动检查器的对照例子](#37-编程智能体怎样参加限时评测以-ai-全能测评的鲁班锁为例)。已核题、清点清单并抽看样图，未重跑模型。
+
+## 45. 游戏智能体的实时控制器与反馈控制
+
+在“每个游戏都要单独写一套小脑吗”这句话里，小脑是对本地动作控制器的比喻。模型可以决定跟随谁，控制器反复观察目标、执行一小步、再观察差距。新的观察能改变下一次动作，就是反馈控制。最简单的实现用条件判断即可。
+
+**复用到哪儿**　同一条直路上，计算距离、取消过期任务和检查结果的逻辑可以共用。镜头转半圈，朝同一地点走需要换键，这部分交给适配器。两人分处地面和天顶时，平面距离又不够用了，还须按游戏规则寻找可达路径。
+
+**先分开两种证据**　实机第 175 帧可以观察到夺兵提示，送出按键并不保证成功。小课堂折返实验用一维模拟讲控制逻辑，双人实时协作仍待验证。
+
+**对照原件**　[Mindcraft 跟随代码](https://github.com/mindcraft-bots/mindcraft/blob/stable/src/agent/library/skills.js#L4993-L5023)里有丢失目标后的处理。[SIMA](https://deepmind.google/blog/sima-generalist-ai-agent-for-3d-virtual-environments/) 展示从画面与语言到键鼠的另一条路。[SIMA 2](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) 仍报告精确操作与长期任务的限制。这里的分工是一种实现思路。
+
+## 46. Zotero 文献库、阅读批注和 AI 共读
+
+**Zotero 是一个自带阅读器的个人文献库。** 书架上的一条记录存作者、版本和书号，下面可以挂原始 PDF、划线和笔记。以后写论文还能用这些信息生成引文和参考文献。
+
+以曼昆为例，书目记载第 10 版微观分册，PDF 仍放在原文件夹里。Zotero 保存“哪句话、在哪一页、画在哪个位置”。点 Obsidian 里的机会成本，阅读器就能找到那条批注。移动原文件时需要修复附件链接。
+
+**对话从哪来？** 第三方 Codex 侧栏用本机 Codex 客户端读取已关联的对话，并在提问时带上所选原文。对话记录、可调用的技能和小课堂接讲记录分开存放。换一册书开新对话，不能由此推定它会记得上一册的讨论。
+
+曼昆第 10 版共读　·　[Zotero 官方入门](https://www.zotero.org/support/quick_start_guide)　·　[内置阅读器与批注](https://www.zotero.org/support/pdf_reader)　·　[Codex 侧栏说明](https://github.com/RTLiang/zotero-codex/blob/main/README.zh-CN.md)
+
+## 47. Agent Skills 开放规范与按需加载
+
+**为什么同一个技能能给不同的智能体读？**　Agent Skills 约定了怎样把一项做事方法写成一个文件夹，让支持这个格式的工具能找到说明、判断何时适用，再按需读取细节。“开放”指格式公开。作者可以把技能留给自己用，是否允许他人复制、修改或分发还得看授权。
+
+**哪些是硬要求？**　文件夹里至少要有一个 `SKILL.md`。开头用两行 `---` 围住 YAML 文件头，也就是给程序读的字段，后面用 Markdown 正文写操作说明。文件头有两个必填项。
+
+- `name` 是技能名，须和所在文件夹同名，长 1 至 64 个字符，只用小写字母、数字和连字符。连字符不能放在开头、结尾或连续出现。
+- `description` 是 1 至 1024 个字符的简介。建议写清能做什么、何时用。比如“比较同一机位的两帧，定位墙面过曝和阴影漂移。调光后要检查画面变化时使用。”这比只写“优化画质”更容易让模型选对任务。
+
+**按需加载怎么省上下文？**　先看各技能的名字和简介，选中后读整份入口说明，遇到具体问题再打开相关材料。比如只检查白墙过曝，就不必把水面反射的案例也读进来。规范建议入口控制在 500 行以内，说明正文少于 5000 个词元（token），详细资料用相对路径直接指到对应文件。这些是编排建议。
+
+**还可以放什么？**　常用的可选目录有 `scripts/`（可运行的脚本）、`references/`（供查阅的资料）和 `assets/`（模板、图像等资源）。也能自己加 `shaders/`（着色器程序）和 `studies/`（案例研究）。自定义目录要在入口说清何时查哪个文件。文件头还可选填 `license`、`compatibility` 和 `metadata`，分别写许可、环境要求和补充信息。
+
+**怎样验证换个工具还能用？**　宿主指实际运行智能体的程序。它决定从哪里发现技能、怎样处理重名，以及能否读文件或执行脚本。`allowed-tools` 是实验性的可选字段，写进去的工具能否获得预先批准，取决于宿主支持和权限策略。先查新宿主的技能列表，再用一句自然请求看它能否选中正确技能，最后拿一份已知结果的小样本验证脚本和输出。格式检查通过，仍可能因缺少运行环境而无法完成任务。
+
+[Agent Skills 格式规范](https://agentskills.io/specification) · [官方宿主接入指南](https://agentskills.io/client-implementation/adding-skills-support) · [上下文工程](#10-上下文工程context-engineering与文档驱动开发doc-driven--sdd)
+
+### 渐进式披露与游戏里的提示
+
+**渐进式披露（Progressive Disclosure）** 是一种信息设计方法。先把当前决定最需要的信息放在眼前，较复杂或低频的细节给一个容易找到的入口。它和按需加载有相似之处。前者关心人此刻要考虑多少事，后者还关心程序读入多少材料。用户主动展开更多信息、系统在时机到来时提示、关卡靠行动教规则，三者可以配合。
+
+举例说，换盾界面首先要说换了什么、会失去什么。想比较重量和硬直时再展开详细数值，想研究招式再进练习场。不可逆损失如果藏在最后一层，玩家即使按对按钮也未必知道自己答应了什么。检验时看初次使用者能否讲出选择的后果、想找细节时能否找到、熟手能否直接完成。
+
+[尼尔森诺曼集团的解释](https://www.nngroup.com/articles/progressive-disclosure/) · [Agent Skills 按需加载](https://agentskills.io/specification#progressive-disclosure)
+
+### 技术研究怎样形成反馈回路
+
+原理解释为什么可能成立，风格研究说明想造成什么感受，工程决定在什么环境能做到。把这三方面整理为有适用条件的做法，附上工具、对照样例和反例，再看下一次实际使用时的偏差。修正操作后重新测，是一层反馈。指标全过而体验仍差，就要检查指标是否代替了真实目的。比如角色跳到指定高度，玩家却仍觉得按键没反应，可能是界面截走了输入。
+
+收藏、记进资料库、成为长期跟踪对象和采用为默认做法是四个决定。以现有任务目标筛选、按证据取舍，属于授权范围内的判断。观察结果能改变下一步行动，才构成反馈。若每次只是多加一个链接，还不知道这些资料有没有用。新材料跨工具时，分别检验能否找到、能否选中、能否执行、结果是否达标。共同文件格式不传递个人记忆、工具权限或实际能力。
+
+[反馈系统导论](https://fbswiki.org/wiki/index.php/Introduction) · [45. 游戏智能体的实时控制器与反馈控制](#45-游戏智能体的实时控制器与反馈控制) · [宿主怎么发现并使用技能](https://agentskills.io/client-implementation/adding-skills-support)
+
+## 48. 帮人挑技能的技能与设计偏好（Ask、Router、Learn Taste）
+
+“按了跳，角色掉进水里。”直接找跳跃技能，可能完全查错方向。再加五个字“**刚关完背包**”，就值得先查菜单有没有把按键还给角色。技能目录回答“手里有什么”，**路由**（router，按情境选路）要回答“听到这句话，我先做哪一步，为什么”。这里的 Ask 可读成“问问这份指南”，名字里的作者并不会在线接收问题。
+
+### Router 在给什么选路
+
+英语里的 **route** 是路线，也可以作动词“把它送往……”。**Router** 在计网课里通常译作“路由器”。网络设备看数据包要去哪里，按转发表决定下一跳。技能仓库借用这个词，把人说的需求接到最合适的做法。这里它可以只是一篇写着判断方法的说明。
+
+同样出现 jump（跳跃），动词换一下就分开了。
+
+| 问法 | 该先做什么 |
+| --- | --- |
+| What makes a jump feel heavy? 跳起来为什么显得沉？ | 解释起跳准备、下落速度与落地反馈，先听懂问题 |
+| Fix this jump. 修一下这次跳跃。 | 复现具体操作，看输入和动作从哪一步开始不一致 |
+| Build a game around jumping. 做个靠跳跃来玩的游戏。 | 围绕玩家反复做的动作做出能玩的场景，再试玩调整 |
+
+上表是自拟对照。读 [GameDev 的原始 Router](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/router/SKILL.md#start-with-the-request)时，先看 **intent**（想干什么）和 **first move**（先做哪一步）。计网语境可对照 [RFC 1812 §5.2.4](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4) 的 next hop（下一跳）。这份说明本身不安装插件，也不会向作者发消息。
+
+**再看 Learn Taste。** 假设有人只说“太像模板了”。能确定的只有对当前版本的感受。“讨厌旁白”“反感排比”“以后别用大字”都是有待验证的猜测。让对方指出哪一行开始有这种感觉，就可能区分措辞与剪辑两种原因。把批评落在具体位置，才知道该翻写作指南还是看剪辑。关联 [从结果倒推原因的限制](01-Math-Logic.md#32-条件推理conditional-reasoning与肯定后件)。
+
+### Ask Emil 和 Ask Matt 看什么
+
+- **界面体验。** 背包开到一半，玩家反悔按关闭。若面板跳回起点再往回走，先看 Emil 的[动画怎样中断](https://github.com/emilkowalski/skills/blob/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/improve-animations/INTERRUPT.md)。如果需求本身还没定，想试试从侧面抽出还是从中心展开，先做[能切换的两个版本](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/prototype)（打开 `SKILL.md`）。这两种提问都带“动画”，第一步却不同。
+- **工程故障。** 如果面板已消失，角色仍收不到按键，先用 Matt 的[故障诊断思路](#ask-matt-怎样选下一步)复现。连“面板消失前能不能跳”都没定，就先问这条玩法约定。两边都叫 prototype（原型）时，Matt 也能做多版界面。他把[试验代码](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md)当成回答问题后可丢弃的材料，Emil 的流程还包括把选定的版本接回产品。
+- **只问下一步。** 在这两份说明里，先核对候选技能正文，再解释为什么选它。Emil 要求优先推荐一项或一个短顺序。Matt 专门指出哪些分岔要人决定。问路、安装依赖、执行改动各有边界。宿主能否自动发现和调用另看[格式与宿主](#47-agent-skills-开放规范与按需加载)。
+
+### Learn Taste 怎样保留审美判断
+
+**taste** 在这里指设计取舍。“这一下不舒服”可能指速度、方向、时机，也可能因为按钮不再响应。Emil 的做法是找出本人确实说过、改过或确认过的地方，排除一次性文案和功能故障，先列建议供确认。没听到原因就把推测标出来，获得确认再记。能靠程序检查的约束，可以写成自动检查。审美判断要保留上下文。
+
+**假想例子。** 有人把购物车开合动画从 400 毫秒改到 200 毫秒。仅凭这次改动，只知道他选了较短版。若他解释“连续比价时，等它打开会打断我”，可提议在频繁切换的面板里优先保留连续操作。下次做抽屉菜单时试试快速反向操作，看看用户还要不要等。庆祝通关的镜头不自动继承 200 毫秒。若按钮根本没收到输入，先修程序。
+
+**为什么模型进步以后还值得留？** 这是一个可以检验的判断。通用知识和固定操作可能很快过时。更难凭常识恢复的，是特定场景里谁选了什么、为什么，以及哪次反例推翻了旧规则。换模型时拿新任务对照，有没有这条说明，结果会不会不同？反复无增益或引发误判的规则应重写或撤下。
+
+### 推荐文献与四个原仓
+
+第一次读英文，先找 **description**（用来做什么）、**when**（什么情况下）、**skip**（哪步能省）。遮住译文，试着用一句中文说“再多知道什么，我就会换一种做法”。下面按问题选一组即可。原仓指向当前版本，具体技能链接保留本次阅读的版本。
+
+1. **动效为何这样做。** [Emil Kowalski 的自述与作品](https://emilkowal.ski/)列出他在 Linear、Vercel 的设计工程经历和 Sonner、Vaul 组件。先读[《让助手学会设计取舍》](https://aiforui.dev/agents-with-taste)的缓动选择图，看“进入画面”和“画面内移动”怎样分开。再从[技能页](https://aiforui.dev/skills)或[原仓](https://github.com/emilkowalski/skills)打开 [Ask Emil 首段](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/ask-emil)（打开 `SKILL.md`） 和 [Learn Taste 的 Hard Rules](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/learn-taste)（打开 `SKILL.md`），比较“这次选什么”和“下次留下什么”。
+2. **下一步为什么要做试验。** [Matt Pocock 的工程课程](https://www.aihero.dev/skills-catalog) · [原仓](https://github.com/mattpocock/skills)。先读[第 2 课常见问题](https://www.aihero.dev/skills-ask-matt)里为什么一张固定顺序表会误导人。再看 [Ask Matt 原文](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md)怎样按项目大小决定省掉哪些步骤。
+3. **游戏为什么要从四个方向查。** Abhishek Barali 维护的[游戏开发技能原仓](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)。先读[选路表的第一列](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/router/SKILL.md)，比较“讲讲跳跃”“修一下跳跃”和“做一款小游戏”。再看[赛车例子和四个查找方向](03-CS-Engineering.md#同一场赛车里的三种-game-loop)。
+4. **三维场景缺什么。** [CloudAI-X 的 Three.js 技能原仓](https://github.com/CloudAI-X/threejs-skills)。先看 [Lighting 灯光](https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-lighting)（打开 `SKILL.md`）开头的适用版本，再看 [Performance 性能](https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-performance)（打开 `SKILL.md`） 的 Measure First（先测量）。会写灯光代码、能在项目版本上运行、最后画面够快，要分别检查。[三维场景的九个常见问题](03-CS-Engineering.md#一条林荫路要用哪些-threejs-资料)。
+
+**这类指南从哪来。** 2026 年 6 月 17 日 [Matt 的提交](https://github.com/mattpocock/skills/commit/df129fcfce61)已有 Ask Matt。11 月 12 日 Emil 合入[设计纠正如何留下](https://github.com/emilkowalski/skills/pull/48)，11 月 15 日再合入[选择技能的说明](https://github.com/emilkowalski/skills/pull/52)。后者开头讲到技能太多很难记，提及 Ask Matt 和主动调用。可以确认作者在这里做过对照，不能推断谁首创了所有类似方法。
+
+**继续看作者的公开讨论。** [Emil](https://x.com/emilkowalski) 看交互细节，[Matt](https://x.com/mattpocockuk) 看工程取舍，[Abhishek](https://x.com/chillllguy619) 是游戏技能仓库署名维护人，[CloudAI-X](https://x.com/cloudxdev) 对应 Three.js 技能，[Bruno Simon](https://x.com/bruno_simon) 可搭配[可交互场景原仓](https://github.com/brunosimon/folio-2025)阅读。关注线索与一手证据分开，看到具体做法后回原仓查版本。
+
+**关联**　[技能的技能还能往上问吗](08-Psychology-Cognition.md#39-元认知metacognition与反思的层次) · [把偏好带回实际检验](03-CS-Engineering.md#一次纠正怎样影响下一次设计)

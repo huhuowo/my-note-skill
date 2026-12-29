@@ -1,6 +1,6 @@
 # 03 · 计算机科学、系统底层与软件工程
 
-> 所属门类：**二、计算、网安与 AI** ｜ 共 111 条
+> 所属门类：**二、计算、网安与 AI** ｜ 共 144 条
 
 [知识树总索引](00-Index.md) · [数学统计与逻辑](01-Math-Logic.md) · [自然科学](02-Natural-Science.md) · **CS 与工程** · [网安与法务](04-CyberSecurity.md) · [AI 原理](05-AI-Foundations.md) · [Agent 工程](06-AI-Agent-Systems.md) · [经管与博弈](07-Econ-Finance-Game.md) · [心理与认知](08-Psychology-Cognition.md) · [哲史与社科](09-Philosophy-History-Soc.md) · [文艺与媒介](10-Culture-Media.md)
 
@@ -10,6 +10,8 @@
 - [4. CGI电脑生成图像简介](#4-cgi电脑生成图像简介)
 - [5. 高内聚低耦合](#5-高内聚低耦合)
 - [6. Godot 游戏引擎](#6-godot-游戏引擎)
+  - [三个游戏引擎 · 撞墙、举盾、画面和碰撞范围](#人物撞墙停住再举盾godotunity-和虚幻引擎)
+  - [GDBox 与 Godot 的分工](#gdbox-怎样帮-ai-试玩-godot-游戏)
 - [7. Git、GitHub 与 PR（Pull Request）入门速查](#7-gitgithub-与-prpull-request入门速查)
 - [8. cURL（curl）与“curl 实测”](#8-curlcurl与curl-实测)
 - [9. HTTP 状态码（重点：401、402 与常见 4xx）](#9-http-状态码重点401402-与常见-4xx)
@@ -29,6 +31,9 @@
 - [23. 边界情况（Edge Case）与「保持边界情况一致」](#23-边界情况edge-case与保持边界情况一致)
 - [24. 钩子（Hook）：在别人的流程里挂一个「到点就叫我」](#24-钩子hook在别人的流程里挂一个到点就叫我)
 - [25. 继承、多态（含 C++ 虚函数表底层）与设计模式](#25-继承多态含-c-虚函数表底层与设计模式)
+  - [从游戏音量看 C++ 的类、对象和 public](#从游戏音量看-c-的类对象和-public)
+  - [用 C++ 理解设计模式与单例](#用-c-理解设计模式与单例)
+  - [Java 单例模式（Singleton）](#java-单例模式singleton)
 - [26. 服务器机柜 / 机架（Server Rack）](#26-服务器机柜--机架server-rack)
 - [27. 粒度（Granularity）与「成员粒度」](#27-粒度granularity与成员粒度)
 - [28. 预发布环境验收（Staging Verification）与蓝绿切换](#28-预发布环境验收staging-verification与蓝绿切换)
@@ -69,6 +74,7 @@
 - [63. IK 与 FK（反向运动学 vs. 正向运动学）](#63-ik-与-fk反向运动学-vs-正向运动学)
 - [64. 前端与后端分工及主流技术栈（Frontend vs. Backend）](#64-前端与后端分工及主流技术栈frontend-vs-backend)
 - [65. Loop（循环）、迭代与反馈](#65-loop循环迭代与反馈)
+  - [同一场赛车里的三种 Game Loop](#同一场赛车里的三种-game-loop)
 - [66. 唯一博弈猜想（Unique Games Conjecture, UGC）](#66-唯一博弈猜想unique-games-conjecture-ugc)
 - [67. FFmpeg（开源音视频底层引擎与封装/编解码流水线）](#67-ffmpeg开源音视频底层引擎与封装编解码流水线)
 - [68. Canvas 二维动画与逐帧渲染](#68-canvas-二维动画与逐帧渲染)
@@ -87,8 +93,18 @@
 - [81. 关卡流送与世界分区（Level Streaming / World Partition）](#81-关卡流送与世界分区level-streaming--world-partition)
 - [82. 灰模、低模、建模与渲染](#82-灰模低模建模与渲染)
   - [JavaScript 程序化建模与 WebGL 2 渲染](#从一面塔墙到一帧画面javascriptthreejs-与-webgl-2)
+  - [浮空城从离线短片到网页漫游](#浮空城怎样从短片变成能走的网页雨落牢狱)
 - [83. 网页三维渲染与内置浏览器（Three.js、WebGL 与 GLSL）](#83-网页三维渲染与内置浏览器threejswebgl-与-glsl)
+  - [实时渲染架构 · 从选镜头到交付](#书市的一帧从哪儿来实时渲染架构)
+  - [多遍渲染、深度缓冲与逆投影 · 远楼和近栏杆](#从一帧画面找回空间位置多遍渲染深度缓冲与逆投影)
+  - [分区调色、光晕与高光压缩 · 接触阴影、树叶、远雾与太阳遮挡](#湖边一盏灯怎样显得亮glsl分区调色光晕与高光压缩)
+  - [AO、SSAO 和接触阴影 · 看哪种暗会跟灯走](#鞋底附近为什么会暗aossao-与接触阴影)
+  - [体积光 · 灯泡、空气和地面](#为什么能从侧面看见一束光体积光与光晕)
+  - [Benchmark · 用书市长影做对照试验](#怎样证明开关真的有用benchmark-与基线)
+  - [正交相机与透视相机 · 雨中帆船](#船开远了为什么没有变小正交相机透视相机和-threejs)
+  - [拖尾渲染 · 船已转弯，旧浪为什么还在](#船已转弯旧浪为什么还在trail-rendering拖尾渲染)
   - [Humanoit 的局部形变与次表面散射](#抬脚趾时脚背的筋为什么会动humanoit-的局部形变与次表面散射)
+  - [一条林荫路要用哪些 Three.js 资料](#一条林荫路要用哪些-threejs-资料)
 - [84. GitHub Pages 静态托管、浏览器运行与源码可见性](#84-github-pages-静态托管浏览器运行与源码可见性)
 - [85. 项目结项、版本封版与资料归档（能说“封盘”吗）](#85-项目结项版本封版与资料归档能说封盘吗)
 - [86. 场景拼装与几何接缝（Scene Assembly / Mesh Seams）](#86-场景拼装与几何接缝scene-assembly--mesh-seams)
@@ -96,6 +112,8 @@
 - [88. Rust 的内存安全、panic 与 expect（用 Rust 重写上帝）](#88-rust-的内存安全panic-与-expect用-rust-重写上帝)
 - [89. 全双工以太网与 CSMA/CD（互斥关系而非组合形式）](#89-全双工以太网与-csmacd互斥关系而非组合形式)
 - [90. 着色器、贴图与材质（Shader）](#90-着色器贴图与材质shader)
+  - [菲涅耳效应 · 为什么斜看水面倒影更强](#菲涅耳效应fresnel-effect与水面的倒影)
+  - [叶片材质 · 看见背面、剪出叶形和透光](#背光的叶子为什么亮双面材质透光与次表面散射)
 - [91. WAV 与 GLB 文件格式（波形音频容器 vs. 二进制 3D 模型包）](#91-wav-与-glb-文件格式波形音频容器-vs-二进制-3d-模型包)
 - [92. VBScript（.vbs 文件）与 Windows 无黑框启动壳](#92-vbscriptvbs-文件与-windows-无黑框启动壳)
 - [93. 网关（Gateway）：网络层默认网关 vs. API 网关 / 模型中转站](#93-网关gateway网络层默认网关-vs-api-网关--模型中转站)
@@ -117,6 +135,40 @@
 - [109. 骨架表征与动作相似度分析](#109-骨架表征与动作相似度分析)
 - [110. Plugin（插件：软件通用扩展机制与 AI Agent 插件包）](#110-plugin插件软件通用扩展机制与-ai-agent-插件包)
 - [111. Gitea（轻量级开源 Git 代码托管平台与 Gitea.com）](#111-gitea轻量级开源-git-代码托管平台与-giteacom)
+- [112. 硬盘（HDD / SSD）与软盘（Floppy Disk）](#112-硬盘hdd--ssd与软盘floppy-disk)
+- [113. MT/s（百万次传输每秒）与 MHz（内存速率与带宽换算）](#113-mts百万次传输每秒与-mhz内存速率与带宽换算)
+- [114. Node.js 与 CJS（CommonJS，含 .cjs / .mjs / ESM 辨析）](#114-nodejs-与-cjscommonjs含-cjs--mjs--esm-辨析)
+- [115. 元宇宙（Metaverse）、共享虚拟世界与互操作性](#115-元宇宙metaverse共享虚拟世界与互操作性)
+- [116. 端到端（End-to-End / E2E：网络、AI 架构与 Agent 工作流三语境）](#116-端到端end-to-end--e2e网络ai-架构与-agent-工作流三语境)
+- [117. 工程控制论（Engineering Cybernetics：定义、哲学渊源与诞生初衷）](#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷)
+  - [一次纠正怎样影响下一次设计](#一次纠正怎样影响下一次设计)
+- [118. PID 控制器与 PID 调参（比例-积分-微分负反馈）](#118-pid-控制器与-pid-调参比例-积分-微分负反馈)
+- [119. W3C（万维网联盟）与知识建模](#119-w3c万维网联盟与知识建模)
+- [120. 开放世界假设（Open World Assumption，OWA）](#120-开放世界假设open-world-assumptionowa)
+- [121. GenNBV 与主动选择下一视角](#121-gennbv-与主动选择下一视角)
+- [122. Hypothesis 与基于性质的测试](#122-hypothesis-与基于性质的测试)
+- [123. StrykerJS 与变异测试](#123-strykerjs-与变异测试)
+- [124. Charity Majors 与软件可观测性](#124-charity-majors-与软件可观测性)
+- [125. 体积光（Volumetric Lighting / 丁达尔光束 / God Rays）](#125-体积光volumetric-lighting--丁达尔光束--god-rays)
+- [126. LOD（Level of Detail，细节层次 / 多细节层次）](#126-lodlevel-of-detail细节层次--多细节层次)
+- [127. SRT（SubRip 字幕文件格式，附导出 SRT 与同名协议辨析）](#127-srtsubrip-字幕文件格式附导出-srt-与同名协议辨析)
+- [128. 希尔排序（Shell Sort / 缩小增量排序）](#128-希尔排序shell-sort--缩小增量排序)
+- [129. 分布式系统、分布式控制与分布式决策（含「分布式」课程与同名术语辨析）](#129-分布式系统分布式控制与分布式决策含分布式课程与同名术语辨析)
+- [130. PSPACE、PSPACE-完全与推箱子（Sokoban）为什么仍有成熟求解器](#130-pspacepspace-完全与推箱子sokoban为什么仍有成熟求解器)
+- [131. AMD 线程撕裂者（Threadripper）与 Intel i7-14700KF（CPU 定位与后缀速查）](#131-amd-线程撕裂者threadripper与-intel-i7-14700kfcpu-定位与后缀速查)
+- [132. VRC 模（VRChat Avatar）与实时角色 3D 建模专业管线速查](#132-vrc-模vrchat-avatar与实时角色-3d-建模专业管线速查)
+- [133. TLC 闪存（Triple-Level Cell）与 SLC / MLC / QLC 辨析](#133-tlc-闪存triple-level-cell与-slc--mlc--qlc-辨析)
+- [134. Playwright 与浏览器自动化](#134-playwright-与浏览器自动化)
+- [135. MATLAB（矩阵实验室：数值计算环境与编程语言）](#135-matlab矩阵实验室数值计算环境与编程语言)
+- [136. SSH 远程主机与云任务](#136-ssh-远程主机与云任务) · [SSH 公钥、私钥和开发者 Token 各管什么](#ssh-公钥私钥和开发者-token-各管什么)
+- [137. 项目管理与多智能体协作](#137-项目管理与多智能体协作)
+- [138. 分布式并发开发和测试](#138-分布式并发开发和测试) · [调度需要智能吗](#调度需要智能吗) · [Ubuntu 上两个任务怎样共用一张显卡](#ubuntu-上两个任务怎样共用一张显卡)
+- [139. 约束理论（Theory of Constraints，TOC）](#139-约束理论theory-of-constraintstoc)
+- [140. 真实地形怎样进入三维动画（Copernicus GLO-30 与 Terrain Tiles）](#140-真实地形怎样进入三维动画copernicus-glo-30-与-terrain-tiles)
+- [141. Container（容器）与 AutoDL 的两种运行方式](#141-container容器与-autodl-的两种运行方式)
+- [142. VOX（MagicaVoxel 体素模型文件）](#142-voxmagicavoxel-体素模型文件)
+- [143. Armoury Crate（奥创智控中心）与 CPU 占用率](#143-armoury-crate奥创智控中心与-cpu-占用率)
+- [144. ThinkPad 与键盘上的小红点（TrackPoint）](#144-thinkpad-与键盘上的小红点trackpoint)
 ## 1. 灰度测试
 
 灰度测试（Gray Testing），也称灰度发布或金丝雀发布（Canary Release），是一种在软件产品正式发布前，选择特定人群试用，并逐步扩大试用范围，以便及时发现问题并修正的渐进式发布策略。
@@ -233,6 +285,12 @@ SFM（Source Filmmaker）：一种常见的 CGI 制作工具，很多网络上�
 - 把评分结果的存档从 JSON 换成 SQLite，若存档与评分的接口保持一致，`grade(answers, answerKey)` 及独立的评分测试应当仍能照常使用。
 - 高低是相对判断。结合经常发生的改动，看职责是否集中、影响会不会扩散。文件数、类数和接口数都不是通用分数。
 
+### 把桌面挂件做成一个入口，内部怎样解耦
+
+在这个例子里，「聚合」说的是把查额度、鼠标跟随和动态角色整合在一个入口。「内聚」看每个模块里的活是否围绕同一个职责。「解耦」看一处改变会牵动多少别的部分。这里的聚合取日常的功能整合含义，另有 UML 的整体与部分关系、领域驱动设计中的聚合等专门用法。
+
+例如任务端只发 `thinking`，角色适配层根据模型决定低头幅度。替换角色后，如果要连额度接口一起改，两个模块仍绑得太紧。若只需调新角色的眼睛位置、动作范围和点击区域，查额度和任务端都能照常工作，这就是解耦在起作用。两只角色能否共用一个播放器，还取决于各自的模型格式。参见 [动态立绘](10-Culture-Media.md#67-live2d-与虚拟主播的动态立绘以-gpt-龙娘为例)。
+
 ### 迁移到组织知识和判断证据
 
 分类时问「这些材料共同回答什么」，判断可信度时问「它们共同依赖什么」。十篇报道若都转述同一份声明，就共享一条证据链。原始声明与独立核验可以放在同一问题下面，同时保留两份材料各自的出处和凭据。这是对分组与依赖的类比。
@@ -250,6 +308,48 @@ SFM（Source Filmmaker）：一种常见的 CGI 制作工具，很多网络上�
 **编程入口**　GDScript 是贴合编辑器的脚本语言，语法用缩进组织代码。已有 C++ 基础时，可以用对象和组合的经验理解节点树。也可用支持 .NET 的 Godot 版本写 C#，或通过 GDExtension 接入 C++ 原生扩展。
 
 **参考**　[Godot 官方简介](https://docs.godotengine.org/en/stable/about/introduction.html) · [节点与场景](https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html) · [Godot 设计哲学](https://docs.godotengine.org/en/stable/getting_started/introduction/godot_design_philosophy.html)。
+
+### 人物撞墙停住再举盾（Godot、Unity 和虚幻引擎）
+
+**按住向右，人物走到墙边停住。再按举盾，他站在原地把盾抬起来。** 这几秒可以拆成三个问题。按键告诉程序玩家想往哪走。移动程序检查人物和墙用来判断相撞的形状，发现再往右就会重叠，于是停止向右移动。防御键仍能触发举盾动作。至于盾能不能挡箭，得由游戏另定规则，比如只在盾抬稳后挡住从正面飞来的箭。
+
+**同一个人怎样装起来？** 这里让 Godot 和 Unity 用二维人物举例，虚幻引擎用三维人物。三款引擎都能做三维。这是三种可行的搭法，名字不必一一配对。
+
+| 这一步谁负责 | Godot 二维 | Unity 二维 | 虚幻引擎（UE）三维 |
+| --- | --- | --- | --- |
+| 把人放进关卡 | 用 `CharacterBody2D` 当角色根节点，下面可以接四个子节点 | 建一个叫 Player 的游戏对象，`Transform` 记录位置、朝向和缩放 | 用 `Character` 这种能放进关卡的角色对象。它属于引擎称为 `Actor` 的一大类对象 |
+| 往右走 | 根节点上的脚本读按键，调用移动和碰撞检测 | 自己写的 `PlayerController` 读按键，交给二维刚体 `Rigidbody2D` 处理物理运动 | 角色逻辑送入移动意图，`CharacterMovement` 组件处理行走等移动 |
+| 哪里碰墙 | `CollisionShape2D` 给角色提供碰撞形状 | 挂长方形等具体碰撞组件，它们统称 `Collider2D` | `CapsuleComponent` 用一根两端圆滑的胶囊包住身体，供移动时检测碰撞 |
+| 眼睛看见什么 | `Sprite2D` 显示人物图片，`AnimationPlayer` 按时间播放举盾动作 | `SpriteRenderer` 显示人物图片，脚本可换成举盾图，需要连续动作时再配动画 | `SkeletalMesh` 是由骨骼带动的角色模型，可播放举盾动画 |
+| 从哪里看 | `Camera2D` 可随角色移动 | 这五个组件里没列镜头，可在场景中另放相机 | 可另加 `CameraComponent` 决定观察位置和视野 |
+
+**试着只换一张图。** 把盾画长一倍，人物能走多近才碰墙？只要移动用的形状和逻辑没改，身体仍停在原地，盾尖却可能已经画进墙里。试着打开碰撞轮廓，再从侧面看一次，就能分清是人物穿过墙，还是模型超出了碰撞范围。判断箭有没有打到盾，可以单独检查攻击方向或盾牌范围，无须把走路用的胶囊整体放大。
+
+**再把三个选择分开。**
+
+- **世界组织**管零件挂在哪里。Godot 用父子节点搭场景，Unity 给游戏对象挂组件，UE 给关卡中的对象配组件。三者都能组合，也都能表达父子关系。
+- **绘制路线**管形状、材质、灯光怎样变成一帧。举个三维例子，前向绘制常在画物体时算光，延迟绘制先记下看得见的表面信息，再集中算光。Godot 的 Forward+、Mobile、Compatibility 是几种渲染器选项。Unity 的内置管线、通用管线（URP）和高清管线（HDRP）是成套的绘制方案。UE 桌面常用延迟绘制，也支持前向绘制。这些选项不在同一层，不能逐个对号。换绘制路线可能要重做盾牌高光，挡箭规则仍可沿用。
+- **许可**管可以怎样使用和分发。Godot 引擎采用 MIT 许可，Unity 编辑器和 UE 各有自己的使用条款。能查看引擎源码不等于能任意再分发，外部模型和贴图另查各自授权。许可不能推断画质或人物组织方式。
+
+**跨引擎带走什么？** 保留玩法和验收情形，例如贴墙仍能举盾，盾抬稳后正面中箭不扣血，背面中箭照常受伤。按目标引擎重新接输入、坐标、碰撞和动画时机，再跑同样三项检查。这是设计示例，尚未在三款引擎分别实测。
+
+**官方文档**　[Godot 二维角色](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html) · [Unity 游戏对象](https://docs.unity3d.com/6000.0/Documentation/Manual/GameObjects.html)与[二维碰撞组件](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider2D.html) · [UE 角色及其三个基本组件](https://dev.epicgames.com/documentation/en-us/unreal-engine/characters-in-unreal-engine) · [相机组件](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Camera/UCameraComponent?application_version=5.5)
+
+**绘制与许可**　[Godot 渲染器](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html) · [Unity 绘制管线](https://docs.unity3d.com/6000.0/Documentation/Manual/render-pipelines.html) · [UE 前向绘制](https://dev.epicgames.com/documentation/en-us/unreal-engine/forward-shading-renderer-in-unreal-engine) · [Godot 许可](https://godotengine.org/license/) · [Unity 编辑器条款](https://unity.com/legal/editor-terms-of-service/software) · [UE 用户许可](https://www.unrealengine.com/en-US/eula/unreal) · [广州书市的一帧](#书市的一帧从哪儿来实时渲染架构)
+
+### GDBox 怎样帮 AI 试玩 Godot 游戏
+
+**引擎与开发工具**　Godot 负责运行场景、响应按键、计算碰撞和绘制画面。GDBox（GODOT BOX）是给 Godot 4 配套的第三方开源开发工具，可以把修改工程、运行游戏、观察结果和分派任务交给 AI。也可以从 [Godot 命令行](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)直接运行工程。
+
+**直接用 Godot，还是加上 GDBox？**　两条路都能做同一个游戏。Godot 本来就能[模拟输入](https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html#actions)和[截取画面](https://docs.godotengine.org/en/stable/classes/class_viewport.html#class-viewport-method-get-texture)。直接开发时，我们自己写测试脚本或复用测试库。加上 GDBox 后，Codex 可以直接指定按键、时间和要观察的属性。要让 AI 看到编辑器里当前选中的节点，还要启用 GDBox Link 插件。
+
+**谁在做决定？**　按 [GDBox 命令行说明](https://github.com/ueboxai/gdbox/blob/main/packages/cli/README.md)，外部助手能只调用单项工具，也可以把整件任务交给 GDBox 内置助手。前者保留原来的对话和分工，后者要另外交代背景。使用这些接口需要运行 GDBox。玩家运行普通的离线游戏不需要这个开发工作台。
+
+**松开空格后发生了什么？**　[《龙骑士大赛》第二期片尾](https://www.bilibili.com/video/BV1K5Sgz7Ef6/?t=5772)用赛车演示了一个容易漏掉的错误。按下空格，车加速了。松开空格，氮气加速却没停。要测出来，就得把按下和松开都写进输入序列，记录前后车速和加速状态。[GDBox 试玩脚本](https://github.com/ueboxai/gdbox/blob/7f202bb2bab5a7679952445778ecfbd72387f4d4/resources/godot/gdbox_run.gd#L83-L107)确实支持按帧安排输入、观察节点属性和截图。至于松手后保留多久惯性才好玩，要由玩家试。片尾标为操作示意，比赛中的多轮返工和用量也不能当成软件自带额度。见 [项目说明](https://github.com/ueboxai/gdbox#readme)和[团队模式](https://github.com/ueboxai/gdbox/releases)。
+
+**从空格到仪表**　本机加速仪表用 Godot 4.8 运行。键盘消息经 Windows 传入，或由 [GDBox 构造按键事件](https://github.com/ueboxai/gdbox/blob/v0.4.0/resources/godot/gdbox_run.gd#L388-L399)。两条路都交给 Godot 的输入系统。仪表脚本每秒在 `_physics_process` 里查 60 次[空格是否仍按着](https://github.com/godotengine/godot/blob/4.8-stable/core/input/input.cpp#L335-L342)，按住每步加 2，松手每步减 1.5，速度限制在 0 到 120。每步用 `queue_redraw()` 预约重画，等引擎调用 `_draw()`，才把速度取整写上表盘，并将最近 360 次读数画成曲线。显示器刷新率和每秒计算次数可以不同。
+
+**逐步看松手**　GDBox 在 0.25 秒发出按下，0.85 秒发出松开。[测试脚本先发事件再读属性](https://github.com/ueboxai/gdbox/blob/v0.4.0/resources/godot/gdbox_run.gd#L447-L466)。发松开时仪表上次计算的速度是 72，加速标志仍为真。下一步约 0.87 秒读到加速已关、速度 70.5，按绘制规则应显示 071。1.65 秒归零。这里测到的是游戏里的状态变化，键盘、显卡和显示器合起来有多少延迟要另测。
 
 ## 7. Git、GitHub 与 PR（Pull Request）入门速查
 
@@ -664,6 +764,151 @@ SFM（Source Filmmaker）：一种常见的 CGI 制作工具，很多网络上�
 - **设计模式 vs. 算法/数据结构 vs. 软件架构**：算法管「怎么算得快、省内存」；设计模式管「局部几个类/模块怎么组织才好扩展」；软件架构管「整个系统的全局分层、边界、通信与部署」。**切忌为了炫技强行套模式**（过度设计反而制造复杂垃圾代码）。
 
 **关联**　[5. 高内聚低耦合](#5-高内聚低耦合) · [18. 值类型容器（Value-Type Container / 值语义容器）](#18-值类型容器value-type-container--值语义容器) · [24. 钩子（Hook）：在别人的流程里挂一个「到点就叫我」](#24-钩子hook在别人的流程里挂一个到点就叫我) · [2. 多 Agent 协作的四项工程底座](06-AI-Agent-Systems.md#2-多-agent-协作的四项工程底座)
+
+### 从游戏音量看 C++ 的类、对象和 public
+
+`int x = 50;` 里，`int` 是类型，`x` 是变量名。读 `Settings a;` 也用这个顺序。编译器已经认识 `int`，我们通过 `class` 教它认识 `Settings` 这个新类型。定义类时写下每份游戏设置包含哪些数据、能做哪些事。创建对象时才有具体的一份设置。
+
+```cpp
+#include <iostream>
+class Settings {
+public:
+    int volume = 50;
+    void mute() { volume = 0; }
+};
+int main() {
+    {
+        Settings a;
+        Settings b;
+        a.mute();
+        std::cout << a.volume << " " << b.volume << '
+';
+    }
+    {
+        Settings a;
+        Settings& b = a;
+        a.mute();
+        std::cout << a.volume << " " << b.volume << '
+';
+    }
+}
+```
+
+**点号**　`a.volume` 读作「a 的音量」，`a.mute()` 读作「让 a 静音」。这里的 `mute` 是写在类里的函数，`void` 表示它不返回值。用 `a` 调用，就把 `a` 自己那一份音量改成 0。
+
+**两个版本只换了一行。** 本机 g++ 以 C++17 编译，第一段输出 `0 50`，第二段输出 `0 0`。`Settings b;` 创建第二份设置。`Settings& b = a;` 给第一份设置再起一个名字。这一行里的 `&` 表示引用。写成 `&a` 时，才是取对象的地址。
+
+**谁能直接改？** `public:` 让类外面的代码也能访问接下来的成员，直到下一个访问标记或类定义结束。把 `volume` 放到 `private:` 下，把 `mute()` 留在 `public:` 下，就能让外面使用静音功能，同时挡住 `a.volume = -500;`。本机编译验证，类外直接读取私有音量会报错，调用公开的静音函数通过。用 `class` 定义时，没写访问标记的开头部分默认是私有的。
+
+**再读单例。** 上面已经能共享。单例额外限制了创建入口。`Settings() {}` 是创建对象时运行的构造函数，空花括号表示函数体里没有额外操作。把它设成私有，外面的 `main` 就不能直接写 `Settings a;`，类自己的 `getInstance()` 仍能创建并保留一份。`Settings::getInstance()` 表示调用这个类提供的函数，`::` 左边写类名。下一节的 `get()` 和这里的 `getInstance()` 作用相同。
+
+**推荐原文**　先看 C++ 标准草案 [class.pre 第 1 段](https://eel.is/c++draft/class.pre#1) 对类的定义，再看 [class.access.general 的例 1](https://eel.is/c++draft/class.access.general) 对比默认访问权限。
+
+### 用 C++ 理解设计模式与单例
+
+**设计模式就是给反复出现的软件设计问题，总结出一种有名字、可以复用的解决思路。** 比如游戏里，谁负责创建设置对象？菜单和音频模块怎么找到它？以后要是有两个玩家，各自的音量怎么办？先回答这些问题，再决定用哪种写法。
+
+**第一步，先分清两份和一份。** 下面两个代码块各自独立。普通的 `Normal` 允许随时创建对象。
+
+```cpp
+struct Normal { int volume = 50; };
+
+{
+    Normal a, b;      // 两份，初始值恰好相同
+    a.volume = 10;    // b.volume 仍为 50
+}
+{
+    Normal s;
+    Normal& a = s;
+    Normal& b = s;    // a、b 都是 s 的别名
+    a.volume = 10;    // b.volume 也变成 10
+    Normal other;     // 仍可以另建一份
+}
+```
+
+**第二步，让类管住创建入口。** 如果要求通过正常接口只能拿到同一个对象，还要让程序各处都能找到它，可以用单例模式。下面的类替换上例的普通类型。
+
+```cpp
+class Settings {
+    Settings() = default;
+
+public:
+    int volume = 50;
+
+    static Settings& get() {
+        static Settings s;
+        return s;
+    }
+
+    Settings(const Settings&) = delete;
+    Settings& operator=(const Settings&) = delete;
+};
+
+int main() {
+    Settings& a = Settings::get();
+    Settings& b = Settings::get();
+    a.volume = 10;       // b.volume 现在是 10
+    // Settings other;   // 构造函数私有，无法从外部直接创建
+    // Settings copy = a; // 禁止拷贝构造
+}
+```
+
+**两个 `static` 各管什么？** 函数前的 `static` 让你可以直接写 `Settings::get()`。函数里的 `static` 让 `s` 在函数返回后继续存在，下次调用仍返回它。`Settings&` 表示返回引用。最后两行 `= delete` 分别禁用拷贝构造和拷贝赋值。这里禁用拷贝构造是为了防止复制出第二个对象，赋值本身不会创建新对象。
+
+**和 Java 对上看。** C++ 的 `Settings& a = Settings::get();` 对应下面 Java 的 `Settings a = Settings.getInstance();`。C++ 的 `&a == &b` 比较地址，下面 Java 的 `a == b` 比较两个引用是否指向同一对象。
+
+**本机实测**　用 g++ 15.2.0 和 C++17 分别打印 `b.volume` 与 `&a == &b`。普通两个对象得到 `50 false`，传引用和单例都得到 `10 true`。对单例分别尝试直接构造和拷贝构造，编译器均拒绝。
+
+**什么时候省掉单例？** 如果菜单和音频模块需要共用一份设置，在 `main` 创建一份再传引用就够了。以后要给两个玩家各自保留设置，也能直接创建两份。记模式时先想它限制了什么，再想需求改变后这个限制是否仍然合适。
+
+**推荐原文**　先看 Refactoring.Guru [Singleton 的 Problem 一节](https://refactoring.guru/design-patterns/singleton#problem)，找出「限制实例数量」与「提供统一入口」两个目标。再查 [C++ 标准草案的声明语句一节](https://eel.is/c++draft/stmt.dcl#3)，看局部静态变量的动态初始化在什么时候执行。
+
+**五种模式怎么分？**　按主要解决的问题分。下面沿用游戏声音做例子。
+
+| 类别 | 设计模式 | 游戏中的例子 |
+| --- | --- | --- |
+| 创建型，决定对象怎样产生 | 单例 | 把创建全局音量设置的入口收进类里，各处都拿同一份 |
+| 创建型，决定对象怎样产生 | 工厂方法 | 各平台播放器由对应的子类创建，游戏共用的播放流程不需要知道具体播放器类型 |
+| 结构型，决定对象怎么组合 | 装饰器 | 在原播放器外包一层回声效果，调用者仍然使用同一个播放接口 |
+| 行为型，决定对象如何配合 | 观察者 | 音量变化时，通知已登记的滑块和扬声器图标更新 |
+| 行为型，决定对象如何配合 | 策略 | 同一个音量滑块可以换用线性或对数换算算法，滑块本身不用重写 |
+
+**推荐原文**　对照 Refactoring.Guru 的[分类依据](https://refactoring.guru/design-patterns/classification)和[分类目录](https://refactoring.guru/design-patterns/catalog)，先看每一类解决的问题。口语里的「工厂」泛指集中创建对象的做法，表中举的是工厂方法。
+
+### Java 单例模式（Singleton）
+
+程序有两个窗口，都要读写同一份主题设置。**单例模式**让类自己保存唯一的实例，其他地方通过统一入口拿到它。下面是一个简化的单线程例子。
+
+```java
+final class Settings {
+    private static final Settings INSTANCE = new Settings();
+    private Settings() {}
+
+    public static Settings getInstance() {
+        return INSTANCE;
+    }
+
+    String theme = "light";
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Settings a = Settings.getInstance();
+        Settings b = Settings.getInstance();
+        System.out.println(a == b);   // true
+        a.theme = "dark";
+        System.out.println(b.theme);  // dark
+    }
+}
+```
+
+**为什么调用两次，只有一个对象？**　类初始化时，`new Settings()` 执行一次。`private` 构造器让外部代码无法直接创建新实例。`static` 让类持有这份引用，`final` 让它始终指向同一个对象。每次调用 `getInstance()` 都只执行 `return INSTANCE`。这类写法常叫「饿汉式」。
+
+**怎么判断？**　`a` 和 `b` 是两个引用。对这里的对象引用用 `==`，比较的是它们是否指向同一个对象。把方法体换成 `return new Settings();`，两次调用就会各建一份，即使最初的主题都是 `light`，也会先输出 `false`，再输出 `light`。
+
+**适用范围**　如果要求每个窗口有独立的主题，就应该让每个窗口各持一份设置。即便只用一份，也可以由程序入口创建后传给两个窗口。单例的唯一性限于同一个类加载器加载的这个类，多个线程同时改设置还要另行处理并发。
+
+**推荐原文**　先带着「谁能调用构造器」读 Oracle《Java 语言规范》Java SE 21 [§8.8.10](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.8.10)，再看 [§12.4.1 类初始化时机](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.1) 和 [§15.21.3 引用相等](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3)。上例为自拟，注释标出预期输出。
 
 ## 26. 服务器机柜 / 机架（Server Rack）
 
@@ -1358,6 +1603,14 @@ GPU 硬件核心并行执行
 - **AI 编程是终于造出银弹了吗？**：主流工程共识认为，LLM/Agent 把**偶发复杂度（写代码、搭脚手架、补单测）**压到了接近电费，却把**本质复杂度**彻底裸露出来——写代码变廉价后，把模糊需求精确规格化（Spec）、做独立验收与安全兜底成了真正瓶颈。正如 Brooks 早在 1986 年引用 David Parnas 的话：「自动编程历来只是用更高级语言编程的委婉说法。」
 - **与《苦涩的教训》的镜像关系**：[《苦涩的教训》](05-AI-Foundations.md#24-苦涩的教训the-bitter-lessonrich-sutton-2019)讲的是**封闭、有清晰判题标准域**中通用算力终将碾压手工技巧；《没有银弹》讲的是**开放人类现实域**里定义问题、顺应脏现场与应对变更的本质复杂度无法靠工具一键蒸发。
 
+**延伸讨论　代码便宜以后，还要复用什么？**
+
+[《程序员需要重新理解编程》下的讨论](https://www.bilibili.com/video/BV1CqS8zAEAz/#reply324166513217)把软件工程的起点归结为供给稀缺，又预言相对复杂的系统始终存在。这是评论者的判断。[1968 年软件工程会议报告](https://www.scrummanager.net/files/nato1968e.pdf)既讨论批量生产软件组件（§8.2），也讨论承诺与交付的落差（§7.1.2），还收录了 Dijkstra 用分层控制复杂度的论文（§9）。两类动机很早就并存。
+
+- **相对复杂**　同样的目标交给更强的工具，可能轻易就能完成。人也可能随之扩大目标，让更多规则、状态和使用场景相互影响。后者是一种可能，无法据此断定工作量或岗位数永远不变。
+- **重写的代价**　临时脚本可以随用随写。长期使用的程序常把过去发现的例外留在代码里。比如桌面挂件需要在同屏全屏时避让，普通最大化时仍显示。某些无边框全屏窗口也带最大化标记。只看这个标记就会误判。把这一例外做成测试，换实现后仍能检查原先的约定。
+- **AI 能帮到哪一步**　AI 也能找反例、澄清需求和比较设计。[Brooks 对本质困难的区分](https://www.cin.ufpe.br/~phmb/ip/MaterialDeEnsino/BrooksNoSilverBullet.html)没有规定这些工作永远由人承担。比较两种做法时，可以把下一次变更、验证和返工一起算进去。
+
 **关联**　[19. 技术债（Technical Debt）](#19-技术债technical-debt) · [29. 抽象层级（Abstraction Layer / 抽象层）](#29-抽象层级abstraction-layer--抽象层) · [37. 垂直切片（Vertical Slice）、行走骨架（Walking Skeleton）与动态分镜粗剪（Animatic）](#37-垂直切片vertical-slice行走骨架walking-skeleton与动态分镜粗剪animatic) · [24. 《苦涩的教训》（The Bitter Lesson，Rich Sutton 2019）](05-AI-Foundations.md#24-苦涩的教训the-bitter-lessonrich-sutton-2019) · [27. 交易成本（Transaction Cost）与科斯企业边界](07-Econ-Finance-Game.md#27-交易成本transaction-cost与科斯企业边界)
 
 ## 56. 研发与评测高频工程行话速查（门禁 / 预注册 / 消融 / 空换 / 吃狗粮 / 位精确对拍 / 回放法医）
@@ -1521,6 +1774,22 @@ GPU 硬件核心并行执行
 **易混点**　单曲循环可以原样重播。反馈循环（feedback loop）强调上轮结果会影响下一轮做法。死循环（infinite loop）指循环无法按预期退出。
 
 **关联**　[1. 人在回路HITL](06-AI-Agent-Systems.md#1-人在回路hitl) · [6. Godot 游戏引擎](#6-godot-游戏引擎)
+
+### 同一场赛车里的三种 Game Loop
+
+看见 loop（循环），先问**谁在重复做什么**。以一场过弯比赛为例。
+
+| 谁在重复 | 一圈里做什么 | 我该查哪里 |
+| --- | --- | --- |
+| 程序在运行 | 收到转向输入，更新车速和位置，画出下一帧。物理步与绘制帧未必一一对应 | [游戏主循环原文](https://github.com/munificent/game-programming-patterns/blob/master/book/game-loop.markdown) · [Godot 的两种更新](https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html) |
+| 玩家在玩 | 判断弯道，选刹车点和走线，看分段时间，下一个弯再试。这叫核心玩法循环（core loop） | [Roblox 的玩法设计说明](https://create.roblox.com/docs/production/game-design/core-loops) |
+| 开发者在改游戏 | 做出可玩的弯道，比较提前刹车、漂移、蹭墙三条跑法，改一处参数，重跑同一段 | [作者的赛车示例](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/README.md#game-loop) · [Game Loop 技能原文](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/workflows/game-loop/SKILL.md) |
+
+如果目标是让玩家愿意练漂移，结果蹭墙既快又稳，恰好说明“做出了漂移动画”还没有解决玩法问题。先固定起点、车和赛道，比较分段时间与出弯速度。改过之后再看新手是否仍能顺利过弯。这里是验证设计的例子，没有测出某款游戏的实际成绩。
+
+**四个查找方向。** [游戏技能库](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)按引擎、专项、游戏类型和工作流程组织资料。例如角色没跳，可以先查[输入有没有到角色](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/disciplines/input-systems/SKILL.md)（专项），再看[平台跳跃允许提前多久按键](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/genres/platformer/SKILL.md)（类型）和 [Godot 怎样落地](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/godot/godot-2d-movement/SKILL.md)（引擎）。要做完整可玩版本、反复试玩改进时，才需要上表第三行的流程。四个方向可以交叉选用，修一处故障不必走完四遍。
+
+**推荐读法**　先读[选路表](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/router/SKILL.md)里只问一个概念时该做什么，再读 Game Loop 顶部的排除条件。[和两份 Ask 指南对读](06-AI-Agent-Systems.md#48-帮人挑技能的技能与设计偏好askrouterlearn-taste)。
 
 ## 66. 唯一博弈猜想（Unique Games Conjecture, UGC）
 
@@ -1843,6 +2112,36 @@ arXiv是一个免费、公开的学术论文预印本平台，由康奈尔大学
 
 **核对入口**　项目 `城门两面/src/` 的 `turn-plan.mjs`、`angle-tower.js`、`dressed.js`、`world.js` 和 `eye.js`。[JavaScript](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) · [BufferGeometry](https://threejs.org/docs/pages/BufferGeometry.html) · [Three.js 渲染器](https://threejs.org/docs/pages/WebGLRenderer.html) · [WebGL](https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API) · [网页三维渲染与内置浏览器](#83-网页三维渲染与内置浏览器threejswebgl-与-glsl)
 
+### 浮空城怎样从短片变成能走的网页（雨落牢狱）
+
+**先看一座城，再走到一块石头旁。** Ogiso幻月把《秽翼的尤斯蒂娅》的背景画、片头和设定做成了[同人短片](https://www.bilibili.com/video/BV15dUvzaE6E/)，又发布了[第一人称漫游](https://zippy-island-t4kj.here.now/)。原作没有画到的背面、尺度和连接由创作者推演。短片结尾和网页终章含剧透。
+
+**镜头能拍到多远，人能走到哪儿？** [短片 00:03](https://www.bilibili.com/video/BV15dUvzaE6E/?t=3) 已能看到整座浮城。网页地图里的「浮城全景」给人一块约 45.7 × 13.3 米的观景台。横移再低头，护栏进入视野，远处仍是整座城。网页的 7 区 28 处地点有 40 对双向入口。按地图连接从水渠能遍历全部地点，换地点时会清场重建。下图是试玩实截。
+
+**是谁在干什么？** 按作者简介，他选景、给参照、看样指出哪里太卡通，Astra 在 Codex 里编写和运行程序。Node.js 和 Three.js 按规则生成建筑，Python 通过 Blender 的 bpy 接口摆场、打光、控制相机，Cycles 逐帧计算光线，配合扫描材质、凹凸映射、部分环境光贴图和 OptiX 加速降噪。网页沿用部分布景，混用程序生成和导出的网格，由 Three.js 和 WebGL 2 随视角重画。[网页演示](https://www.bilibili.com/video/BV1mQUVzREqQ/?t=15) 前 15 秒用短片快剪，之后按预设路线逐帧录制，播放顺畅不能代替帧率实测。
+
+**三个值得停下来的地方**
+
+1. **渠岸的石头。** [短片 00:07](https://www.bilibili.com/video/BV15dUvzaE6E/?t=7) 从出水管拍过去，石头的凹凸、靠水的暗带和被水波打碎的灯影在同一处。网页里也能低头看到石沿高出路面。读公开页的 `waterside.mjs`，`agedBlock` 把矩形切掉四角，用四圈八边形做出上下削边，顶点再稍微错开。每块侧面 3 × 8 × 2，加顶底 2 × 8，共 64 个三角形。`river` 用固定随机种子改变石长、让三层砖缝错开，从下往上分配暗苔、雨墙和湿石材质。换个眼位，轮廓仍然会挡住后面的东西。这个算法来自网页，未核实短片是否沿用相同参数。
+
+> [!example]- 水渠入口与低头看石沿
+> 
+> 
+
+2. **市集的背面。** 打开 M 选「下层市集」。正面有摊棚、布幔和穿街拱门。转回去，退几步再抬头，能看见第二排楼越过屋脊。`world.mjs` 里起点的 z 为 14.19，朝向 z 为 −5。`reverse.mjs` 在背后约 9 至 10 米布置 9 栋，做门套、十字窗棂和凸出的窗台，约 24 米外另排 7 栋，只留简化的窗面和楼体。这里按位置预先分配精度。回望一侧的窗格重复、近处行人棱角明显，正是实时版的取舍。
+
+> [!example]- 正面看摊位，回身看屋脊
+> 
+> 
+
+3. **月下花园的琴。** [短片 03:42–03:46](https://www.bilibili.com/video/BV15dUvzaE6E/?t=222) 从石台上的琴切到柯蕾特怀里，卷曲琴头和蓝色菱形装饰把两个镜头连在一起。[网页演示 02:59–03:06](https://www.bilibili.com/video/BV1mQUVzREqQ/?t=179) 把同一个发现交给走近石台的人。做漫游可以先想清楚，原来靠剪辑揭示的东西，现在由哪个动作揭示。
+
+**给下一次场景评审的问法**　请先沿原路线走下石阶，到最低一级回头，退三步再抬头。近处哪条边有厚度，哪处只是贴图？远屋脊横移后还挡得住天空吗？先把同一路段的来回画面并排，再决定哪一层值得多加几何。
+
+**核对范围**　两片抽帧、简介和公开可见的部分评论。UP 自报约两天、显卡运行十几个小时，[置顶楼回复](https://www.bilibili.com/video/BV15dUvzaE6E/#reply323576195041) 称用 5070。标题的 2.6 亿 token 未见用量明细、缓存口径或账单。实走水渠、下层市集和浮城全景，水渠按 W 后背街路标从 8 米变为 5 米。地图连通只核对了公开页内嵌 `walk/world.mjs` 的地点与入口配置，未逐处走完。换景见 `engine.mjs` 的 `load`，补景见 `decor.mjs` 的 `terrainFor` 和 `reverse.mjs` 的 `finish`。截图来自上述作者试玩页，仅作个人学习对照。
+
+**关联**　[原作世界观](https://www.entergram.co.jp/eustia/world/) · [81. 关卡流送与世界分区（Level Streaming / World Partition）](#81-关卡流送与世界分区level-streaming--world-partition) · [细节层次](#126-lodlevel-of-detail细节层次--多细节层次)
+
 ## 83. 网页三维渲染与内置浏览器（Three.js、WebGL 与 GLSL）
 
 **原句里的三层**　以网页泳池 Afterlight 为例。模型可以写程序、看屏幕和操作键鼠。内置浏览器加载网页并维护自己的站点登录状态。网页执行绘制逻辑，硬件加速可用时由本机 GPU 参与实时绘制。另一套登录工具成功，并不会自然让这个浏览器也登录。
@@ -1852,6 +2151,105 @@ arXiv是一个免费、公开的学术论文预印本平台，由康奈尔大学
 **能从成品看到什么**　看到打包的 JS 只能确认交付形态。泳池作者说明中，C++ 用于提前算多次反弹光，Three.js 提供相机等组件，实时材质另用 GLSL。访客不必自己运行一遍离线烘焙程序。实测核到的是 Chromium 系桌面客户端，这不保证其他平台或将来版本使用同一实现。
 
 **出处与关联**　[原作者说明](https://x.com/Dimillian/status/2131676822584844724) · [内置浏览器](https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app) · [TypeScript](https://www.typescriptlang.org/) · [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) · [Three.js](https://threejs.org/docs/pages/WebGLRenderer.html) · [80. HTML、CSS 与 JavaScript 的本质区别](#80-htmlcss-与-javascript-的本质区别) · [81. 关卡流送与世界分区（Level Streaming / World Partition）](#81-关卡流送与世界分区level-streaming--world-partition)
+
+### 书市的一帧从哪儿来（实时渲染架构）
+
+**先追一栋楼。** 广州湖边书市里，对岸的楼出现在水面上，也可能在路上投下影子。哪怕它已经移出主镜头，只要水里还映得到，或影子还落进画面，绘制相应部分时就得保留它。弄清每一步需要谁提供什么信息，就能顺着成品往回查。
+
+| 要解决的问题 | 这一步做什么 | 能看到的结果 |
+| --- | --- | --- |
+| 希望人先看哪里 | 定主体、前后景和镜头。用几张颜色草图安排不同时刻的明暗冷暖，叫色彩脚本 | 书摊在近处，远楼留出轮廓，灯与书页仍能区分 |
+| 世界里有什么 | 地图和地形给位置与高低。网格给形状，贴图和材质给表面，人物骨骼带动动作 | 栏杆有厚度，人和书桌的比例合理 |
+| 此刻发生什么 | 更新时钟、天气、太阳方向、风、水波和人物姿态。遇到碰撞等需求才交给物理模拟 | 树冠动时影子也应跟着动 |
+| 从哪儿看，哪些东西要画 | 相机位置、方向和视场角决定透视。各视角分别检查可见范围，远物可用简模 | 屏幕看不见的物体仍可能影响水面或投影 |
+| 绘制前还缺什么 | 沿阳光方向存深度，给投影用。需要平面倒影时，用虚拟相机把岸景画到另一张图 | 同一栋楼分别贡献挡光信息和镜中颜色 |
+| 主相机看到什么 | 把三角形投到画面，检查遮挡。材质结合朝向、直射光、环境光、阴影和反射算颜色。水、玻璃、雾要处理遮挡与混合 | 留出颜色与深度，给后面的处理读取 |
+| 交到眼前的是什么 | 用已画出的图处理局部明暗、泛光等。按需要控制曝光、压高光、调色，转成显示设备所需的颜色编码 | 灯芯亮、灯罩有纹理。影片检查前后镜头，漫游还要转身看倒影和流畅度 |
+
+**广州实际用到了哪几步？** 湖畔书市这版能查到太阳阴影贴图、镜像相机、场景颜色与深度、距离雾，以及按邻近深度加暗、按远近和方向调色、检查太阳是否被挡的后处理。色彩脚本属于创作方法，物理模拟、按距离换简模、景深、抗锯齿、逐段计算的体积雾都应按具体项目另查。这张表描述各步的依赖，具体引擎能合并步骤，有些计算还会重复。比如水面本身就需要在着色时读入倒影。
+
+[Three.js 阴影贴图](https://threejs.org/manual/pages/shadows.html) · [多遍后处理](https://threejs.org/manual/pages/post-processing.html) · [颜色管理](https://threejs.org/manual/pages/color-management.html) · [126. LOD（Level of Detail，细节层次 / 多细节层次）](#126-lodlevel-of-detail细节层次--多细节层次)
+
+### 从一帧画面找回空间位置（多遍渲染、深度缓冲与逆投影）
+
+**为什么同一座楼要画好几次？**　先确定这一刻的物体位置、相机和太阳方向。沿阳光方向看，记下光先碰到哪一层，给建筑投影用。把相机沿水面镜像，画一张岸边的景，给水面倒影用。主相机再画眼前的景，给后续的雾和泛光用。每次为某个目的画一遍叫一遍渲染（pass）。多遍渲染也常叫多通道渲染。这里数的是绘制步骤，和一张图里红、绿、蓝三个颜色通道是两回事。一遍也能同时写出颜色和深度。具体顺序看后一步要读取哪张图。
+
+**远楼和近栏杆重叠时，怎么知道这一点该加多少雾？**　屏幕位置告诉你往哪儿看。深度缓冲区（depth buffer）在常规不透明绘制中记下沿这个方向最近通过深度测试并写入的表面。透视投影下这个数通常经过非线性变换，读到 0.5 并不表示走了半程。把这一格的屏幕位置和深度一起按相机原来的投影倒推，就能找回栏杆上那个点。隔着栏杆空隙看，找回的才是楼上的点。
+
+**怎么算回来**　以默认 WebGL 深度范围、左下角为原点的纹理坐标 `(u,v)` 和深度 `d` 为例。先把这三个数换到标准化设备坐标，求 `q = 逆视图矩阵 × 逆投影矩阵 × (2u−1, 2v−1, 2d−1, 1)`，再算 `世界位置 = q.xyz / q.w`。逆投影把画面上的点送回相机空间，逆视图把它放回场景。最后除以第四分量，才能得到普通的三维坐标。换引擎要核对深度范围、上下方向和反向深度设置。
+
+**找到位置后才决定颜色。**　用这个点到相机的距离算空气有多厚，用世界高度估计它是否落在低雾里，朝太阳看时还可让雾偏暖。季节、雾色和太阳方向由程序另给。相机前方的轴向深度与沿视线走过的路程在画面边缘会有差别。深度图也找不回被栏杆完全挡住的楼。透明玻璃若没有写深度，读到的还可能是玻璃后面的墙。
+
+**出处与关联**　[Three.js 阴影贴图](https://threejs.org/manual/pages/shadows.html) · [镜面反射](https://threejs.org/docs/pages/Reflector.html) · [多遍后处理](https://threejs.org/manual/pages/post-processing.html) · [Godot 深度纹理与逆投影](https://docs.godotengine.org/en/stable/tutorials/shaders/advanced_postprocessing.html) · [Unity 从深度重建世界位置](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/writing-shaders-urp-reconstruct-world-position.html) · [菲涅耳效应（Fresnel Effect）与水面的倒影](#菲涅耳效应fresnel-effect与水面的倒影)
+
+### 湖边一盏灯怎样显得亮（GLSL、分区调色、光晕与高光压缩）
+
+**看灯罩、灯外和水面。**　傍晚的湖边，灯罩很亮，纸上的纹路仍然看得见。灯外有一圈柔光，水面却保留了蓝色。可以用 GLSL 编写着色器，分别控制这三件事。
+
+- **分区调色**决定哪些地方改色。按亮度、颜色或距离给每处算一个调整权重，令背光的湖水稍偏蓝，保留灯罩的暖黄。权重可以平滑过渡，区与区之间不必有硬边。
+- **光晕**是亮处周围可见的柔光。一种常用做法叫泛光（Bloom），取出画面里较亮的部分，模糊后叠回原图。关掉泛光，灯芯仍能很亮，灯外的光圈却会收掉。墙面有没有真的受到这盏灯照明，要另看场景里的光照。
+- **高光压缩**决定最亮处能否看出层次。假设屏幕最高显示到 1，灯纸和灯芯算出来是 2 和 5，直接截断就都成了 1。用一条示意曲线 `y = x / (1 + x)`，两者约为 0.67 和 0.83，仍然分得开。这里说的“色彩压缩”指色调映射中把亮端的差距收小，与压缩图片文件大小无关。若原图早已白成一片，调暗也找不回丢掉的纹路。
+
+**把视线从灯罩移开，再看四处。**
+
+- **接触阴影**　看灯柱底与路面的接缝。大范围阴影贴图可能分不清几毫米的缝。可从路面上一点沿光源方向走一小段，借屏幕深度检查是否被柱脚挡住，挡住才减弱这束直射光。相机转开，屏幕外的遮挡物就可能漏掉。另有一种墙角也会变暗的效果叫环境光遮蔽（AO），它估计周围多少方向被挡，不能靠这圈暗边判断太阳在哪。
+- **树叶色彩调整**　先看受光面是否整片鲜绿而毫无明暗差别。可以只选树叶材质，把过艳的绿色稍微收淡，保留透光叶缘和枝叶深处的差别。若只按“绿色”选区，旁边的绿栏杆也会一起变色。开关效果时看一眼栏杆，就能发现误选。
+- **远景空气色**　看对岸楼和近处灯柱的暗面。光走得越远，直达眼睛的部分通常越弱，沿途散射进来的天光也会改变楼的颜色。简化做法是随距离逐渐混入雾色，让远楼的亮暗差收窄。若近柱和远楼同时蒙上相同的白，检查是否把整张图一起提亮了。
+- **太阳遮挡检测**　把太阳投到屏幕上，在日轮范围取几个点，对照场景深度估计露出的比例，用它控制太阳光晕或镜头光斑。太阳刚好经过楼边时，光斑应逐渐收掉。只测中心一点会突然跳变。楼挡住镜头里的太阳时，别处仍可能照到阳光，不能把整座城的日照一起关掉。
+
+[引擎示例 · 屏幕空间接触阴影](https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine) · [Three.js 距离雾](https://threejs.org/docs/pages/FogExp2.html) · [Three.js 镜头光斑可见度的另一种做法](https://github.com/mrdoob/three.js/blob/r180/examples/jsm/objects/Lensflare.js)
+
+**出处与关联**　[Three.js 着色器](https://threejs.org/docs/pages/ShaderMaterial.html) · [Three.js 泛光](https://threejs.org/docs/pages/UnrealBloomPass.html) · [Epic 调色与色调映射](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine) · [90. 着色器、贴图与材质（Shader）](#90-着色器贴图与材质shader)
+
+### 鞋底附近为什么会暗（AO、SSAO 与接触阴影）
+
+**想象你缩小到一粒沙那么大，站在鞋底旁。** 周围开阔，来自很多方向的天光都能照到你。鞋底压得很近时，你抬头能看见的天少了，即使阴天也可能有一圈暗。旁边再开一盏台灯，鞋还会挡住从灯过来的那一路光。
+
+- **环境光遮蔽（AO）问周围有多开阔。** 从一个表面点朝外看，估计附近物体挡住了多少来光方向。通常用来压低环境光的贡献。可提前算好存成贴图，也可以在运行时估计。
+- **屏幕空间环境光遮蔽（SSAO）说明用什么来估。** 只借当前相机拍到的信息。以鞋边地面为例，取附近多个样点，把它们的位置、深度和表面朝向放在一起比较，估算有多少方向被近物挡住。画面外或被前景藏住的部分容易漏，移到屏幕边缘时暗部可能忽然变化。
+- **接触阴影（Contact Shadows）问某一盏灯照不照得到。** 例如虚幻引擎的一种做法，从地面这一点朝灯走一小段，沿途与屏幕深度比较，若遇到鞋底，便减弱这盏灯的直射光。它能补大范围阴影贴图分辨不出的细缝，也会受屏幕信息缺失影响。
+
+**怎样分辨？** 固定鞋和相机，只将灯从左挪到右。定向投影会换边，单独查看 AO 的遮蔽程度通常不动。再把鞋抬高，原来贴地的一圈暗会变弱。广州书市的接缝处理比较周围成对的深度差，再按亮度局部压暗，作用接近屏幕空间遮蔽。仅凭这段实现不能认定它使用了标准 SSAO，或沿太阳方向追踪了接触阴影。
+
+[Unity 的 SSAO 说明](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/post-processing-ssao.html) · [Three.js r180 的 SSAO 实现](https://github.com/mrdoob/three.js/blob/r180/examples/jsm/postprocessing/SSAOPass.js) · [虚幻引擎接触阴影](https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine)
+
+### 为什么能从侧面看见一束光（体积光与光晕）
+
+**在电影院侧面看投影。** 银幕上的亮斑来自光打到表面后反射进眼睛。放映机到银幕之间若有薄雾，悬浮的小水滴会把一部分光改变方向，送到侧面的眼睛里。许多位置送来的光沿视线累积，才看见空中那条亮带。所谓“体积”，就是要考虑这一段有长、宽、深的空间里发生了什么。雾很浓时，光在来回路上都受削弱，远处反而可能看不清。
+
+**显卡可以怎样算？** 想象从眼睛到画面里的墙拉一根线。沿线每隔一段问一次，这里雾有多浓、有没有灯光照到、多少光会转向眼睛、回来的路上还剩多少。把每段的贡献加起来，再加上穿过雾后还能看见的墙。若窗框挡住一部分来光，雾里也会有明暗相间的条纹。即使看不见清晰光柱，均匀发亮的雾也可能用了体积计算。
+
+**动手区分。** 固定相机和灯，只把雾的密度降到零。由雾产生的光束应消退，墙上亮斑仍能留下，灯泡周围的后期光晕也可能还在。广州书市已有距离雾、远景调色和太阳光晕，凭这三种效果还不能认定程序逐段计算了空气散射。光束在图里看起来相似，也可能是用半透明面片或屏幕模糊模拟的。
+
+[《基于物理的渲染》参与介质中的吸收与散射](https://www.pbr-book.org/4ed/Volume_Scattering/Volume_Scattering_Processes) · [虚幻引擎体积雾](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine) · [体积光的几种实现](#125-体积光volumetric-lighting--丁达尔光束--god-rays)
+
+### 怎样证明开关真的有用（Benchmark 与基线）
+
+**基准测试（Benchmark）**　把一个问题、固定输入、执行方法和判断标准放在一起，方便以后重做。项目里的 `benchmarks` 可以放这种验证案例。若要看性能，可在同一台机器重放同一路线，比较每帧耗时。若要查功能，可只检查地上那片影子，根本不需要给画面美丑打分。
+
+**书市的例子。** 锁定秋天下午 16:25、相机、动作时刻和曝光。先取原图作[基线](#34-基线baseline)，只关太阳投影，量同一片长影和旁边一块日照路面，最后恢复原图。用截图的 0–255 显示值计算加权平均，长影从 86.8 升到 127.1，日照处从 134.2 变到 133.5。影子明显变浅，旁边基本没变，符合“主要是投影变化”的预期。如果两块一起变亮，先排查曝光。若开关复位后连原图也恢复不了，这轮对照就要重做。截图显示值不能拿来当实际照度。
+
+[Google Benchmark 使用指南 · 性能测试的一个实例](https://github.com/google/benchmark/blob/main/docs/user_guide.md)
+
+### 船开远了为什么没有变小（正交相机、透视相机和 Three.js）
+
+**拿两张船帆来比。** 两张一样宽的帆都正对镜头，一张在前方 10 米，另一张在前方 20 米，左右错开，互不遮挡。保持镜头设置不变。透视相机模拟我们习惯的近大远小，近帆若宽 40 格，远帆只有 20 格。换正交相机并调到近帆宽 40 格，远帆也宽 40 格。船转了方向时帆会显得更窄，遮挡也照样存在。
+
+**正交指哪里垂直？** 可以把屏幕当成一张玻璃，沿垂直于玻璃的平行线把场景各点投到玻璃上。俯视说的是镜头朝哪儿看，正交说的是怎样把三维压到平面上。正交相机既能俯拍，也能平视。在固定朝向下，仅沿观察轴后退，画面里物体的大小不变。想看见更宽的河道，可以增加取景范围，或减小缩放倍数。只凭画面拉远，无法判断原作者用的是哪种投影。
+
+**Three.js 在这里做什么？** 它是一个开源的 JavaScript 三维图形库。场景放船、石头和灯，相机决定看到什么，渲染器把这个视角画成一帧。把整帧先画在小网格上，再用最近邻方式整数倍放大，每格会变成一块同色方块。像素大小、表面用几档颜色、镜头投影是三个独立选择。官方像素化示例把正交相机、像素化、边线和移动对齐放在了一起。它是可选的公开实现，不能据此推断帆船作者使用了这个库。
+
+**出处**　[原片 4:26](https://www.bilibili.com/video/BV1pJUszjEip/?t=266) · [正交相机](https://threejs.org/docs/pages/OrthographicCamera.html) · [透视相机](https://threejs.org/docs/pages/PerspectiveCamera.html) · [Three.js 项目](https://github.com/mrdoob/three.js) · [像素化示例源码](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_postprocessing_pixel.html) · [纹理放大](https://threejs.org/manual/pages/textures.html)
+
+### 船已转弯，旧浪为什么还在（Trail Rendering，拖尾渲染）
+
+**先看船停下的一刻。** 想象船突然停了，新泡沫停止出现，旧浪还在水里慢慢散开。只给船尾贴两条白线，船一转弯，旧浪也会跟着转。拖尾渲染把物体经过的一串位置连成有宽度的带子，过去的方向就留在了画面上。
+
+**队列怎样变成形状。** 每隔一小段距离，在队尾记下河面坐标和生成时间，过期的点从队头退出。相机跟拍时，船可能几乎停在屏幕中央，记录河面坐标才知道它真正走了多远。把相邻的点连成路径，沿每个点的左右两侧取边界，接成一条带子。用点的年龄决定宽度和透明度。若要两道浪彼此远离，还得让两条路径分别向外移动。
+
+**哪些东西能直接用。** Unity 的 Trail Renderer 可以记录路径，设置寿命、间距、宽度和颜色，随船尾挂点存成预制体。停止加点让旧浪自然消退，清空轨迹适合瞬移。网页 Three.js 可选用社区的 Trail 实现。两者都需要另行设计水面的泡沫运动。这里是对画面的一种解释，不能据此确定原作者的引擎。
+
+**出处**　[原片 4:26](https://www.bilibili.com/video/BV1pJUszjEip/?t=266) · [Unity 组件说明](https://docs.unity3d.com/6000.0/Documentation/Manual/class-TrailRenderer.html) · [预制体](https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html) · [Three.js 社区实现](https://github.com/pmndrs/drei-vanilla#trail) · [正交相机和跟拍](#船开远了为什么没有变小正交相机透视相机和-threejs)
 
 ### 抬脚趾时脚背的筋为什么会动（Humanoit 的局部形变与次表面散射）
 
@@ -1864,6 +2262,26 @@ arXiv是一个免费、公开的学术论文预印本平台，由康奈尔大学
 **读源码的边界**　解剖视图会让部分内部组织跟随摆姿和接触处理后的表面，再按相对长度变化估算活动程度。画面上的活动条不能当作实测肌力。作者还提到可以只把特写部位的运动预先算好存起来，这叫动画烘焙。视频的具体渲染参数和实时帧率未核实。
 
 **出处**　[作者说明](https://x.com/azakhary/status/2133998121222836352) · [脚背形变](https://github.com/azakhary/humanoit/blob/v1.1/src/extremities/foot-detail.js#L352-L404) · [单趾联动测试](https://github.com/azakhary/humanoit/blob/v1.1/tests/extremities/foot-fields.test.mjs#L54-L66) · [足底接触](https://github.com/azakhary/humanoit/blob/v1.1/src/extremities/foot-contact.js#L65-L86) · [组织跟随](https://github.com/azakhary/humanoit/blob/v1.1/src/extremities/foot-anatomy.js#L23-L25) · [散射实现](https://github.com/azakhary/humanoit/blob/v1.1/src/precision/scatter.js#L4-L62) · [作者提供的交互演示](https://tabsnack.io/play/6fc263bc7dede1dd)
+
+### 一条林荫路要用哪些 Three.js 资料
+
+假如把镜头停在城门口，向一条长街望去。下面的库各管一件事，可以从画面上最想改变的地方查起。**技能文件解释做法，程序库提供可调用的实现。** 阅读前者不等于已经装好后者。
+
+| 眼前的问题 | 推荐原仓 | 先看哪一步 |
+| --- | --- | --- |
+| 街边的树长得一模一样 | [EZ-Tree](https://github.com/dgreenheck/ez-tree) | 换参数生成树冠，观察远处轮廓 |
+| 一整座城同时装进来太慢 | [3D Tiles Renderer](https://github.com/NASA-AMMOS/3DTilesRendererJS) | 已有分块数据时，按相机位置加载细节 |
+| 单栋楼的模型文件太大 | [glTF Transform](https://github.com/donmccurdy/glTF-Transform) | 对副本做优化，再检查材质和动画 |
+| 箱子掉到地上该停住 | [Rapier](https://github.com/dimforge/rapier) | 配碰撞形状和物体运动 |
+| 鼠标在密集树丛里点到了哪棵树 | [Three Mesh BVH](https://github.com/gkjohnson/three-mesh-bvh) | 用分层的包围盒排除大量没碰到的三角形 |
+| 雨丝被风吹斜 | [Three.Quarks](https://github.com/Alchemist0823/three.quarks) | 让许多小粒子持续产生、移动、消失 |
+| 点击门牌后镜头平滑靠近 | [Camera Controls](https://github.com/yomotsu/camera-controls) | 同时控制相机位置和它看向哪里 |
+| 路灯周围需要一圈柔光 | [Postprocessing](https://github.com/pmndrs/postprocessing) | 在已画出的图像上加泛光，看白墙有没有一起发亮 |
+| 想看反射光能把门洞照亮多少 | [Three GPU Pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer) | 用多次采样做静帧对照，再考虑漫游时的速度 |
+
+**版本为什么值得查？** [CloudAI-X 的光照指南](https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-lighting)（打开 `SKILL.md`）按 r188 写。它推荐的大场景太阳光组件，在 [r188 的 SunLight.js](https://github.com/mrdoob/three.js/blob/r188/examples/jsm/lights/SunLight.js) 能查到，r180 的同一路径查不到。旧工程可以先用 [r180 的方向光](https://github.com/mrdoob/three.js/blob/r180/src/lights/DirectionalLight.js) 验证光向和影长，不能假定它自动具备同样的分区阴影功能。
+
+**推荐读法**　从[技能原仓](https://github.com/CloudAI-X/threejs-skills)找到[先测什么](https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-performance)（打开 `SKILL.md`）。固定一处机位，只改变树木数量，分别记录下载体积、首次出现画面的等待和走动时的帧耗时。这三个数回答的问题不同。[对照试验](#怎样证明开关真的有用benchmark-与基线) · [回到技能阅读目录](06-AI-Agent-Systems.md#推荐文献与四个原仓)。
 
 ## 84. GitHub Pages 静态托管、浏览器运行与源码可见性
 
@@ -1976,6 +2394,31 @@ RTX 5060 Ti Ultra W OC 16GB,5950,5750
 **动手判断**　对准水洼和一颗固定的石粒，左右横移，再蹲低。观察倒影是否相对石粒移动，水边是否破碎，湿处和干处是否有清晰度差别。以后学一种材质，先查作者如何分配底图、几何、着色器和光照，再按需要自己生成连续的无阴影底图。
 
 [MDN 用 WebGL 绘制图形](https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API/Tutorial/Adding_2D_content_to_a_WebGL_context) · [LearnOpenGL 法线映射](https://learnopengl.com/Advanced-Lighting/Normal-Mapping) · [Afterlight 作者的泳池实例](https://developers.openai.com/blog/building-afterlight-with-astra) · [83. 网页三维渲染与内置浏览器（Three.js、WebGL 与 GLSL）](#83-网页三维渲染与内置浏览器threejswebgl-与-glsl) · [86. 场景拼装与几何接缝（Scene Assembly / Mesh Seams）](#86-场景拼装与几何接缝scene-assembly--mesh-seams)
+
+### 背光的叶子为什么亮（双面材质、透光与次表面散射）
+
+**把一片叶子举到窗前。** 你能从背面看见整片叶子，薄处被照得亮绿，较厚的叶脉还保留了深色。做成游戏里的树，要分开查四件事。
+
+1. **剪出叶形。** 如果把叶子的图贴到一块矩形小平面上，透明度通道（Alpha）或裁切遮罩能去掉四角，让人从空隙里看见后面的楼。
+2. **看见背面。** 默认只画正面的平面从背后看可能消失。双面材质让两面都能画出来。背面受光怎样算还要看具体材质。
+3. **让背光穿过叶肉。** 光从另一侧照入，穿过薄叶时被吸收和散射，部分到达眼睛。可以用一张图控制叶脉和薄处各透过多少光。叶子会亮绿，却仍能遮住后面楼上的窗格。直接降低整片叶子的透明度会让窗格透出来，效果更像一张染色玻璃。
+4. **次表面散射（SSS）。** 光进入材料，在内部多次改变方向，再从表面别处出来。手电筒贴住手指，旁边皮肤也会发红，就是容易观察的例子。薄叶常用简化的双面透光近似，皮肤、蜡等较厚材料还要考虑光在内部向周围传了多远。
+
+**怎么查错？** 让同一片叶子慢慢翻面。背面一下消失，先查是否只画了正面。背面看得见但逆光时一片黑，查背面受光和透光。叶肉里清晰露出楼窗，查是不是误调了整张图的透明度。书市对绿色像素的后期调色本身不会计算叶片内部的光路。
+
+[Three.js 材质的正反面与透明裁切](https://threejs.org/docs/pages/Material.html) · [虚幻引擎材质模型 · 双面植被与次表面](https://dev.epicgames.com/documentation/en-us/unreal-engine/shading-models-in-unreal-engine) · [皮肤的次表面散射](#抬脚趾时脚背的筋为什么会动humanoit-的局部形变与次表面散射)
+
+### 菲涅耳效应（Fresnel Effect）与水面的倒影
+
+**站直能看见水底的石子，蹲低就看见了天空。**　盯住脚边前方同一小片平静的水，慢慢降低眼睛。视线越贴近水面，水面反射的光所占比例通常越大，水底就越难看清。这种反射比例随角度和两侧介质变化的现象叫菲涅耳效应。
+
+**角度从哪儿量？**　从水面这一点向外竖起一根垂线，叫法线 `N`。从这一点指向眼睛的方向叫 `V`。两者的夹角接近 0° 时是正看，接近 90° 时是掠视。镜面反射时这个角等于入射角。水波会把每一小片水面的法线转向各处，所以同一眼看过去，有的地方反天光，有的地方透出水底。
+
+**如何写进着色器**　从空气看光滑清水，按非偏振光估算，正看时的反射率 `F₀ = ((1.33−1)/(1.33+1))² ≈ 2%`。把 `N` 和 `V` 化成单位向量，可用 Schlick 近似 `F ≈ F₀ + (1−F₀) × (1−clamp(N·V, 0, 1))⁵`。点积就是夹角的余弦，`clamp` 把它限制在 0 到 1。代入 60° 约为 5%，接近 90° 时趋向 100%。这是方便实时绘制的近似，精确值还要按菲涅耳方程求。粗糙表面的微表面模型会针对参与反射的微小镜面用它自己的法线来算。
+
+**反例**　蹲低时如果正好映到一堵黑墙，反射比例增大，水面却可能更暗。倒影清不清还受水波和粗糙度影响。人潜到水下往空气看时，超过临界角会出现全反射，不能照搬上面的空气看水近似。
+
+**出处与关联**　[《基于物理的渲染》第四版 · 镜面反射与透射](https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission) · [Schlick 原论文](https://diglib.eg.org/items/581037f7-1e5c-4859-a107-6dfeeb8f3ccb) · [Google Filament · 菲涅耳近似](https://google.github.io/filament/Filament.html) · [从一帧画面找回空间位置（多遍渲染、深度缓冲与逆投影）](#从一帧画面找回空间位置多遍渲染深度缓冲与逆投影)
 
 ---
 
@@ -2130,10 +2573,42 @@ RTX 5060 Ti Ultra W OC 16GB,5950,5750
 - **物理内存（RAM / 内存条）**：CPU 直接读写的高速工作台（纳秒级），容量相对小（如 16 GB），**断电数据即清**。
 - **外存 / 存储（SSD / 硬盘）**：持久化大仓库（如 1 TB），断电不丢，但速度比内存条**慢几百到上千倍**（微秒级），CPU 不能直接把它当内存条执行读写。
 
-**操作系统怎么变出「虚拟内存」（三步核心机制）**
-1. **地址翻译（MMU + 页表）**：系统把内存切成固定 **`4 KB` 的页（Page）**。每个程序拿到的都是从零开始的连续「虚拟地址」，CPU 读写时由硬件 **MMU** 查**页表（Page Table）**实时映射到散落在物理内存各处的真实页帧——既实现**进程隔离与安全**（程序互看不到对方内存），又免去人工管碎片。
-2. **冷页换出（Page Out → `pagefile.sys` / Swap）**：当所有程序预约或使用的内存总量超过物理内存时，OS 把后台长期不活跃的冷内存页临时写进 SSD 上的 `pagefile.sys`，把珍贵的内存条腾给前台程序。
-3. **缺页中断与换入（Page Fault / Page In）**：程序哪天重新访问被换出的虚拟地址时，CPU 触发**缺页中断**，OS 立刻把该页从 SSD 读回 RAM 并更新页表，程序无感知继续运行（体感仅轻微卡顿）。
+**从虚拟地址到物理内存**
+1. **地址翻译**　程序使用自己的虚拟地址。CPU 内存管理单元（MMU）借助页表找到对应的物理内存页。虚拟地址相邻的两页，在内存条上可以相隔很远。
+2. **提交与访问**　程序可以先保留一段地址，再向 Windows 申请提交其中的一部分。以普通的私有内存为例，提交成功时系统先计入承诺的容量，等程序首次访问相应的页时，才需要为它提供物理内存。
+3. **内存紧张时**　Windows 可以压缩暂时不用的页，也可以把某些页写入分页文件。程序再次访问时，部分缺页能直接在内存里解决，另一些需要读磁盘。提交量超过物理内存并不意味着超出的部分全都写到了磁盘。
+
+### 为什么装了 16 GB 内存，却能看到已提交 30 GB？
+
+按 Ctrl + Shift + Esc 打开任务管理器，在「性能 → 内存」里分开看这几个数。
+
+- **正在使用和可用**　看内存条当下有多满。压缩后的数据仍占 RAM，括号内的压缩占用已经含在使用量里。
+- **已提交（当前值 / 上限）**　前一个数是 Windows 已承诺提供的容量，后一个数是当前能承诺的总量，大致由可用的物理内存总容量和已分配的分页文件容量共同决定。比如程序成功提交 1 GB 普通私有内存，只写入其中 100 MB，已提交量可以增加约 1 GB，而这段内存此时只需约 100 MB 的物理页。
+- **按软件查占用**　专用工作集看当前驻留在 RAM、只归该进程的页。专用提交量看这个进程申请并获得的私有内存承诺。比较同一个软件的多个进程时可分别求和，两列彼此有重叠。共享页、内核和驱动等也会占用 RAM。
+
+**本机例子**　安装 16 GB，Windows 可用总容量约 15.6 GiB。当时约 13.9 GiB 已占用，约 1.7 GiB 可用。系统已提交 28.8 / 31.9 GiB，D 盘分页文件已分配约 16.3 GiB，实际使用约 1.4 GiB。Edge 的专用提交量约 6.2 GiB，专用工作集约 1.1 GiB。两者相减无法算出 Edge 写了多少数据到硬盘。
+
+**核对方法**　在 PowerShell 运行 `Get-CimInstance Win32_PageFileUsage | Select-Object Name, AllocatedBaseSize, CurrentUsage`，最后两列分别显示分页文件已分配和实际使用的容量，单位为 MB。参见微软的[分页文件与提交上限](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file)、[内存提交与首次访问](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc)、[工作集与缺页](https://learn.microsoft.com/en-us/windows/win32/memory/working-set)和[分页文件用量字段](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-pagefileusage)。
+
+### RAMMap 怎么查进程列表里加不出来的内存？
+
+[RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) 是微软 Sysinternals 的 Windows 物理内存分析工具。打开 **Use Counts**，每一行说明页面用在哪儿，每一列说明它处于什么状态。一页数据可以同时属于「文件映射」这一行和「活动」这一列。把两种统计直接相加就会重复计算。多个程序同时用到某个 DLL 的同一页时，按物理页核算能把它只计一次。
+
+**本机复核**　用「系统可见总容量 − 可用」计算当时占用。15.63 GiB 中约 1.61 GiB 可用，含 1.43 GiB 可立即回收的待机页。其余 14.02 GiB 可以按以下互斥范围核对。
+
+| 统计范围 | GiB |
+|---|---:|
+| 进程私有活动页，含系统压缩存储约 1.63 GiB | 7.25 |
+| 分页池和非分页池的活动页 | 1.99 |
+| 文件映射活动页，其中 DLL、EXE 和 SYS 文件约占 1.72 GiB | 2.02 |
+| 可共享活动页（Shareable） | 0.43 |
+| 页表与系统页表项对应的活动页 | 0.75 |
+| 驱动锁定的活动页 | 0.26 |
+| 其余活动页，含内核栈、文件系统元数据等 | 0.27 |
+| 各用途的已修改页、禁止写回的已修改页及过渡页，只在此行统计 | 1.05 |
+| **合计** | **14.02** |
+
+先前普通计数器在 01:58 留下约 5.36 GiB 未细分。新快照用同样的减法得到 4.78 GiB。两次采样时间不同，后一次只能解释当时的构成。查看 **Active** 一列时，还要区分尚不能直接复用的已修改页与计入可用内存的待机页。详见[微软对物理内存用途的说明](https://learn.microsoft.com/en-us/windows-hardware/test/assessments/results-for-the-memory-footprint-assessment)。
 
 **易混辨析（为什么容易听懵）**
 - **「虚拟内存」≠「存储内存 / 硬盘」**：中文手机圈常把硬盘俗称「存储内存」，加上 Windows 直接把分页文件配置窗口命名为「虚拟内存」，才让人误以为虚拟内存就是拿硬盘当内存。严格来说：**分页文件只是虚拟内存的硬盘后备区**；即使把 `pagefile.sys` 关掉，现代 OS 的虚拟地址空间和页表隔离依然存在。
@@ -2417,3 +2892,678 @@ RTX 5060 Ti Ultra W OC 16GB,5950,5750
 - **Gitea vs. Gogs / Forgejo（两次“为治理权分叉”的三代族谱）**：2014 年华裔开发者 Joe Chen（`Unknwon`）与 `Lunny Xiao` 等人打造了 **Gogs**；2016 年 11 月因不满 Gogs 单人独断维护，由 `Lunny Xiao` 带队社区分叉出 **Gitea**；2022 年 10 月 Gitea 核心维护者成立商业公司 **Gitea Limited** 并转入域名商标，引发“社区反商业化”争议，2022 年 12 月社区依托德国非营利组织 Codeberg 分叉出 **Forgejo**（2024 年 2 月彻底硬分叉并转向 GPLv3）。
 
 **关联**　[7. Git、GitHub 与 PR（Pull Request）入门速查](#7-gitgithub-与-prpull-request入门速查) · [84. GitHub Pages 静态托管、浏览器运行与源码可见性](#84-github-pages-静态托管浏览器运行与源码可见性) · [4. LLM 与 Agent 越狱对抗手法图鉴（机理教学与蓝队防御概要）](04-CyberSecurity.md#4-llm-与-agent-越狱对抗手法图鉴机理教学与蓝队防御概要)
+
+---
+
+## 112. 硬盘（HDD / SSD）与软盘（Floppy Disk）
+
+**一句话本义**　「硬盘」和「软盘」最初区分的是**里面那张涂满磁性材料的盘片本身是硬的还是软的**：
+- **软盘（Floppy Disk / 软磁盘）**：1970–1990 年代主流的可移动磁性存储介质，盘片是一张柔软、可弯曲的聚酯塑料薄片（Mylar）涂覆氧化铁磁粉，常见规格有 8 英寸、5.25 英寸和 **3.5 英寸（容量仅 1.44 MB）**，插进软驱读写；2000 年代初被 U 盘彻底淘汰，只留下软件里经典的「保存图标 💾」。
+- **硬盘（Hard Disk Drive, HDD / 硬磁盘）**：盘片改用**刚性铝合金或玻璃基材**并密封在防尘金属腔体内高速旋转（5400–7200 RPM），靠磁头悬浮读写，容量和速度远超软盘。
+
+**易混辨析**
+- **为什么 3.5 寸软盘外壳硬邦邦的还叫「软盘」？**　硬塑料只是外层保护壳（推开顶部金属滑片才能看见里面），**里面真正存数据的圆形磁片依然是软塑料片**；因此英文叫 *Floppy*（松软的）。
+- **固态硬盘（SSD）里压根没有盘片，为什么还叫「硬盘」？**　SSD（Solid-State Drive）内部是 **NAND 闪存芯片 + 主控**，全无机械转盘；中文延续「硬盘」只是沿袭“计算机非易失主外存”的习惯叫法（英文已改叫 *Drive* 而非 *Disk*）。
+- **硬盘 / 磁盘 vs. 运行内存（RAM）**：硬盘（外存）断电后数据仍在、容量大但速度慢；运行内存（RAM，主存）断电清空、直接供 CPU 读写、速度快几个数量级——平时手机圈把存储也口语叫“内存”，在电脑硬件选购时必须严格区分 **内存条（RAM）** 和 **固态硬盘（SSD）**。
+
+**关联**　[79. GiB（吉比字节）与 GB 的区别（二进制 vs. 十进制存储单位）](#79-gib吉比字节与-gb-的区别二进制-vs-十进制存储单位) · [98. 虚拟内存（Virtual Memory）、物理内存（RAM）与分页文件（Pagefile / Swap）](#98-虚拟内存virtual-memory物理内存ram与分页文件pagefile--swap)
+
+---
+
+## 113. MT/s（百万次传输每秒）与 MHz（内存速率与带宽换算）
+
+**一句话本义**　**MT/s** 全称 **MegaTransfers per second（百万次传输/秒）**，衡量内存总线每秒能完成多少次数据传输；例如刚才提到的 `DDR5-4800`（`4800 MT/s`），意思是每根数据引脚每秒传输 **48 亿次（4,800 × 10⁶ 次）**数据。
+
+**语境义：它对应多快的真实传输速度（GB/s）？**
+- 标准单通道内存总线位宽是 **64 bit = 8 Byte**（DDR5 内部拆成两个 32-bit 子通道，合起来依然是 64 bit / 8 Byte）。
+- 理论峰值带宽公式：`带宽（GB/s）= 速率（MT/s）× 8 ÷ 1000`
+  - 单根 `4800 MT/s`（单通道）：`4800 × 8 ÷ 1000 = 38.4 GB/s`
+  - 两根 `4800 MT/s`（双通道）：翻倍到 **`76.8 GB/s`**
+  - 单根 `5600 MT/s`：`5600 × 8 ÷ 1000 = 44.8 GB/s`（双通道 `89.6 GB/s`）
+
+**易混辨析：为什么以前任务管理器写 `MHz`，现在改成 `MT/s`？**
+- **MHz（兆赫兹）** 指的是**时钟信号每秒震荡多少百万次**；**MT/s** 指的是**每秒传多少百万次数据**。
+- **DDR（Double Data Rate，双倍数据速率）** 内存会在同一个时钟周期的**上升沿和下降沿各传一次数据**，因此：`MT/s = 2 × 真实时钟频率（MHz）`。
+- 所以一根标称 `4800` 的 DDR5 内存，实际 I/O 时钟频率其实是 **2400 MHz**，等效传输速率才是 **4800 MT/s**。以前厂商和老版 Windows 习惯笼统写成 `4800 MHz` 其实在物理单位上不严谨，后来 JEDEC 标准与新版 Windows 11 任务管理器陆续统一改标更准确的 **`MT/s`**。
+
+**关联**　[57. 显存容量 vs. 显存带宽与带宽的物理限制（Memory Wall / GDDR vs. HBM）](#57-显存容量-vs-显存带宽与带宽的物理限制memory-wall--gddr-vs-hbm) · [98. 虚拟内存（Virtual Memory）、物理内存（RAM）与分页文件（Pagefile / Swap）](#98-虚拟内存virtual-memory物理内存ram与分页文件pagefile--swap) · [112. 硬盘（HDD / SSD）与软盘（Floppy Disk）](#112-硬盘hdd--ssd与软盘floppy-disk)
+
+---
+
+## 114. Node.js 与 CJS（CommonJS，含 .cjs / .mjs / ESM 辨析）
+
+**一句话本义**
+- **Node（Node.js）**：让 **JavaScript 脱离浏览器、直接在操作系统或服务器上运行的运行时环境（Runtime）**。它把 Chrome 的 V8 引擎拆出来，再接上读写本地文件、网络通信、启动本地服务、调用系统命令等底层能力（`libuv`），使 JS 除了写网页，也能写后端服务、命令行工具与自动化脚本（命令行里敲 `node xxx.js` 就是启动它）。
+- **CJS（CommonJS）**：JavaScript 早期、也是 **Node.js 最初默认采用的模块化规范**——规定不同 JS 文件之间如何拆分与互相引用代码（用 `require()` 导入、用 `module.exports` 导出）。
+
+**语境义：为什么项目里常同时看到 `.js`、`.cjs`、`.mjs`？**
+- 早期 JS 语言没有官方模块标准，Node.js 先采用了 **CommonJS（CJS）**；后来 JS 官方（ES6 / ES2015）推出了统一的现代标准 **ESM（ECMAScript Modules，用 `import` / `export`）**。
+- 为了在同一套 Node.js 环境里避免两套语法打架，文件后缀名用来显式声明规则：
+  - **`.cjs`**：强制按 **CommonJS** 解析（如本地脚本 `export.cjs`）；
+  - **`.mjs`**：强制按 **ESM** 解析（如本地工具 `roundtable-auto.mjs`、`Bili-Read.mjs`）；
+  - **`.js`**：取决于所在项目的 `package.json`——默认按 CJS，若配置了 `"type": "module"` 则按 ESM。
+
+**易混辨析**
+- **Node.js 不是一门新语言**：写的依然是 JavaScript（或 TypeScript），Node.js 是**运行它的平台/解释执行环境**（类似 Python 解释器之于 `.py`）。
+- **CJS vs. ESM**：**CJS** 是运行时同步动态加载（`require` 可写在条件分支里），历史包生态庞大，但浏览器原生不支持；**ESM** 是官方统一标准，浏览器与现代 Node.js 均原生支持，编译前即可静态分析依赖（便于打包器做无用代码剔除 / Tree-Shaking，且支持顶层 `await`）。
+- **Node.js vs. npm**：**Node.js** 负责跑代码；**npm**（随 Node 附带）是第三方包管理器（类似 Python 的 [pip](#73-pip--pip--pippython-包管理--职场绩效--外汇点子--画中画与英语本义)）。
+- **Node.js vs. Deno / Bun**：三者都是非浏览器 JS/TS 运行时；Node.js 生态最老牌稳健，Deno / Bun 是后续主打原生 TS、安全权限或高启动速度的新兴替代品。
+- **`node` 的其他语境**：离开 JS 开发语境时，英文 *node* 泛指「节点」（网络节点、树/链表节点、Godot 节点、工作流节点），但与 `cjs` 并提或出现在命令行开头时均指 **Node.js**。
+
+**关联**　[80. HTML、CSS 与 JavaScript 的本质区别](#80-htmlcss-与-javascript-的本质区别) · [64. 前端与后端分工及主流技术栈（Frontend vs. Backend）](#64-前端与后端分工及主流技术栈frontend-vs-backend) · [68. Canvas 二维动画与逐帧渲染](#68-canvas-二维动画与逐帧渲染) · [73. pip / PIP / PiP（Python 包管理 / 职场绩效 / 外汇点子 / 画中画与英语本义）](#73-pip--pip--pippython-包管理--职场绩效--外汇点子--画中画与英语本义)
+
+## 115. 元宇宙（Metaverse）、共享虚拟世界与互操作性
+
+**从一扇城门理解**　你把王城网页发给同学，两个人眼前都能出现同一扇门。假如你在这边推开门，他能在另一边看见门打开、直接走过来，你们才在操作同一个世界里的同一件东西。这里用王城举例，未给原项目添加联机功能。
+
+**词义与范围**　Metaverse 一词源于尼尔·斯蒂芬森 1992 年的科幻小说《雪崩》。国际电联 ITU-T Y.4238 第 3.2.1 节强调虚实交汇的集体环境，人可以与共享的数字空间、物件和服务互动。欧盟委员会的常见问题解答把范围进一步收窄到能互相操作的虚拟世界网络。前者可以帮助理解一个共享空间，后者追问多个空间如何连起来。[词源](https://www.itu.int/cities/wp-content/uploads/2023/02/Regulating-the-metaverse.pdf#page=11) · [国际电联](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-Y.4238-202511-I%21%21PDF-E&lang=e&type=items#page=7) · [欧盟委员会](https://digital-strategy.ec.europa.eu/en/faqs/frequently-asked-questions-faq-virtual-worlds)
+
+**区分三个问题**
+- **同步**。你按开关，服务器确认门已经打开。同学的电脑收到这个状态，从他所在的位置画出打开的门。只广播一次开门声，后来进来的人就可能看见关着的门。[VRChat 的网络变量](https://creators.vrchat.com/worlds/udon/networking/variables/)
+- **持久化**。关服重开后仍能读回昨天建的桥，这叫保存了世界状态。无人在线时水车是否一直转，是另一个问题。程序可以记录离线时间，下次按经过的时间补算。个人背包和公共建筑也可分别保存。[VRChat 的个人数据持久化](https://creators.vrchat.com/worlds/udon/persistence/)
+- **互操作性**。同一个人从甲平台到乙平台，对方能否按约定识别和使用部分数据？能显示一件披风的模型、能让它跟随身体动作、能确认谁有权穿它，是三个不同层次。跨平台也允许保留不同的游戏规则。[元宇宙标准论坛](https://metaverse-standards.org/faq/)
+
+**当时的例子**　Humanoit 的足部演示显示本机可以渲染和操纵一个细致的角色局部。多人共享、身份验证和跨平台协作需要另行实现。VR 头显改变进入空间的方式，AI 能辅助制作内容或控制角色，两者都不能单独判定是否构成元宇宙。VRChat 也支持键鼠和普通显示器。角色记得你、离线后仍能活动和拥有主观体验是三件不同的事。[VRChat 官方问答](https://hello.vrchat.com/community-faq) · 本机实测
+
+**关联**　[83. 网页三维渲染与内置浏览器（Three.js、WebGL 与 GLSL）](#83-网页三维渲染与内置浏览器threejswebgl-与-glsl) · [Humanoit 的局部形变](#抬脚趾时脚背的筋为什么会动humanoit-的局部形变与次表面散射)
+
+## 116. 端到端（End-to-End / E2E：网络、AI 架构与 Agent 工作流三语境）
+
+**一句话本义**　**端到端（End-to-End，简称 E2E）** 字面意思是**「从最起头那一端，直接贯通到最末端那一端，中间不切碎、不靠人手工中转或拼胶水」**。它原本出自计算机网络与系统架构，如今在软件测试、AI 深度学习和 Agent 评测里高频出现，具体指代略有差别：
+
+- **① 计算机网络 / 安全语境（起点端 ↔ 终点端，中间透明）**：
+  - **端到端原则（End-to-End Principle）**：复杂逻辑（如可靠重传、纠错）放在通信两端的终端主机处理，中间路由器只管轻快转发。
+  - **端到端加密（E2EE）**：消息在发送方设备加密、只有接收方设备能解密，中间的平台服务器与运营商全过程都看不到明文。
+- **② 软件工程 / 测试语境（模拟真用户走完全链路）**：
+  - **E2E 测试**：不单测某个孤立函数（单元测试），而是像真人一样从打开网页、登录、下单到数据库落盘、页面出结果，把整条业务链路从头跑到尾验收。
+- **③ AI 模型架构语境（一个模型吃原始输入、直出最终结果）**：
+  - 传统管线常分几段手工拼装（如语音助手先 `STT 语音转文字 → LLM 思考 → TTS 文字转语音`，或自动驾驶先“识别车道线 → 手写规则规划 → 控制方向盘”）；**端到端模型**把中间手工拆解的环节干掉，让一个神经网络直接吃原始信号（像素/波形）、直接输出最终结果（控制指令/语音波形），联合优化全局目标（呼应 [《苦涩的教训》](05-AI-Foundations.md#24-苦涩的教训the-bitter-lessonrich-sutton-2019)）。
+- **④ AI Agent / 业务与科研工作流语境（一条龙交付闭环）**：
+  - 不只是“回答一个孤立选择题”或“帮写一段代码片段”，而是由 Agent 自主走完**从接收原始需求 → 查资料/设计方案 → 调工具/跑实验或改代码 → 核验结果 → 提交最终成品**的全流程。例如 AA 智能指数里的**「端到端物理研究与模拟（FrontierPhysics）」**，考的就是 AI 像真实物理研究员一样从读文献、定方案、写代码跑数值模拟到输出数据与论文手稿的一整套闭环。
+
+**易混辨析**
+- **端到端（模型架构） vs. 端到端（Agent 工作流）**：前者强调**内部黑盒一体化**（取消中间显式模块）；后者强调**任务交付完整闭环**（内部完全可以调用检索、代码解释器、仿真器等多种外部工具，但从用户视角看是「给课题 → 交成果」一条龙）。
+- **端到端 ≠ 永远更好**：AI 模型端到端上限高、信息损耗小，但可解释性差、排错难、吃海量数据；关键安全或硬约束系统仍常采用「模块化 + 端到端」混合架构。
+
+**关联**　[24. 《苦涩的教训》（The Bitter Lesson，Rich Sutton 2019）](05-AI-Foundations.md#24-苦涩的教训the-bitter-lessonrich-sutton-2019) · [41. TTS（文本转语音 / 语音合成）与 ElevenLabs](05-AI-Foundations.md#41-tts文本转语音--语音合成与-elevenlabs) · [55. HLE 与 HLE-Diamond（人类最后考试基准，附 FrontierPhysics 端到端物理科研基准）](05-AI-Foundations.md#55-hle-与-hle-diamond人类最后考试基准附-frontierphysics-端到端物理科研基准)
+
+## 117. 工程控制论（Engineering Cybernetics：定义、哲学渊源与诞生初衷）
+
+**一句话本义**　**工程控制论**由钱学森于 **1954 年**出版同名英文专著 *Engineering Cybernetics* 正式奠基，是把诺伯特·维纳（1948）偏哲理与生物通信的通用《控制论》，改造成**专门研究复杂工程系统全局动态稳定、最优调节与可靠设计的一门「技术科学」**——它不关心零件是齿轮、真空管还是软件代码，而是把系统抽离成**信号流、动力学方程与负反馈闭环**来统一算稳、控准、防炸。
+
+- **具体干哪四件事**：
+  1. **动态稳定与纠偏**：面对侧风、负载突变、元件漂移等扰动，用传递函数、状态空间与负反馈回路把误差快速压回目标，防止发散或剧烈震荡。
+  2. **含噪与约束下的最优控制**：在传感器带噪声、执行器有延迟和功率上限的现实里，求精度、能耗与鲁棒性的平衡（如滤波、LQR、MPC 等路线）。
+  3. **用不可靠元件造可靠系统**：引入多路冗余、表决与故障隔离，打破“零件串联越多整体越必坏”的概率诅咒（与今日高可用分布式架构及 AI Agent 校验护栏一脉相承）。
+  4. **跨学科统一框图语言**：抹平机械、电气、化工、航空的材质差异，以“输入—延迟—增益—反馈”的通用结构统筹总装设计。
+- **脱胎于什么哲学思想（四股合流）**：
+  1. **从拉普拉斯决定论转向吉布斯统计/抗熵世界观**：承认真实世界充满噪声与熵增，不再幻想靠一次性精确算死（开环）永不出错，而是靠持续信息反馈在局部对抗无序。
+  2. **去神秘化的目的论（Teleology）**：1943 年维纳等人证明“有目的的行为”无需神秘意志，本质就是**带负反馈的目标—现状误差驱动机制**，把亚里士多德的“目的因”重新拉回现代数学。
+  3. **反还原论的系统功能主义与黑箱方法**：决定系统命运的往往是**信息流与连接结构**而非材料本身；面对极复杂对象，可先当黑箱从输入输出响应规律切入建模。
+  4. **钱学森「技术科学」方法论**：介于纯基础科学（求真）与一线工艺（造物）之间，抓主要矛盾、敢做合理近似，把抽象数学变成能把火箭送上天的工程算式。
+- **诞生的现实初衷（出发目的）**：
+  - **历史导火索**：二战高速战机防空火控（维纳）与喷气推进/导弹制导/核反应堆控制（钱学森）——系统速度快到人眼和人手彻底跟不上，且复杂度高到单靠零件精益求精必败。
+  - **三大落地目的**：① 接管人脑/肉身管不了的毫秒级稳定与跟踪；② 在充满噪声、延迟与器件老化的现实世界里强行撑出确定的安全边界；③ 打破专业壁垒，给大工程总师提供全局设计语法。
+- **易混辨析**：
+  - **工程控制论 vs. 维纳《控制论》（一般控制论）**：维纳横跨神经科学、社会学与哲学，重通用原理；钱学森聚焦**工程系统设计**，重数学可计算性、抗干扰与可靠性落地。
+  - **工程控制论 vs. 单纯的 PID / 自动化仪表**：PID 只是经典单回路调节算法；工程控制论涵盖整套建模、稳定性判据、最优滤波、容错冗余与系统级架构思想。
+  - **工程控制论 vs. [本体工程](06-AI-Agent-Systems.md#39-本体工程ontology-engineering与工程控制论辨析)**：本体工程管「世界词典、业务语义与合法动作边界」，工程控制论管「运行偏离目标时如何观测反馈、动态纠偏并防止失控震荡」；在 AI Agent 落地中二者是互补搭档（大模型本身就是典型的“概率不可靠元件”）。
+
+**关联**　[5. 控制论、反馈与程序开发](05-AI-Foundations.md#5-控制论反馈与程序开发) · [39. 阿什比必要多样性定律（Law of Requisite Variety）](05-AI-Foundations.md#39-阿什比必要多样性定律law-of-requisite-variety) · [39. 本体工程（Ontology Engineering）与「工程控制论」辨析](06-AI-Agent-Systems.md#39-本体工程ontology-engineering与工程控制论辨析) · [31. 鲁棒性（Robustness / 稳健性）](#31-鲁棒性robustness--稳健性) · [104. 安全关键系统、准确率与人机接管（C++ 之父谈专业训练）](#104-安全关键系统准确率与人机接管c-之父谈专业训练)
+
+### 一次纠正怎样影响下一次设计
+
+假设目标是“来回比价时，面板不能让人等”。观察用户点了关闭后多久能操作下一项，比只量动画播放多久更贴近这个目标。如果把动画缩到一半，透明遮罩仍挡住按键，界面看着快了，操作却没有提前。
+
+- **这次改实现。** 让面板能在动画中途折返，核对下一次点击真的生效，误触也没增加。
+- **下次改判据。** 把“关闭后立即换一项”带到另一个高频面板，复查同类问题有没有减少。发现有效的是及时恢复输入，就不要把某个毫秒数推广到所有动画。
+- **保留人的判断。** 用户确实解释了原因，才把它记为偏好。如果只观察到他改了一个数，就先留下这个事实。一条错误规则也会随反馈传播。
+
+[《反馈系统》第一章](https://fbswiki.org/wiki/index.php/Introduction)介绍感知、计算与行动怎样相互影响。[Learn Taste](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/learn-taste)（打开 `SKILL.md`）给出把设计纠正写成规则的做法。把两者联系起来是这里的工程类比，记录一条偏好本身还没有验证它的效果。[从何处提取规则](06-AI-Agent-Systems.md#learn-taste-怎样保留审美判断) · [何时需要检查判断方法](08-Psychology-Cognition.md#39-元认知metacognition与反思的层次)。
+
+## 118. PID 控制器与 PID 调参（比例-积分-微分负反馈）
+
+**一句话本义**　**PID（Proportional-Integral-Derivative，比例-积分-微分）**是工程界最经典的**负反馈自动调节算法**（广泛用于空调恒温、汽车定速巡航、无人机悬停、机器人电控与游戏镜头跟随）；**PID 调参（Tuning）**就是给它的三个权重系数 $K_p, K_i, K_d$ 找到合适配比，让系统在**响应快、对齐准、不抖动超调**三者间达到平衡。
+
+- **核心公式**（设当前误差 $e(t) = \text{目标值} - \text{实际值}$，输出控制量 $u(t)$）：
+  $$u(t) = K_p \, e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
+- **三项各自管什么（现在 / 过去 / 未来）**：
+  - **P（比例，管「现在」）**：误差越大，纠偏力度越猛。单独用 P 容易出现**稳态误差**（快到目标时推力太小、顶不过阻力/重力而永远差一点），调太猛又会**超调振荡**。
+  - **I（积分，管「过去」）**：把历史上一直没消掉的残余误差累加起来，硬把最后那点稳态误差顶归零；但调太大容易**积分饱和（Windup）**，导致冲过头和迟钝。
+  - **D（微分，管「未来」/ 刹车阻尼）**：看误差变化速率，眼看冲得太猛提前反向点刹，压住超调和晃动；但对**传感器高频噪声极敏感**（毛刺求导会被放大成抽搐，常需加滤波，慢系统甚至只用 PI）。
+- **调参（Tuning）实战逻辑**：由于不同硬件的质量、惯性、摩擦和滞后各不相同，通常需边跑波形边整定——经典手工顺序是**先调 $K_p$ 让系统反应够快 → 加 $K_d$ 压住晃动与超调 → 最后小幅加 $K_i$ 消除残余稳态误差**（工业上也用齐格勒-尼科尔斯整定法或 Auto-tuning）。
+
+**易混辨析**
+- **PID（控制器） ≠ OS 里的 PID（Process ID，进程号）**：后者是操作系统分配给进程的唯一编号（如 `kill -9 <PID>`），两者纯属缩写撞车。
+- **PID 调参 ≠ 深度学习调参**：PID 只调 **3 个有清晰物理意义的旋钮**，可直接看响应曲线定位病灶；AI 调参面对的是高维黑盒超参或海量权重。
+- **适用边界**：PID 擅长单回路、近线性系统；遇多变量强耦合或需要提前看前瞻路径的场景（如自动驾驶规划、多关节机械臂），需升级到 LQR、MPC（模型预测控制）或强化学习。
+
+**关联**　[117. 工程控制论（Engineering Cybernetics：定义、哲学渊源与诞生初衷）](#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷) · [65. Loop（循环）、迭代与反馈](#65-loop循环迭代与反馈) · [5. 控制论、反馈与程序开发](05-AI-Foundations.md#5-控制论反馈与程序开发)
+
+## 119. W3C（万维网联盟）与知识建模
+
+**一句话**　W3C 是 World Wide Web Consortium 的缩写，中文叫万维网联盟。万维网发明者 Tim Berners-Lee 于 1994 年创立了它。会员、专职团队和公众共同制定开放的 Web 标准。[W3C 中文自述](https://www.w3.org/zh-hans/about/) · [英文原文与沿革](https://www.w3.org/about/)
+
+**为什么做王城时会聊到它？**　建模有两层意思。三维建模关心怎样做出一根扶壁，知识建模关心怎样说清这是哪一根、连接哪段墙、哪些关系还不确定。W3C 的语义网资料对后者很有用。至于构图、材质和气氛，仍要看真实画面与人在空间中的感受。
+
+- **RDF，资源描述框架**　把一项陈述拆成主体、关系和对象。比如「扶壁 A／连接／西墙 B」。[入门 §3.1](https://www.w3.org/TR/rdf11-primer/)
+- **OWL，Web 本体语言**　描述类别、个体和关系，能从已有陈述推导其他结论。最有趣的是[开放世界假设](#120-开放世界假设open-world-assumptionowa)。背面没拍到，记录里也没写有通路，仍不能据此断定那里没有通路。[入门 §2–4](https://www.w3.org/TR/owl2-primer/)
+- **SHACL，图数据约束语言**　描述一份数据应满足哪些条件。例如项目自己要求「声称确认的连接至少附一份来源」。可以查出记录缺项，来源的真实性还要另核。[最小数量约束](https://www.w3.org/TR/shacl/#MinCountConstraintComponent)
+
+**容易混淆的地方**　[IFC](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelConnectsElements.htm) 可以描述建筑构件的连接，[glTF](https://github.com/KhronosGroup/glTF-Tutorials/blob/main/gltfTutorial/gltfTutorial_004_ScenesNodes.md) 可以描述三维节点的父子关系。两者都不能单凭一条关系就证明柱子承受了上方墙体的重量。
+
+**关联**　[本体工程](06-AI-Agent-Systems.md#39-本体工程ontology-engineering与工程控制论辨析) · [工程控制论](#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷) · [GLB](#91-wav-与-glb-文件格式波形音频容器-vs-二进制-3d-模型包) · 本地工作区随读与原图
+
+## 120. 开放世界假设（Open World Assumption，OWA）
+
+> **没有记录某件事存在，并不意味着它不存在。**
+
+OWL 采用开放世界假设。如果已知信息既推不出「有」，也推不出「没有」，回答就应保留未知。这里谈的是能从已有知识推出什么。没有逐字写明的事实也可能由其他记录推导出来。[W3C《OWL 2 Primer》第 2 节](https://www.w3.org/TR/owl2-primer/)
+
+**一根扶壁的背后。** 正面镜头拍到扶壁，背面被挡住。「没看到通路」说的是观察条件。「没有通路」说的是世界本身。只有前一句成立时，既不能封死它，也不能凭想象认定有路。可以横移让柱沿与砖缝错开，再看回程能不能辨认同一处开口。看见开口和角色能穿过，仍是两个判断。
+
+**和游戏里的开放世界有什么关系？** 游戏里的开放世界说玩家能怎样自由探索。OWL 说资料允许我们下什么结论。它们共享的直觉是镜头有边界，世界还在延续。自由漫游时，刚才的背景可能成为下一步的前景。做场景时可把看不见的连接留为未知，原创时可把延续方案标成自己的设计。
+
+**和封闭世界假设的区别。** 有一张范围明确、已核完整的交付清单，某资产不在其中，可以说「这一版没交付它」。这仍不能推出原作没有它。同样，SHACL 能查到「确认了连接却没附证据」，不能凭此推出墙后没路。
+
+**关联**　[W3C](#119-w3c万维网联盟与知识建模) · [本体工程](06-AI-Agent-Systems.md#39-本体工程ontology-engineering与工程控制论辨析) · [下一眼看哪里](#121-gennbv-与主动选择下一视角) · 王城原例与配对图
+
+## 121. GenNBV 与主动选择下一视角
+
+**要解决的问题**　目前这些视角能不能区分两个不同的世界？浮雕与真柱正面轮廓很像。正面拍得再清，只能让已看见的细节更清楚。绕到侧面，近处轮廓对远处砖缝的相对位移会暴露厚度。
+
+**它怎样工作**　NBV 是 Next Best View。GenNBV 在模拟环境训练一个移动相机的策略。它从深度建立三维网格，将小体积单元区分为已占据、空闲和未知。直观地说，测距射线打在墙上，沿途经过的空间、打中的表面和墙后从未探到的空间得到的证据不同。结合彩色图像特征、几何和相机位姿，策略选择下一个三维位置、水平朝向和俯仰。训练主要奖励新增加的表面覆盖，同时惩罚碰撞和过多取景。
+
+**用在王城**　R11 的 62 组取景配对只有 55 个不同网页眼点，20 组眼点在露台，1 组在下行梯段。换位比单纯增加同向照片更值得考虑。同一眼点转头也有价值，站在平台同样能看到台阶。数量只能提示疑点。若问题是平台长度，阶下反看端柱比新增一张远城全景更有用。论文量的是几何覆盖，场景里按疑问挑镜头是我们借来的做法。它不会从没拍到的录像中找回真实背面。
+
+[论文 §3](https://arxiv.org/html/2402.16174v1) · [GenNBV 仓库](https://github.com/zjwzcx/GenNBV) · 原始取景记录 · [未知与空闲](#120-开放世界假设open-world-assumptionowa)
+
+## 122. Hypothesis 与基于性质的测试
+
+**要解决的问题**　输入组合太多，人总是重复挑选自己熟悉的例子。直接给出几个输入和答案是示例测试。基于性质的测试先说明在某类合法输入下，哪些关系必须成立，让工具去找反例。
+
+**一个很小的例子**　把排序写成「先去重，再排序」。测试只问结果是否有序，错误程序一直能答对。再要求「每个数出现的次数不变」，两个相同的数字就足以暴露问题。Hypothesis 会生成输入，在发现失败后尝试缩减，得到更容易理解和复现的反例。不能保证找到全局最小例子。值得长期保留的反例可写成显式回归测试。
+
+### 状态测试原理
+
+**状态就是前面的操作留下的局面。** 设门一开始关着。约定门完全打开后，两侧都能通过，关闭后两侧都不能穿过。程序可能画对了门扇，却在第二次开门时忘了移走碰撞体。
+
+| 这一轮怎么走 | 规则预期 | 假想故障 |
+| --- | --- | --- |
+| 开门，走到外面 | 能出去 | 正常 |
+| 在外面关门，试着回来 | 被门挡住 | 正常 |
+| 退一步，再开门，原路返回 | 能进来 | 门开着，人被挡住 |
+
+把每一项都从新房间开始测，可能永远遇不到第三步。Hypothesis 的**有状态测试**能让上一步的结果留到下一步。人写可选动作（`@rule`）、允许执行的条件（`@precondition`）和每步后都要检查的性质（`@invariant`）。工具组合动作和参数，发现失败就尝试删掉多余动作、简化输入，留下较短的复现过程。也可以用一个独立的小模型记住门和角色各自应该在哪边，逐步核对实际结果。
+
+**最容易漏的一半**　只要求关门时不能穿过去，一堵永远不让人通行的墙也会通过。还得在路面正常、没有别的障碍、移动距离足够时，验证开门后能过去。若用程序自己的碰撞结果来定义“这里该不该让人过”，就会把同一个错误抄进答案。[状态机与动作](https://hypothesis.readthedocs.io/en/latest/stateful.html) · [规则与不变量](https://hypothesis.readthedocs.io/en/latest/reference/api.html#hypothesis.stateful.invariant)
+
+**走路也一样**　状态测试能把贴墙、转向、开门、等待和后退组合成动作序列。在禁止穿墙、门保持关闭且没有绕行路径的场景里，从内侧跨到外侧就值得追查。R11 曾做的 22 组接触检查中未记录离地或无地面，但人也可能双脚着地却被无形障碍拦住。要发现后者，需要另有证据证明这段路此时应该可通行。
+
+[Hypothesis 仓库与排序反例](https://github.com/HypothesisWorks/hypothesis) · [状态测试](https://hypothesis.readthedocs.io/en/latest/stateful.html) · [复现失败](https://hypothesis.readthedocs.io/en/latest/tutorial/replaying-failures.html) · [JavaScript 同类工具 fast-check](https://github.com/dubzzz/fast-check) · [怎样检查测试本身](#123-strykerjs-与变异测试)
+
+## 123. StrykerJS 与变异测试
+
+**要解决的问题**　执行过一行代码，能证明测试会发现这行写错了吗？StrykerJS 会暂时改变程序的一处行为，让已有测试检查变体。原版通过、某项测试在变体上失败，称为杀死该变体。执行到了改动但没有测试失败，变体就存活了。没覆盖到、超时、编译错误另有标记。
+
+### 变异测试原理
+
+把上一节的门交给测试。先确认原版通过，再在隔离副本里故意令“开门后撤掉碰撞体”失效，沿用原来的测试。只检查门扇有没有转到位，测试可能全部通过。加上实际跨过门洞的检查，就有机会把变体抓住。这一步把**验收有没有辨别力**变成了可以观察的事。
+
+状态测试改变操作历史，变异测试改变被测行为。可以用前者找到一条失败路线，再用后者问修复后留下的测试能不能识别同类回退。这里的门是手工设想的故障，下面的不等号才是常见的自动变异。
+
+| 假设允许迈上 18 厘米及以下的台阶 | 原规则 ≤ 18 | 变体 < 18 | 能区分吗 |
+| --- | --- | --- | --- |
+| 10 厘米 | 能上 | 能上 | 不能 |
+| 25 厘米 | 不能 | 不能 | 不能 |
+| 18 厘米 | 能上 | 不能 | 能 |
+
+**先看失败原因。** 如果系统只接受整数输入，把「小于 19」改成「不大于 18」，两者在该范围内效果相同。遇到存活的变体还要判断是不是等价，不能只追得分。18 厘米仅用于讲解。
+
+**为什么评审表写了腕掌仍会漏？** 写进表，只代表知道要看哪里。要确认评审能发现受力别扭，可以在不透露改动位置的情况下，混入已知有问题的样本与正常对照，观察能否独立指出何时出戏、哪里不对。也要留意误报。这是变异测试的类比，StrykerJS 本身不会审美。
+
+[仓库](https://github.com/stryker-mutator/stryker-js) · [原理](https://stryker-mutator.io/docs/) · [结果分类](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/) · [等价变体](https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/) · [生成意外输入](#122-hypothesis-与基于性质的测试)
+
+## 124. Charity Majors 与软件可观测性
+
+**要解决的问题**　程序上线前想不到所有问题。出事后才想到的新问题，还能从当时留下的证据里得到答案吗？
+
+### Unknown Unknowns（未知的未知）
+
+**分界在于能否提前把问题说出来。** 在同一段城门前，三种认知可以同时存在。
+
+- **已知的事实**　我按这条路线出去了一次。
+- **已知的未知**　我还没试过关门再开，能否回来？这已经是一条可执行的测试。
+- **未知的未知**　所有人都在核对能否进出。第一次自由观看时，有人说“我以为那是扇假门，根本没打算试”。此前没人把“能否认出入口”当成一个需要检验的问题。
+
+最后一种是回头看才起得出的名字。有人提出它，问题就变成了已知的未知。**故障可能早已发生，欠缺的是能把它说出来的概念。** 这个例子是假设，不能据此断定玩家实际想法。没有按开门键，可能没认出门，也可能想先看风景。区分两者要看完整过程，必要时听当事人复述。
+
+Charity Majors 讨论的是运行中的软件。事先知道要防什么，可以写测试、设监控。临时想到另一种解释，还能不能按当时的版本、位置和时间重新追查？这取决于原来留下的证据能否关联。已经汇总丢掉的差异，事后换一张图表也找不回来。
+
+**以王城为例**　「左转偶尔卡」只是一句感受。已有的慢帧告警能告诉我们何时发生。要再问“只有第一次见到西墙才发生吗”，就需要把版本、相机位置与方向、首次或重复进入、载入和预热阶段、帧时放回同一次运行。只有全程平均值时，这种关系通常已经丢了。保留与问题有关的上下文，按同一次事件关联，避免记录账号、令牌或无关内容。
+
+**一次真实的追问**　王城 R11 长线的 1,269 帧里最慢一帧 33.5 毫秒，进入场景却用了 158.711 秒。运行日志里西向预热用时 8.792 秒。行走体验和启动等待要分开看。现有数据不能证明先前的卡顿全被移到了开场，也不能解释全部等待时间。
+
+**怎样积累经验**　从一处意外出发问下一题，查到原因后，能稳定复现的软件问题留下回归测试，依赖环境的问题留相应观测。偶尔抽看没有报警的普通样本，为旧分类没有描述的失败留出机会。
+
+[作者原文](https://charity.wtf/p/observability-is-a-many-splendored-thing) · [五年复盘](https://www.honeycomb.io/blog/observability-5-year-retrospective) · [X 串一存档](https://threadreaderapp.com/thread/1134419248535576577.html) · [X 串二存档](https://threadreaderapp.com/thread/1204516485307097088.html) · [抽样经验另见 Husain 与 Shankar](https://hamel.dev/blog/posts/evals-faq/how-can-i-efficiently-sample-production-traces-for-review.html)
+
+**出处与范围**　两条首帖的署名、地址和正文已通过 X 的公开嵌入接口核对。[第一串首帖](https://x.com/mipsytipsy/status/1134419248535576577)讨论如何向数据追问，[第二串首帖](https://x.com/mipsytipsy/status/1204516485307097088)澄清测试仍然重要。后续内容依据 Thread Reader 可见存档和作者文章，未逐帖核对原站及评论。
+
+### 两个可观测性工具
+
+| 收藏 | 负责什么 | 用在网页里要知道什么 |
+| --- | --- | --- |
+| 04a · [OpenTelemetry JS](https://github.com/open-telemetry/opentelemetry-js) · [官方说明](https://opentelemetry.io/docs/languages/js/) | 通用的 JavaScript API 和开发工具包，用于生成和导出追踪、指标等遥测数据。可以把一次加载拆开，记录各阶段的时长与关系。 | [浏览器自动采集](https://opentelemetry.io/docs/languages/js/getting-started/browser/)仍标为实验性。要知道谁在第一次转向时触发预热，通常还得由应用明确记录。 |
+| 04b · [Honeycomb Web SDK](https://github.com/honeycombio/honeycomb-opentelemetry-web) · [厂商文档](https://docs.honeycomb.io/send-data/javascript-browser) | Honeycomb 基于 OpenTelemetry 的浏览器发行版，预先整合网页核心体验指标（Core Web Vitals）和用户交互等采集。 | 一次网页交互的耗时不能替代逐帧渲染记录，更不能说明玩家是否认出了门。 |
+
+两者有上下游关系。这里只收藏资料，未安装、接入或上报项目数据。
+
+**关联**　一套评审怎么发现自己漏掉了什么 · [Agent 进度可见性](06-AI-Agent-Systems.md#11-agent-自治闭环三支柱权限全自动沙箱隔离与可观测性observability) · [控制论中的可观测性与反馈](#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷) · [没记录意味着什么](#120-开放世界假设open-world-assumptionowa)
+
+## 125. 体积光（Volumetric Lighting / 丁达尔光束 / God Rays）
+
+- **定义与物理本质**：3D 渲染与影视特效中，把空气不再当成完全透明的真空，而是当成含灰尘、雾气或水滴的**参与介质（Participating Media）**，计算光线穿过空间时的散射，使肉眼能直接看到一束束带有空间厚度的光柱。物理学上对应**丁达尔效应（Tyndall Effect）**，美术与游戏圈常称**耶稣光（God Rays / Crepuscular Rays）**。
+- **三种常见实时实现路径（真假与开销分界）**：
+  1. **真体积光 / 体积雾（Raymarching / Froxel Volumetric Fog）**：沿视线在 3D 空间步进采样阴影贴图（Shadow Map），被窗框、树叶遮挡处自动切出精确光暗条纹，视角切换立体连贯，但 GPU 开销较高。
+  2. **屏幕空间径向模糊（Screen-Space God Rays）**：后处理把亮区朝光源的屏幕坐标做径向拉伸，性能轻量，但光源移出画面后光束容易消失。
+  3. **假体积光面片 / 光锥（Light Cone / Billboard Mesh）**：WebGL / Three.js 等轻量实时场景中最常用——直接放几个半透明圆锥或渐变平面片模拟光柱，需要配合菲涅尔边缘衰减（Fresnel Fade）、距离消隐与深度软混合才能避免穿帮。
+- **为什么会「做拉了」（常见穿帮信号）**：
+  - **方向打架**：同一自然光源（太阳）下的光束未保持平行或指向同一灭点，各斜各的；
+  - **纸片/塑料感**：用假光锥面片但边缘过硬、缺乏空气雾化衰减，像半透明白色缎带或贴纸漂浮在空中；
+  - **遮挡与色温脱节**：光柱直接糊在窗框前方把框架压灰，或未与窗格开口、穿过物体的边缘受光及环境色温呼应。
+- **易混辨析**：
+  - **体积光 vs. 全局光照（GI）**：前者是光在**空气介质**中的散射光柱；后者是光在**墙地等固体表面**之间多次弹射产生的间接补光。
+  - **体积光 vs. 泛光（Bloom）**：Bloom 是高亮像素向四周溢出的镜头/后处理辉光，没有三维空间遮挡与光路方向感。
+- **关联**：[82. 灰模、低模、建模与渲染](#82-灰模低模建模与渲染) · [83. 网页三维渲染与内置浏览器（Three.js、WebGL 与 GLSL）](#83-网页三维渲染与内置浏览器threejswebgl-与-glsl) · [105. 光线追踪（Ray Tracing）加速管线与着色四分量（预切分、莫顿码 BVH、四叉宽树与投影初筛）](#105-光线追踪ray-tracing加速管线与着色四分量预切分莫顿码-bvh四叉宽树与投影初筛) · [42. 步行模拟中的环境叙事、阈限空间与废墟美学](10-Culture-Media.md#42-步行模拟中的环境叙事阈限空间与废墟美学)
+
+## 126. LOD（Level of Detail，细节层次 / 多细节层次）
+
+- **定义与底层动机**：3D 图形学与游戏渲染中，按物体离相机的远近或**屏幕占比（Screen-Space Coverage）**动态切换不同精度的模型/材质版本（`LOD0` 高模 → `LOD1` 中模 → `LOD2` 低模 → 远景纸片/公告板 Billboard），把 GPU 算力集中在近景。远物若硬用高模，不仅人眼看不清，还会因为极小三角形挤入同一像素引发 **2×2 像素块着色浪费（Quad Overdraw）** 与远处闪烁锯齿（Aliasing）。
+- **常见延伸形态**：
+  1. **HLOD（Hierarchical LOD，层级细节层次）**：把远处**一整组**物件（如整片城墙屋顶与家具）合并成一个简化代理网格，同时压低面数与 Draw Call。
+  2. **纹理 LOD = Mipmap（多级渐远纹理）**：贴图版的 LOD，预生成 1/2、1/4、1/8… 缩略层级，远处采小图以省显存带宽并消除摩尔纹闪烁。
+  3. **连续 LOD / 虚拟几何体（如 UE5 Nanite）**：传统离散 LOD 切换时易出现突兀**跳模（Popping）**（常用抖动过渡 Dither 或滞回区间防抖）；Nanite 按微三角簇（Meshlet/Cluster）实时按像素精度连续合并，近乎消除跳变。
+- **易混辨析**：
+  - **LOD vs. 剔除（Culling）**：视锥/遮挡剔除决定「**画不画**」，LOD 决定「**画多细**」。
+  - **LOD vs. 关卡流送（Level Streaming）**：流送管「**数据何时进出内存/显存**」，LOD 管「**已加载对象当前帧渲染哪一档精度**」。
+  - **同名缩写避坑**：软件工程里 **LoD** 还指 **迪米特法则（Law of Demeter / 最少知识原则）**——对象只与直接朋友交互，避免 `a.getB().getC().doX()` 式深层链式穿透以降低耦合；分析化学/生物里 **LOD** 指 **检出限（Limit of Detection）**。
+- **关联**：[81. 关卡流送与世界分区（Level Streaming / World Partition）](#81-关卡流送与世界分区level-streaming--world-partition) · [82. 灰模、低模、建模与渲染](#82-灰模低模建模与渲染) · [83. 网页三维渲染与内置浏览器（Three.js、WebGL 与 GLSL）](#83-网页三维渲染与内置浏览器threejswebgl-与-glsl) · [125. 体积光（Volumetric Lighting / 丁达尔光束 / God Rays）](#125-体积光volumetric-lighting--丁达尔光束--god-rays)
+
+## 127. SRT（SubRip 字幕文件格式，附导出 SRT 与同名协议辨析）
+
+- **本义与「导出 SRT」语境义**：**SRT** 是 **SubRip Subtitle**（`.srt`）的缩写，最早源自开源工具 SubRip 抽取 DVD 字幕时采用的格式，如今是全网兼容性最广的**纯文本外挂字幕（软字幕）**标准。在剪辑软件（剪映、PR、达芬奇）、语音转写工具（Whisper 等）或下载器里点「**导出 SRT**」，意思就是**只把带时间轴的字幕导出为一份独立的 `.srt` 文本文件**，不包含视频画面，也不会把字烧录死在画面像素里。
+- **文件结构**（记事本即可直接打开编辑，推荐 UTF-8 编码）：由若干字幕块组成，块间以空行分隔，每块依次为**序号**、**起止时间轴（毫秒用英文逗号 `,` 分隔）**与**字幕正文**：
+  ```text
+  1
+  00:00:01,200 --> 00:00:03,800
+  这是一条标准 SRT 字幕。
+  ```
+- **典型用途**：① 上传 B 站 / YouTube 作为观众可自由开关、切语言的站内 CC 软字幕（无需重压整条视频）；② 导出来批量改错字、AI 翻译双语后再导回剪辑软件或交给播放器外挂；③ 当作带精确时间戳的逐字稿用于检索与整理。
+- **易混辨析**：
+  - **SRT（软字幕） vs. 硬字幕（烧录字幕）**：SRT 独立于视频流之外，可编辑可开关、不触发画面重编码；硬字幕把文字直接压进视频像素，改错字只能重剪重导。
+  - **`.srt` vs. `.ass` / `.vtt` / `.lrc`**：`.srt` 极简通用，基本不带复杂样式；**`.ass`**（Advanced SubStation Alpha）支持字体、坐标定位、描边与卡拉 OK 特效，常用于动漫字幕组与花字；**`.vtt`**（WebVTT）是 HTML5 网页 `<track>` 标准，格式近乎相同，但首行须写 `WEBVTT` 且毫秒用小数点 `.`；**`.lrc`** 是音乐歌词格式，只标单点起始时间而无结束时间。
+  - **同名缩写避坑（推流领域）**：OBS 等直播推流软件里的 **SRT** 指 **Secure Reliable Transport（安全可靠传输协议）**——基于 UDP 的低延迟音视频网络传输协议（RTMP 的现代替代方案），与字幕文件毫无关系。
+- **关联**：[23. caption（图注 / 配文 / 隐藏式字幕 / AI 图像描述）](10-Culture-Media.md#23-caption图注--配文--隐藏式字幕--ai-图像描述) · [67. FFmpeg（开源音视频底层引擎与封装/编解码流水线）](#67-ffmpeg开源音视频底层引擎与封装编解码流水线) · [100. 重编码（Re-encoding）与合片（混流封装 / 导出成片）](#100-重编码re-encoding与合片混流封装--导出成片)
+
+## 128. 希尔排序（Shell Sort / 缩小增量排序）
+
+- **一句话（本义）**：1959 年由 Donald Shell 提出的**分组版直接插入排序**（又称**缩小增量排序**）。先定一个递减的步长（增量）序列（如 `d = 5, 3, 1`），把相距为 `d` 的元素归为同一组分别做直接插入排序；等 `d` 缩小到 **`1`** 时，对整张已经「基本有序」的表做最后一次直接插入排序，收尾飞快。
+- **为什么要这样折腾（直觉动机）**：直接插入排序怕**大老远跑过来的小元素**（每次只能往前挪 1 格，最坏 `O(n²)`），但面对**基本有序**的数据时快到 **`O(n)`**。希尔排序的前几趟大步长就是让小元素**跨步飞奔**到左边、迅速消灭大量逆序对，最后 `d = 1` 那趟只是轻描淡写收拾残局。
+- **核心性质（考点必背）**：
+  - **稳定性**：**不稳定**（相同关键字分在不同增量组里，跨组移动可能打乱原本的相对顺序）。
+  - **复杂度**：时间复杂度取决于增量序列（希尔原始序列 `n/2, n/4, ..., 1` 最坏 `O(n²)`；常用经验值约 `O(n^1.3)`）；原地排序，**空间复杂度 `O(1)`**。
+  - **与作业原题对照**：以 `(10, 18, 4, 3, 6, 12, 1, 9, 18, 8)` 为例，第一趟 `d = 5` 把下标差 5 的元素两两配组（如 `18` 和 `1` 交换成 `1, 18`），让极小值 `1` 一步跨 5 格甩到前面。
+- **易混辨析**：
+  - **希尔排序 vs. 直接插入排序**：直接插入就是**只跑 `d = 1` 一趟**的希尔排序。
+  - **希尔排序 vs. 希尔伯特纲领**：名字碰巧都带「希尔」，完全无关——前者是 Donald **Shell**（1959，计算机排序算法），后者是 David **Hilbert**（数学基础形式主义纲领，见 [16. 希尔伯特纲领（Hilbert's Program）](01-Math-Logic.md#16-希尔伯特纲领hilberts-program)）。
+- **关联**：[同名避坑：希尔伯特纲领](01-Math-Logic.md#16-希尔伯特纲领hilberts-program)
+
+## 129. 分布式系统、分布式控制与分布式决策（含「分布式」课程与同名术语辨析）
+
+**一句话共性**　「**分布式（Distributed）**」反的是「单个大脑、共享内存、全局时钟、永不断线」的集中式假设——现实拆成多个独立节点、只靠有延迟且会失败的消息通信时，**没有上帝视角，怎么让一群各顾各的节点表现得像一个整体？**
+
+| 概念 | 所属学科 / 层次 | 核心要解决的问题 | 典型关键词与代表 |
+| --- | --- | --- | --- |
+| **分布式系统**<br>（Distributed Systems） | CS / 软件工程<br>**基础设施底座** | 多台会宕机、会断网、时钟不准的机器，如何对外提供**可靠、一致、可扩展**的计算或存储服务 | RPC、副本复制、容错、逻辑时钟、**Paxos / Raft**、分布式事务、分片、[CAP 定理](#40-心跳机制heartbeatbot-与-cap容量上限--cap-定理)、etcd / Spanner |
+| **分布式控制**<br>（Distributed Control） | 自动化 / 控制工程<br>**动态反馈层** | 没有中央总控制器时，各节点只靠邻居反馈调节控制律，如何让物理/动态系统**稳定、收敛、不振荡** | 图论（通信拓扑）、多智能体一致性（Consensus）、Lyapunov 稳定性、编队控制、无人机群、微电网、工业 DCS（集散控制） |
+| **分布式决策**<br>（Distributed Decision-Making） | AI / 运筹学 / 博弈论<br>**策略与博弈层** | 各智能体只有局部信息、甚至目标不完全一致时，各自怎么选动作让整体或自身收益最大化 | 团队决策、博弈均衡、机制设计、分布式优化（**ADMM**）、**MARL**、去中心化任务分配（如无通信双进程协同） |
+
+**同一场景串三层（自动驾驶车队）**　① **分布式系统**：车载节点间通信不丢包、数据同步、节点挂了可切换；② **分布式控制**：各车按邻车车距与速度实时控油门刹车，抵抗干扰防追尾振荡；③ **分布式决策**：遇窄桥或障碍时协商谁先过、怎么分配路径代价，兼顾效率与防抢道。
+
+**高频易混辨析**
+- **同词不同义 · `Consensus`（共识 / 一致性）**：分布式系统里指离散状态/日志的**硬一致**（如选主后按同一顺序提交交易）；分布式控制里指连续物理量随时间**收敛到同值**（如编队航向角对齐）。
+- **分布式 ≠ 并行（Parallel） ≠ 去中心化（Decentralized）**：**并行**重在拆任务算得快（常共享高速互连）；**分布式**重在节点独立与面对延迟/故障/无全局时钟；**去中心化**指连**拍板权/所有权**也没有单一中心（云大厂集群是「分布式但中心化」，区块链才二者兼备）。
+- **分布式训练（AI Infra）**：DP / TP / PP / FSDP 等属于「分布式系统 + 并行计算」在 GPU 集群上的应用，不等同于分布式控制或决策。
+- **网安视角分界（崩溃故障 vs. 拜占庭故障）**：普通分布式系统通常假设节点会**宕机/失联**；网安与区块链的**拜占庭容错（BFT）**还要防节点**故意撒谎、串通造假**。
+
+**常见「分布式」课程对号**　CS 圈最著名的公开课是 **MIT 6.5840（2023 年前叫 6.824）《Distributed Systems》**（Go 语言手搓 MapReduce、Raft 与分片 KV）。网安/计科选课通常最贴合《分布式系统 / 分布式计算 / 区块链》；控制系开《分布式控制 / 多智能体协调控制》；AI/运筹偏《分布式决策 / 多智能体系统》。
+
+**关联**　[40. 心跳机制（Heartbeat）、Bot 与 Cap（容量上限 / CAP 定理）](#40-心跳机制heartbeatbot-与-cap容量上限--cap-定理) · [43. P99（第 99 百分位数 / 尾延迟指标）](#43-p99第-99-百分位数--尾延迟指标) · [117. 工程控制论（Engineering Cybernetics：定义、哲学渊源与诞生初衷）](#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷) · [118. PID 控制器与 PID 调参（比例-积分-微分负反馈）](#118-pid-控制器与-pid-调参比例-积分-微分负反馈) · [2. 多 Agent 协作的四项工程底座](06-AI-Agent-Systems.md#2-多-agent-协作的四项工程底座) · [28. Swarm（群体智能 / Agent Swarm 蜂群协作）](06-AI-Agent-Systems.md#28-swarm群体智能--agent-swarm-蜂群协作)
+
+## 130. PSPACE、PSPACE-完全与推箱子（Sokoban）为什么仍有成熟求解器
+
+**一句话**　**PSPACE** 是「普通电脑只用**多项式级内存**就能算完（但时间可能是指数级）」的判定问题集合；**推箱子（Sokoban）是 PSPACE-完全**（Culberson 1997/1999 证明），意思是**地图规模任意扩大时，最坏情况连最短解法本身都可以是指数步长**；而现实里有成熟开源求解器，是因为求解器打的是**几十格、人类可玩规模的具体关卡**，而不是打破了最坏情况复杂度下界。
+
+### 一、PSPACE 在复杂度版图里的位置
+$$\text{P} \subseteq \text{NP} \subseteq \text{PSPACE} \subseteq \text{EXPTIME}$$
+- **与 NP 的核心区别**：NP 问题只要给你一份**多项式长度的答案（证书）**就能在多项式时间内验证（如数独）；而 **PSPACE-完全（PSPACE-Complete）** 的典型问题（如 QBF 带量词布尔公式、广义推箱子、广义围棋/国际象棋等有限棋盘）允许算法在多项式空间里**反复覆写内存枚举**，运行时间与最短解路径都可能飙到指数级 $2^{\text{poly}(n)}$——**连“把答案发给你验证”都可能写不完**。
+- **「广义推箱子是 PSPACE-完全」到底证明了什么**：Joseph C. Culberson（1997 TR 97-02，后见 *Fun with Algorithms* 1999）把**线性有界自动机（LBA，纸带长度受输入大小限制的图灵机）**编码进了推箱子地图——用箱子和通道搭出状态、读写与锁机制，证明「这关能不能解开 ⟺ 该图灵机能否停机接受」。
+
+### 二、既然这么难，为什么还有成熟的开源求解器？
+1. **理论看「$n \to \infty$ 最坏情况」，工程看「常见人类关卡」**：数学上只要能故意构造出变态机关图让时间爆炸，它就是 PSPACE-完全；但给人玩的经典关卡（如 **XSokoban 90 关**）箱子数量与空间有限，且自带大量可剪枝的结构。
+2. **现代求解器靠的不是魔法，而是剪枝 + 启发式 + 并行搜索**：如 **死锁检测**（箱子推死角就整枝砍掉）、**特征空间搜索（FESS）**、并行多策略通道（Portfolio）。
+   - 代表开源求解器：**Festival**（Yaron Shoham，FESS 算法，首个打通 XSokoban **90/90**）、**soksolv**（`healeycodes/soksolv`，Go 语言多通道并行，2026 年底在 Large Test Suite 3,272 关 / 同硬件 8 核 600s 下解出 **3,218** 关，Festival 3.1 为 **3,208** 关）、**YASS**（GPL，常配 YASC 使用）；另见闭源老牌 **Takaken** 与 **Sokolution**。
+3. **求解器并没有「彻底通关」**：即使在 Large Test Suite（3,272 关）上也仍有几十关在 10 分钟限时内无解；若真遇到专门按复杂度证明构造的机关图或超大地图，任何求解器依然会被指数墙直接打爆。
+
+**易混辨析**
+- **PSPACE-完全 ≠ 不可计算（Undecidable）**：推箱子格局总数有限，理论上暴搜一定能停机出结果；真正无通用算法的是停机问题。
+- **有强求解器 ≠ 证明了 $\text{P} = \text{PSPACE}$**：好比 SAT 是 NPC，但工程界早有极快的工业 SAT 求解器（CDCL）——平均/结构化实例能秒解，与最坏情况不存在多项式时间算法并不矛盾。
+
+**关联**　[99. 图灵机（DTM）、非确定性图灵机（NTM）与 P / NP 复杂度谱系](#99-图灵机dtm非确定性图灵机ntm与-p--np-复杂度谱系) · [48. P vs NP 问题与三大证明屏障（相对化 / 自然证明 / 代数化）](#48-p-vs-np-问题与三大证明屏障相对化--自然证明--代数化)
+
+## 131. AMD 线程撕裂者（Threadripper）与 Intel i7-14700KF（CPU 定位与后缀速查）
+
+**一句话对照**　**线程撕裂者（AMD Ryzen Threadripper）**是给影视渲染、科学计算、大型编译和重度并行求解用的 **HEDT（发烧级桌面）/ 专业工作站怪兽 CPU**；**Intel Core i7-14700KF** 则是大众装机圈很常见的 **14 代消费级中高端台式机 CPU**——一个像重型多轴卡车，一个像家用高性能轿跑。
+
+| 对比维度 | AMD 线程撕裂者（以 9000 系列为例，2025-07 发布） | Intel Core i7-14700KF（14 代，LGA 1700） |
+| --- | --- | --- |
+| **定位** | HEDT（9000X / TRX50）与专业工作站（PRO 9000 WX / WRX90） | 消费级主流高性能桌面 |
+| **核心 / 线程** | 24核/48线程 起，顶配 **9980X（64/128）**、**PRO 9995WX（96/192）** | **20 核 / 28 线程**（混合架构：**8 个性能核 P-core + 12 个能效核 E-core**） |
+| **内存与扩展** | 4 通道（9000X）或 **8 通道 ECC**（WX），80–128 条 PCIe 5.0 通道 | 双通道 DDR4/DDR5，通道数远少于工作站平台 |
+| **功耗（参考）** | TDP 350W（需专用 sTR5 主板与大散热） | 基础 125W / 最大睿频 253W |
+| **价格量级** | 9000X 首发 1,499–4,999 美元，PRO 顶配约 13,000 美元（不含主板） | 主流消费级几千元价位 |
+
+**读懂 Intel 桌面后缀（以 `14700KF` 为例）**
+- `14`：第 14 代酷睿（Raptor Lake Refresh）；`700`：i7 级主流高端档。
+- **`K`**：**不锁倍频（Unlocked）**，搭配 Z 系列主板可手动超频，出厂规格也比不带 K 版更激进。
+- **`F`**：**屏蔽/无核显（No integrated graphics）**，必须插独立显卡才能点亮屏幕（通常比同型号 `14700K` 便宜一点）。
+- **`KF`**：不锁频 + 无核显；同理无后缀为锁频带核显，`S` 为低功耗，`T` 为超低功耗（常见于迷你主机）。
+
+**关联**　[113. MT/s（百万次传输每秒）与 MHz（内存速率与带宽换算）](#113-mts百万次传输每秒与-mhz内存速率与带宽换算) · [47. NVIDIA Blackwell（B200 / GB200 / RTX 5090）与 AI GPU 世代谱系](#47-nvidia-blackwellb200--gb200--rtx-5090与-ai-gpu-世代谱系) · [130. PSPACE、PSPACE-完全与推箱子（Sokoban）为什么仍有成熟求解器](#130-pspacepspace-完全与推箱子sokoban为什么仍有成熟求解器)
+
+## 132. VRC 模（VRChat Avatar）与实时角色 3D 建模专业管线速查
+
+**本义与语境义**　**VRC 模**即社交 VR 平台 **VRChat** 里供玩家穿戴、实时驱动与交互的**三维角色模型（Avatar）**，通常以 **Unity 工程包（`.unitypackage`）**配合 VRChat SDK（Avatars 3.0）发布（日系主力交易站如 BOOTH）。在评估 AI 3D 建模水平时，圈内常把「能否做成合格的 VRC 模」当作**实时角色工程的试金石**：因为它不止要静态好看，还得扛住 VR 双眼高帧率实时渲染、全身动捕弯折不破面、手势表情切换与物理晃动，并受 VRChat **Performance Rank**（面数、骨骼数、PhysBones、材质槽、显存与包体）硬门槛约束。
+
+**一、一个完整 VRC 模内部装了什么（6 个工程部件）**
+1. **网格与拓扑（Mesh & Topology）**：低/中面数主体（常见 PC 档 3 万–7 万三角面，Quest 移动档严控在 1 万–2 万面以内），关节处（肩/肘/膝/嘴/眼）必须留有顺应弯曲方向的**循环边（Edge Loop）**。
+2. **Unity Humanoid 骨骼与蒙皮权重（Rigging & Skinning）**：标准人形骨骼层级 + 每个顶点受 1–4 根骨骼加权影响的权重表（GPU 顶点着色器用**线性混合蒙皮 LBS**实时算位移）。
+3. **形态键（BlendShape / Shape Key）**：预存顶点偏移向量，负责 **15 组标准 Viseme 口型**（麦克风语音实时对口型）、眨眼、眉眼表情与换装/防穿模收缩。
+4. **Avatars 3.0 状态机（Playable Layers & Expression Menu）**：基于 Unity Animator 的 **FX / Gesture / Action** 状态机与轮盘菜单，控制手势触发微表情、开关衣饰道具、切换材质与全身动捕（FBT）同步。
+5. **PhysBones 物理动骨**：VRChat 自研的轻量弹簧链条系统（取代旧 Dynamic Bone），让头发、裙摆、猫耳、尾巴随运动自然晃动，并支持其他玩家伸手抓取/拉扯互动。
+6. **二次元 NPR 着色器与材质合并（Shader & Atlasing）**：主流使用 **lilToon** 或 **Poiyomi** 实现卡通赛璐珞阶梯阴影、描边、边缘光与 MatCap，同时把多张贴图合并为图集（Atlas）以压低 **Draw Call**。
+
+**二、易混概念辨析（都是 3D 模型，为什么不能直接互换？）**
+
+| 类型 | 典型格式 / 运行环境 | 核心目标与硬约束 | 常见误区 |
+| --- | --- | --- | --- |
+| **VRC 模** | `.unitypackage` → VRChat（Unity） | 实时 VR 社交交互、双端性能评级、Avatars 3.0 菜单、PhysBones 与复杂 Shader | 不是导出一个 `.fbx`/`.glb` 就能直接进游戏穿戴 |
+| **VRM 模** | `.vrm`（基于 glTF/GLB 扩展） | **跨平台开放标准**（VTuber 直播、网页 Three.js、Warudo 等通用），规范统一但定制机关比 VRC 少 | VRM 与 VRC 可用工具互转，但复杂 FX/自定义 Shader 会丢失，需重配 |
+| **MMD 模** | `.pmx` / `.pmd`（MikuMikuDance） | 面向固定机位/定轨舞蹈动画演出，用刚体+关节做物理，材质与面数限制远比 VRChat 宽松 | 直接丢进 VRChat 往往面数/材质槽爆表（Very Poor）、骨骼映射错位 |
+| **离线影视模 / AI 视觉模** | `.blend` / 高模 `.obj`（Cycles / Arnold） | 追求单帧或固定机位极高画质；AI 单图生成常混用**单视角投影**或百万级乱序三角面 | 动一下镜头就漏馅或一绑骨就撕裂，不能直接当实时游戏/VRC 资产 |
+
+**三、工业级 3D 角色/资产建模标准 7 步管线（CS 底层视角）**
+> 内存里一个 3D 网格本质上是 `VBO`（顶点坐标/法线/UV/骨骼权重数组）+ `IBO`（每 3 个下标组成一个三角形的索引数组）+ 材质与变换矩阵树。所有 DCC 软件（Blender / Maya / ZBrush）都是在高效编辑这些数据：
+1. **白模 / 比例定型（Blocking）**：先用简模锁死大型、三视图比例与剪影，严禁未定形就调材质（参见 [82. 灰模、低模、建模与渲染](#82-灰模低模建模与渲染)）。
+2. **高模精雕（High-Poly Sculpting）**：在百万级面数下雕出褶皱、解剖起伏与硬表面倒角（ZBrush / Blender Sculpt）。
+3. **重拓扑（Retopology）**：用干净的**四边面（Quad）**重新包裹出低面数网格——工程上要四边面不是因为 GPU 喜欢（GPU 最终全拆成三角形），而是四边面才能保证 **Subdivision 细分平滑**、**关节弯曲循环边不产生拉扯伪影**，以及方便切 UV 缝。
+4. **UV 展开与像素密度（UV Unwrapping & Texel Density）**：把 3D 表面剪开摊平映射到 $[0,1]^2$ 二维贴图坐标，按视觉重要度分配贴图分辨率（脸部通常占最大 UV 面积）。
+5. **烘焙与材质贴图（Baking & Texturing）**：把高模细节离线「压印」成低模用的 **Normal（法线） / AO（环境光遮蔽） / Curvature（曲率）** 贴图（参见 [78. 光照烘焙（Baking Lighting / Light Baking）](#78-光照烘焙baking-lighting--light-baking)、[90. 着色器、贴图与材质（Shader）](#90-着色器贴图与材质shader)），写实走 **PBR（金属度/粗糙度）**，二次元走 **NPR（色阶/阴影遮罩/脸部 SDF）**。
+6. **绑定、刷权重与形态键（Rigging / Weight Painting / BlendShapes）**：建父子骨骼树（支持 [IK/FK](#63-ik-与-fk反向运动学-vs-正向运动学)）、逐顶点调过渡权重防关节塌陷与穿模，再捏表情/口型偏移。
+7. **引擎装配与性能压榨（Engine Setup & Optimization）**：合并材质压 Draw Call、配 [LOD](#126-lodlevel-of-detail细节层次--多细节层次) 与物理动骨、压缩纹理显存占用，按目标平台预算实测验收。
+
+**与当下 AI 3D 工具的对应落点**　图生 3D 基座（如 [Tripo](06-AI-Agent-Systems.md#40-tripo-ai-与文生图生-3d-模型)）多卡在「第 2→3 步之间的乱序三角面高模」，离可用的动画/VRC 资产仍缺重拓扑、干净 UV、分件拆层、刷权重与引擎状态机；像 `Hello 3DNeko`（自动重拓扑/减面）、`Tressform`（按发片卡片替代逐根实体发丝）本质上都是在补第 3–5 步的工程断层。
+
+**关联**　[63. IK 与 FK（反向运动学 vs. 正向运动学）](#63-ik-与-fk反向运动学-vs-正向运动学) · [78. 光照烘焙（Baking Lighting / Light Baking）](#78-光照烘焙baking-lighting--light-baking) · [82. 灰模、低模、建模与渲染](#82-灰模低模建模与渲染) · [86. 场景拼装与几何接缝（Scene Assembly / Mesh Seams）](#86-场景拼装与几何接缝scene-assembly--mesh-seams) · [90. 着色器、贴图与材质（Shader）](#90-着色器贴图与材质shader) · [91. WAV 与 GLB 文件格式（波形音频容器 vs. 二进制 3D 模型包）](#91-wav-与-glb-文件格式波形音频容器-vs-二进制-3d-模型包) · [106. 画外关节投影与膝关节反折检查](#106-画外关节投影与膝关节反折检查) · [109. 骨架表征与动作相似度分析](#109-骨架表征与动作相似度分析) · [126. LOD（Level of Detail，细节层次 / 多细节层次）](#126-lodlevel-of-detail细节层次--多细节层次) · [41. VRM 角色制作与动作驱动](06-AI-Agent-Systems.md#41-vrm-角色制作与动作驱动)
+
+---
+
+## 133. TLC 闪存（Triple-Level Cell）与 SLC / MLC / QLC 辨析
+
+**一句话本义**　**TLC** 全称 **Triple-Level Cell（三层单元）**，是目前消费级固态硬盘（SSD）、U 盘和存储卡最主流的一种 **NAND 闪存颗粒类型**。它指每个最小存储单元（浮栅 / 电荷俘获晶体管）通过细分 **8 档电压阈值（$2^3 = 8$）** 来表示 **3 bit（3 位二进制数，`000`–`111`）** 的数据。
+
+**语境义：它和 SLC / MLC / QLC 的横评**
+
+> 物理本质：同一段微小的电压窗口被切得越细，容量密度越高、单位 GB 越便宜，但读写判定更麻烦、抗电荷泄漏与氧化层老化余量更窄，因此速度更慢、寿命（**P/E 擦写周期**）更短，也更依赖主控的 **LDPC 纠错**。
+
+| 颗粒类型 | 全称 | 每单元存几位 | 电压档位 | 典型擦写寿命（P/E，因工艺而异） | 定位与常见场景 |
+| --- | --- | ---: | ---: | --- | --- |
+| **SLC** | Single-Level Cell | 1 bit | 2 档 | 约 5 万–10 万次 | 极快极耐用但极贵；消费盘常用来做**模拟 SLC 缓存（pSLC）** |
+| **MLC** | Multi-Level Cell | 2 bit | 4 档 | 约 3,000–10,000 次 | 曾经的消费级旗舰，如今多退守工业/特定企业级 |
+| **TLC** | Triple-Level Cell | **3 bit** | **8 档** | **约 1,000–3,000 次**（3D TLC） | **当下消费级甜点**：价格、速度与寿命最均衡，系统盘/主力盘首选 |
+| **QLC** | Quad-Level Cell | 4 bit | 16 档 | 约 100–1,000 次 | 更便宜、容量大；但缓外直写慢，适合大容量游戏库/读多写少仓库盘 |
+| **PLC** | Penta-Level Cell | 5 bit | 32 档 | 更低 | 早期研发与企业冷数据方向，未在消费级普及 |
+
+**选购与使用里的关键概念**
+- **为什么评测里 QLC 跑分也很快？**　因为现代 TLC / QLC SSD 都会拿出一部分空闲颗粒**临时当 1-bit（pSLC 缓存）**来接突发写入；等单次大文件写穿这块缓存后露出的才是**缓外速度**（主流 TLC 通常还能稳在数百 MB/s 至 2 GB/s 级，廉价 QLC 常暴跌到百 MB/s 甚至更低）。
+- **TLC ≠ 自动等于好盘**：还要看是不是**原厂正片**、有没有偷换颗粒、主控方案，以及实际标称 **TBW（总写入字节数）**；日常家用打游戏，优质原厂 3D TLC 的寿命通常远超换机周期。
+
+**易混辨析**
+- **TLC ≠ TCL**：前者是闪存颗粒规格，后者是做电视/面板的家电品牌（经常容易打反）。
+- **厂商写「3-bit MLC」其实就是 TLC**：严格按字面 *Multi*（多于 1 位）算，部分厂商（如早期三星规格书）曾把 TLC 称作 3-bit MLC。
+- **TLC（颗粒类型） vs. PCIe / NVMe（通道与协议） vs. M.2（物理接口）**：属于不同层级，买 SSD 时不能只盯其中一个指标。
+- **断电数据永久不丢吗？**　闪存虽属非易失存储，但写满老化或高温长期断电时电荷仍会缓慢泄漏；TLC / QLC 的电压档位更窄，**重要冷数据仍需多备份**。
+
+**关联**　[112. 硬盘（HDD / SSD）与软盘（Floppy Disk）](#112-硬盘hdd--ssd与软盘floppy-disk) · [79. GiB（吉比字节）与 GB 的区别（二进制 vs. 十进制存储单位）](#79-gib吉比字节与-gb-的区别二进制-vs-十进制存储单位) · [98. 虚拟内存（Virtual Memory）、物理内存（RAM）与分页文件（Pagefile / Swap）](#98-虚拟内存virtual-memory物理内存ram与分页文件pagefile--swap)
+
+---
+
+## 134. Playwright 与浏览器自动化
+
+**一句话本义**　Playwright 是一套让程序操作浏览器的工具。把“打开网页、点击开始、等场景出现、截图、记录报错”写进脚本，每次改完代码，都能重新跑同一套动作。
+
+**拿三维网页来说**　Playwright 负责操控。Chromium 是真正打开页面的浏览器。网页用 WebGL 2 发出绘图指令，底下可以是显卡，也可以是 SwiftShader 这样的 CPU 软件渲染器。无头运行只说明可以不显示窗口，仍然能在内存中画图和读回像素。
+
+**怎样看测试结果**　例如让浏览器先后把两张测试图送入图形系统，再把两张都读回来。如果第一张没变，就有证据说明复用上传缓冲区的这一步可行。实际游戏场景的流畅度还需要另测。
+
+**关联**　[17. 无障碍树（Accessibility Tree / A11y Tree）与界面自动化](#17-无障碍树accessibility-tree--a11y-tree与界面自动化) · [Playwright 官方入门](https://playwright.dev/docs/intro) · [在页面里运行代码并取回结果](https://playwright.dev/docs/evaluating)
+
+---
+
+## 135. MATLAB（矩阵实验室：数值计算环境与编程语言）
+
+**一句话本义**　全称 **MAT**rix **LAB**oratory（矩阵实验室），是由 MathWorks 开发的**商业数值计算平台兼编程语言**，天生把“矩阵/数组”当作最基本的数据类型，拿来算矩阵、解微分方程、画函数图、做信号处理和系统仿真。
+
+**定位与常见场景**
+- **不只是语言，是一整套工作台**：除了写脚本和函数（`.m` 文件），还自带交互式命令行、变量工作区、绘图窗口、海量专业工具箱（Toolbox）以及图形化仿真器 **Simulink**，装完几乎开箱即用。
+- **哪里最常用**：传统工科（自动控制、信号与系统、通信、雷达、电力电子）、物理/工程数值仿真，以及高校里的数学建模竞赛与实验课。很多高校购买有校园正版授权；个人商用许可非常贵，且安装包体积常在十几个 GB 以上。
+- **历史由来**：最初由数学家 Cleve Moler 在 1970 年代末编写，本意是让学生不用费劲写底层 FORTRAN 代码就能直接调用矩阵计算库；1984 年成立 MathWorks 后商业化。
+
+**易混辨析**
+- **MATLAB vs. Python（NumPy / SciPy / Matplotlib）**：Python 免费开源、通用工程与 AI/深度学习生态占绝对优势，数组下标从 **0** 开始；MATLAB 的下标从 **1** 开始、矩阵语法更贴近教科书公式、Simulink 和专业工具箱配套成熟，但在 AI 与 Web/系统工程领域很少当主力。
+- **MATLAB vs. Mathematica / SymPy**：MATLAB 主打**数值计算**（算出具体近似数和矩阵结果）；Mathematica / SymPy 主打**符号计算**（做代数化简、求导积分的解析通解）。MATLAB 虽有 Symbolic Math Toolbox，但并非强项。
+- **MATLAB vs. Simulink**：前者是**写代码**做计算，后者是**拖模块连线**做动态系统框图仿真（如 PID 闭环响应），两者同属一家、数据互通。
+- **MATLAB vs. GNU Octave**：Octave 是开源免费替代品，基础语法高度兼容 MATLAB，适合跑简单 `.m` 脚本，但没有 Simulink 和许多闭源专业工具箱。
+
+**关联**　[118. PID 控制器与 PID 调参（比例-积分-微分负反馈）](#118-pid-控制器与-pid-调参比例-积分-微分负反馈) · [PDE（偏微分方程）](01-Math-Logic.md#27-pde偏微分方程--partial-differential-equation) · [矩阵](07-Econ-Finance-Game.md#49-矩阵商业运营矩阵数学本义与常见语境辨析)
+
+---
+
+## 136. SSH 远程主机与云任务
+
+**本义**　主机是实际运行程序的电脑。远程主机是通过网络操作的另一台机器。SSH（Secure Shell，安全外壳协议）让两端通过加密连接进行远程登录和命令执行。桌面工具里的「添加远程主机」通常要先有一台能登录的机器。
+
+**放到三维网页里看**　电脑 A 通过 SSH 让机器 B 编译，编译使用 B 的算力。如果在 A 打开普通网页，画面通常由 A 渲染。要使用 B 的显卡，让浏览器在 B 运行，并检查 WebGL 实际报告的渲染器。B 也可以只把截图和数据发回来。
+
+**怎么判断能不能关机**　看任务在哪台机器运行、断开连接后谁维持进程、输入和权限是否都已就位。独立云任务可在本机离线时继续。仅靠普通交互式 SSH 启动的前台进程，断开后未必保留。有需要可在远端使用 tmux，先断开再重连观察日志。
+
+**关联**　[134. Playwright 与浏览器自动化](#134-playwright-与浏览器自动化) · [远程连接与项目交接](https://learn.chatgpt.com/docs/remote-connections) · [独立云任务](https://learn.chatgpt.com/docs/environments/cloud-environments)
+
+### SSH 公钥、私钥和开发者 Token 各管什么
+
+**先看一次登录。** 把 SSH 公钥登记给 AutoDL。新建或重启的云机在允许的登录公钥里找到它。连接时，Hub 用保存在本机的私钥给这次连接的认证数据签名，云机用已登记的公钥验签。旁人拿到公钥不能据此登录。私钥不必传给云机，公钥也不能用来还原私钥。服务器自己的主机密钥用来让客户端辨认对端，方向正好相反。
+
+**为什么还要网页登录？** 操作平台租单要先登录控制台，连接云机用 SSH，查询余额可以用开发者 Token。三步可以分别成功或失败。Token 本身可能有更多权限，不能当作公钥分享。看到实例页能证明网页登录有效，运行命令成功才能证明 SSH 可用。
+
+[AutoDL 的 SSH 说明](https://www.autodl.com/docs/ssh/) · [SSH 公钥认证规范第 7 节](https://www.rfc-editor.org/rfc/rfc4252#section-7) · [AutoDL 官方接口说明](https://www.autodl.com/docs/common_api/)
+
+---
+
+## 137. 项目管理与多智能体协作
+
+**从一句话说起**　有人建议让一个 AI 专门做项目管理。先想象一款游戏，三个 AI 分别写战斗、掉落、存档，三份报告都说通过。玩家死后读档，上一局还在飞的子弹把刚复活的人打死了。每一份局部报告都可能是真的，完整的一局仍然玩不了。谁有责任定义这一局、把三块接起来、在同一版上从头玩到重开？这就是项目管理的一个切口。
+
+[项目管理](https://www.pmi.org/about/what-is-project-management)把目标转成能核验的结果，并在时间、资源和不确定性之间做取舍。产品判断决定玩家该体验什么，技术负责人决定怎么做，协调者追踪依赖、风险和交付条件，测试者独立找反例。一个人可以兼任几项。分清谁能决定什么，比填满所有岗位更重要。
+
+### 大型 Vibe Coding 作品如何持续与人对齐
+
+用户说「关电脑也别一直扣费」。只关闭网页，后台仍在同一台电脑上运行，能证明进程独立，不能证明整机断电后另有机器止损。先找能让两种理解产生不同结果的场景，再写验收。
+
+需求工程把人的意图变成场景。项目管理分配谁做、谁承担依赖和何时停。[版本控制](https://git-scm.com/book/zh/v2/起步-关于版本控制)记录差异和回退点，配置管理还要对齐脚本、数据与运行环境。验收把观测结果送回决策者。感受由人裁决，外部动作向真正执行它的系统求证。余额差正好等于估算费用，也可能是另一台机器恰好花了同样的钱。
+
+参见 [5. 控制论、反馈与程序开发](05-AI-Foundations.md#5-控制论反馈与程序开发)、[GitHub 的用户场景模板](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) 和[长任务中的增量验证](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)。
+
+### 《人月神话》之后，换五个问题看同一件事
+
+| 问题 | 思路 | 现在能做的事 |
+| --- | --- | --- |
+| 哪个假设一错，就得推倒重来？ | [Boehm 的风险驱动螺旋模型](https://www.cs.hmc.edu/~markk/SWE_copies/boehmspiral.pdf) | 先做一间房、一个敌人、一次死亡和重开。这一小段要真的可玩，能让最危险的假设露出来。 |
+| 谁改一下，会让谁白做？ | [设计结构矩阵 DSM](https://mitpress.mit.edu/9780262017527/design-structure-matrix-methods-and-applications/) | 把战斗、存档、重生写成三行三列，逐格问列变了行要不要复验。互相影响的一组先做联合样例。 |
+| 每个人都很忙，为什么还交不出去？ | [约束理论](https://northriverpress.com/about/)与[看板](https://kanbanguides.org/the-kanban-guide) | 假设一天出六段小样，复验只能过两段，持续这么做待审就每天多四段。先把评审堵点解开，限制同时在做的数量。 |
+| 哪件事晚一天，全项目也会跟着晚？ | [关键路径](https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701/) | 对固定依赖和工期的计划，找决定最早完工日的最长路径。支线有余量时，催它不提前交付。资源争抢或返工会改变路径。 |
+| 还要多久，怎样少靠乐观？ | [参照类预测](https://www.pmi.org/learning/library/nobel-project-management-reference-class-forecasting-8068) | 找相近难度的已完成工作，按开工到同版通过的实际耗时给范围，保留返修和等待。分清出样、送审、通过、发布。 |
+
+关键路径看一次项目的先后关系，瓶颈看一批工作持续经过时哪一步限制产出。假如某个独特镜头必须先修好才能全片合成，它可能在关键路径上。若整个团队反复排队等同一个人验片，那个人可能是流量瓶颈。两种问题需要不同的处理。
+
+### 什么时候值得单设一个项目管理 AI？
+
+有多个并行工作、共同交付物和反复换版时，先让程序记录版本和过期的验收。再观察还剩哪种漏项。例如收起发束后，原先被挡住的腕部第一次露出来，协调者能否在交付前主动叫回那段手臂复验？一人写、一人等结果、只能串行的工作，交接本身也会占时间。
+
+[Google Research 的多智能体实验](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)显示，能否并行拆解会影响协作收益。[Cemri 等人的失败分类](https://arxiv.org/abs/2503.13657)还区分任务与系统设计、成员理解不一致，以及验证与停止问题。两项研究都无法直接证明这款游戏需要常驻经理。
+
+**最小实验**　在两批难度相近的任务上都保留同一套自动核对。轮换由主笔兼管和增设协调席。比较交付后漏掉的严重问题、使用者纠正次数、同版通过时间、总调用成本。协调者要能说清“哪一项决定因为我的提醒变了”。没有可见改善时保留简单做法。这个实验是建议，尚无本地结果。
+
+**阅读顺序**　喜欢故事先读 Tom DeMarco 的 [The Deadline](https://www.tomdemarco.com/Books/deadline.html)，把软件团队的组织选择放进小说。想理解忙碌与产出的落差读 Goldratt 和 Cox 的 [《目标》](https://www.routledge.com/The-Goal/Goldratt-Cox/p/book/9780566086656)。想理解人、环境和打断读 DeMarco 与 Lister 的 [《人件》](https://www.pearson.com/en-us/subject-catalog/p/peopleware-productive-projects-and-teams/P200000000214/9780133440737)。对反复低估工期有兴趣，再读 Flyvbjerg 与 Gardner 的 [How Big Things Get Done](https://www.penguinrandomhouse.com/books/672118/how-big-things-get-done-by-bent-flyvbjerg-and-dan-gardner/9780593239513/)。
+
+**关联**　[34. 基线（Baseline）](#34-基线baseline) · [55. 《没有银弹》（No Silver Bullet，Fred Brooks 1986）](#55-没有银弹no-silver-bulletfred-brooks-1986)
+
+---
+
+## 138. 分布式并发开发和测试
+
+**配套导读**　从十六个助手到一个反馈环 · 排队、重复劳动和反馈调节有什么区别？
+
+**一句话**　把同一项目中能独立完成的工作交给不同机器或工作区，让它们在时间上重叠，最后在统一版本和真实使用环境中合并、验证。
+
+**三个词分别说什么**　分布式强调任务在哪里执行。并发强调几件工作都在推进，时间可以交叠。并行强调某一时刻确实有多个执行单元一起工作。几组任务的起止时段重叠，可以说明并发，不能直接推算快了几倍。
+
+**以三维网页为例**　原项目对话保管目标、改动范围和通过条件。云端分别查贴图何时释放、几何何时生成、测试遗漏了哪个动作。主对话汇总成一个候选，让本机显卡按原速重走相同路线。这里分给多台机器的是开发和验证工作。若想让多张显卡共同绘制同一帧，还需要渲染程序专门支持。
+
+**对话和机器分开数**　多条对话可以各自推进工作，单条对话也可以委派子代理。多个本地对话可能共用同一份文件，云端独立任务各有工作区。原对话留住目标和验收条件，各分工返回批次、版本和证据。显卡任务按实际设备排队。计时命令重叠能证明任务并发，不能证明模型同时推理、显卡数量增加或提速倍数。参见 [多对话工作](https://learn.chatgpt.com/docs/long-running-work) 和 [Codex 子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)。
+
+**怎么衡量价值**　记下从提出问题到同版复验通过的时间、修改冲突、返工次数和花费。若一台机器的显卡或内存是瓶颈，把重测排队，利用等待时间完成独立分析。关机后能否继续，取决于下一步实际在哪台在线机器执行。
+
+### Ubuntu 上两个任务怎样共用一张显卡
+
+**最小例子。** 一台 Ubuntu 云机有 24 GiB 显存。项目甲预计占 8 GiB，乙占 6 GiB。两个程序各自有目录和结果文件，指向同一块 GPU 0。显存留足系统和峰值余量后，可以让两者同时运行。驱动可能轮流执行工作，进程时间重叠不能单独证明两个计算单元同时执行，更不能保证快两倍。显存估计也不提供硬隔离。
+
+**什么时候分开？** 检查两张图片有没有生成，可以同卡跑。若要比较修改前后的首帧时间，另一个程序抢显卡会干扰结论。可以在同一张卡先后测两个版本，把硬件差异和并发干扰分开。分布式开发还要处理谁改代码、版本、回传和验收。单张卡同时计算只解决其中一环。
+
+**租多长？** 把环境启动、传输、运算、等下一轮和回收都计入。单价每小时 3 元时，空等 3 分钟约花 0.15 元。复用机器能省启动成本，但等待也花钱。按轮验收结果和何时结束租期是两个不同的决定。
+
+[CUDA 多进程说明](https://docs.nvidia.com/deploy/mps/index.html) · [SkyPilot 机器空闲管理](https://docs.skypilot.co/en/latest/reference/auto-stop.html)
+
+### 调度需要智能吗
+
+调度就是决定哪个任务在什么时间、用哪份资源执行。队列可以只按到达顺序取件。把整景和光照的入队次序调换，换成光照先做。前提明确时，这件事用一个排序条件就能办到。人定目标，模型可参与拆解和评审，执行程序按约定拿资源。分布式执行可以采用集中调度。分开辨认工作在哪儿做、决策由谁做和结果由谁验收。
+
+反馈控制会依据上次观测调整下次动作，规则本身可以不变。若回到「帧率能否代表体验」重新审视目标，涉及双环学习。组织改了规则和模型重新训练也要区分。参见 [117. 工程控制论（Engineering Cybernetics：定义、哲学渊源与诞生初衷）](#117-工程控制论engineering-cybernetics定义哲学渊源与诞生初衷)、[129. 分布式系统、分布式控制与分布式决策（含「分布式」课程与同名术语辨析）](#129-分布式系统分布式控制与分布式决策含分布式课程与同名术语辨析)、[软件工程与控制论图 1](https://people.csail.mit.edu/misailo/papers/2015-seams.pdf#page=2) 与 王城调度课。
+
+**关联**　[136. SSH 远程主机与云任务](#136-ssh-远程主机与云任务) · [137. 项目管理与多智能体协作](#137-项目管理与多智能体协作) · 协作实例、提示词与工具
+
+---
+
+## 139. 约束理论（Theory of Constraints，TOC）
+
+**《目标》里的徒步队**　Alex 带一队孩子徒步。前面的人快走，后面的人有时跟不上，队伍越拉越长。大家的速度会波动，而且走窄路时得等前一个人先走。把走得最慢的 Herbie 调到队首，大家能按同一个节奏走。再让同伴分担他的行李，他走得更快，最后一个人也就能更早到。调顺队伍和提高瓶颈能力，是两件事。[第 13–15 章梗概](https://www.tocinstitute.org/the-goal-summary.html)
+
+**本义**　目标已定、考察期已定，最限制系统实现目标的因素就是约束。可以是设备产能、稀缺判断力或一条让大家反复等待的规则。瓶颈资源的可用产能赶不上需求。最忙、耗时最长、成本最贵的地方都只是候选。先问“单独把它放宽一倍，整体能多交付多少？” [Goldratt Research Labs](https://www.goldrattresearchlabs.com/introduction-to-toc/)
+
+书里的有效产出看系统通过销售赚取金钱的速率。借用到创作，改用“给定时间内，有多少原本妨碍交付的镜头通过同版复验，接回全片后仍然成立”作为过程指标。待审、待改、待合入的小样可以类比在制品。渲染、阅读、返工消耗的工时和算力相当于运行开销。三个类比均为本项目自定，不能把整片切碎多算产出。
+
+**半秒钟的例子**　影绘评审记录中，按各版备料时间排列，读 32 份 read 开头目录下的 three.json，核对同目录的 prepare-pts.json 和 blind.json。每份对应 F3021–3530，同一个 8.5 秒片段分为 17 个半秒。一个时段只要有一家标“再看”或“建议改”，该轮记一次。两手交接的 A05 在 32 轮里均有疑问，紧接的 A06 只有 2 轮。A05 的 96 条判断里有 47 条保留、47 条再看、2 条建议改。约束候选是团队难以快速判清并解决“观众会不会跟丢手”，增加意见总数的收益有限。最终局部记录
+
+**证据限度**　这些是反复选来修的同一段，期间评审说明有六种版本，前后镜头材料也变化过，无法推出全片错误率、连续原速观看或哪个环节累计工时最多。最后九轮使用同一版评审说明，A05 仍轮轮有疑问。短暂遮住手符合真实转身，是否需要修改，取决于再露出来时身份和动势能否接上。原模复验 · 用时口径
+
+**五步聚焦法**　先找约束，充分用好现有能力，让其余环节配合，仍然不够再增加能力，解除后重新寻找。对应做法如下。
+
+1. 找出老被退回或长期无法决定的动作。
+2. 把稀缺的初见观感用在原速复述。先让人说哪只手去了哪边，后看分层轨迹判原因。
+3. 同一疑点每次只送一对能区分原因的方案，提前自动核对版本。保留上下文和最后全片复查。
+4. 仍难判断时找新观众做小规模盲测。若审片者确实都在等机器出片，再优化渲染。
+5. 过几段检查等待、退回和交付后漏项是否下降。新的限制可能移到拼接、字幕或发布确认。不要因惯性把同一套检查永久加给所有镜头。
+
+**关联**　[137. 项目管理与多智能体协作](#137-项目管理与多智能体协作) · [138. 分布式并发开发和测试](#138-分布式并发开发和测试) · [约束理论与五步聚焦法](https://www.goldrattresearchlabs.com/introduction-to-toc/) · [《目标》与约束理论](https://northriverpress.com/about/)
+
+## 140. 真实地形怎样进入三维动画（Copernicus GLO-30 与 Terrain Tiles）
+
+**从一句话说起**　做小谷围的片子时，画面里有江、有树、有楼，为什么还是像一张摊开的地图？如果所有东西都摆在同一个高度，镜头降低后，近处的山坡也不会挡住后面的半栋楼。把实地高程放进地面网格，建筑和道路才有真正的高低关系。这种做法可以描述为**基于真实地理数据的风格化三维动画**，属于地理可视化与三维动画的结合。
+
+- **Copernicus GLO-30** 是欧盟哥白尼对地观测计划的全球数字高程数据产品。GLO 表示全球，30 表示约 30 米的水平采样间距。它量到的表面会包含树冠和屋顶。知道相邻两个采样点间隔多远，并不能推出它们的高度差或测量误差。
+- **Terrain Tiles** 是 Mapzen 管理的一套全球地形数据，按地理位置和缩放层级切成小块。AWS Open Data Registry 是查数据说明和使用方法的目录。读取公开瓦片与租云主机渲染是两件独立的事。
+- **实际应用**　用地图水岸和路网定位置，对照两套高程，压掉屋顶、树冠造成的尖峰。沿江水面保持水平，地面随坡升降，楼顶保持水平。把 30 米数据重采样到 20 米网格能方便插值，原始测量精度不会因此提高。
+- **看得出来才算数**　同一台相机先拍平地，再拍原高差。斜着掠过树梢，看坡顶和后排楼有没有先后露出来。若为远景放大地形高差，记下倍率，另留原比例对照。
+
+**关联**　[4. CGI电脑生成图像简介](#4-cgi电脑生成图像简介) · [Copernicus 产品说明](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) · [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · 小谷围实际处理记录
+
+## 141. Container（容器）与 AutoDL 的两种运行方式
+
+**同一个王城项目，为什么能换台机器跑？**　先把浏览器、运行库和测试脚本做成一份可复用的环境模板，叫**镜像（Image）**。从这份镜像启动一次测试，程序就有了自己能看到的文件、进程和配置。这个相对隔离的运行环境叫**容器（Container）**。同一份镜像可以启动多个容器。它们能共享同一台主机的系统内核，也可能争用同一张显卡。启动 12 个容器不会多出 12 张显卡。
+
+**AutoDL 里有两个容易混淆的名字**
+
+| 看到的名称 | 谁能用 | 测试脚本结束后会怎样 |
+| --- | --- | --- |
+| 容器实例 Pro | 个人或企业实名可使用 Pro 接口 | 启动命令失败也可能继续开机。要另行安排关机，核实平台状态和盘费 |
+| 弹性部署里的 Container | 按官方说明仅面向企业用户 | 只调度一个容器。平台指定的前台命令结束，容器随之停止，本地数据会释放 |
+
+**断线和退出有什么区别？**　假设云端前台命令正在让王城的镜头沿街走一圈。合上本机电脑，远程连接可能断开，云端命令仍可能继续运行。反过来，如果脚本把浏览器丢到后台，自己先退出，弹性部署容器可能在第一张截图保存前就停了。
+
+**怎样判断这次测试能交付？**　前台脚本应等待浏览器完成，把截图、帧时间和日志写到容器外可保留的位置，核对文件完整后再退出。随后检查平台是否已停机，并核对最终账单。若脚本卡住，单靠“命令结束就关机”无法保证截止时间。按小时筛选价格也无法保证整笔费用封顶。
+
+**关联**　[96. Docker（容器引擎、Linux 隔离底层与 Docker Compose）](#96-docker容器引擎linux-隔离底层与-docker-compose) · [136. SSH 远程主机与云任务](#136-ssh-远程主机与云任务) · [138. 分布式并发开发和测试](#138-分布式并发开发和测试)
+
+**出处**　[Docker 的容器入门](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [AutoDL 容器实例 Pro 接口](https://autodl.com/docs/instance_pro_api/) · [AutoDL 弹性部署与容器生命周期](https://autodl.com/docs/elastic_deploy/) · [弹性部署定价参数](https://autodl.com/docs/esd_api_doc/)
+
+## 142. VOX（MagicaVoxel 体素模型文件）
+
+**解压后看到 `.vox`，用什么打开？**　尖塔模型包里的 `.vox` 是三维体素模型文件。用 [MagicaVoxel](https://ephtracy.github.io/) 打开它，可以绕到盛碗虫背后看那块石头，也能逐格改石头的轮廓和颜色。
+
+**体素（voxel）** 是三维网格中的一格。二维像素有横、纵两个坐标，体素多了一个深度坐标。这个包的 `.vox` 文件用 `SIZE` 记录网格尺寸，用 `XYZI` 记录每个占用格的三个坐标和色号，再从 `RGBA` 调色板查出颜色。
+
+**同一只盛碗虫（石），为什么有两组数字？**
+
+| 文件 | 里面存了什么 | 适合做什么 |
+| --- | --- | --- |
+| `57.vox` | 101 × 90 × 72 的网格里，有 127,188 格被占用 | 逐格增删、改色 |
+| `h57.glb` | 用 34,616 个三角面拼出模型表面 | 在三维查看器或网页里旋转、打光 |
+| `.zip` | 把模型、清单等文件一起压缩打包 | 传输、归档，解压后再选模型 |
+
+两组数字分别数格子和三角面，不能直接用来比较精细程度。**这次导出的模型是静态的**。在查看器里转动视角就能看见侧背面，角色动作和影片里的运镜要另外制作。GLB 格式本身也能保存骨骼和动画。
+
+**关联**　[GLB 文件格式](#91-wav-与-glb-文件格式波形音频容器-vs-二进制-3d-模型包)
+
+**出处**　[MagicaVoxel 作者的 VOX 150 格式说明](https://github.com/ephtracy/voxel-model/blob/master/MagicaVoxel-file-format-vox.txt) · [Khronos 的 glTF 说明](https://www.khronos.org/gltf/) · 尖塔立体集清单 第 `h57` 项及对应文件
+
+## 143. Armoury Crate（奥创智控中心）与 CPU 占用率
+
+**CPU 已经跑到 100%，切到「增强」会降下来吗？**　可能仍是 100%。两路视频编码同时开跑时，处理器可以把多出来的算力继续用来处理下一帧。要看这次切档有没有提速，可以固定素材、编码参数和并发数，比较同一段视频的完成时间。
+
+**Armoury Crate** 是华硕的设备控制软件。首页可以查看 CPU、GPU 温度和风扇情况。本机 TUF Gaming F16 FX607JV 的「操作模式」有五档。Windows 跟随系统电源计划，「安静」限制功耗以减少噪声，「性能」兼顾速度、温度和噪声，「增强」（Turbo）在插电时提高功耗和风扇转速上限，「手动」用于自定义。Fn + F5 会切换模式，只看当前档位就打开首页。
+
+**占用率、温度和速度分开看。**　占用率反映处理器有多忙。温度用摄氏度表示。完成同一项工作的耗时反映实际速度。桌面卡顿时，可以先把两路编码改为排队跑，再看鼠标、窗口响应和总耗时。仅凭一次高温读数，不能断定已经发生热降频。
+
+**增强、自动睿频和手动超频有什么区别？**　「增强」是整机的功耗和散热策略。睿频由处理器根据负载、温度和功耗余量自动调节。手动超频需要处理器、芯片组和电脑厂商的固件都开放相应控制。比如 i7-13650HX 在 [Intel XTU 支持名单](https://www.intel.com/content/www/us/en/download/17881/intel-extreme-tuning-utility-intel-xtu.html)上，具体笔记本能调哪些项目仍受[厂商固件限制](https://www.intel.com/content/www/us/en/support/articles/000005774/processors/processor-utilities-and-programs.html)。这颗处理器标称的[最高睿频 4.9 GHz](https://www.intel.com/content/www/us/en/products/sku/232101/intel-core-i713650hx-processor-24m-cache-up-to-4-90-ghz/specifications.html)不能用作多核长期满载的目标频率。
+
+**出处**　[华硕操作模式说明](https://www.asus.com.cn/support/faq/1043747/) · FX607J 手册第 41 页 · [Intel 处理器温度说明](https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html)
+
+## 144. ThinkPad 与键盘上的小红点（TrackPoint）
+
+**ThinkPad** 是联想旗下主打商务办公的笔记本电脑品牌。比如看到「联想 ThinkPad X1 Carbon」，联想是厂商，ThinkPad 是品牌，X1 Carbon 是其中的产品系列。要判断具体性能，还得看代数和配置。
+
+**小红点有什么用？**　许多 ThinkPad 的 G、H、B 三个键之间有一颗红色的指点杆，叫 TrackPoint。打字时用食指向右轻推，屏幕上的鼠标指针就向右移动，手不用离开键盘去摸鼠标。
+
+**名字的来历**　IBM 在 1992 年推出 ThinkPad，取名灵感来自印着「THINK」的纸质记事本。2005 年，联想收购了 IBM 的个人电脑业务，ThinkPad 随之转到联想旗下。
+
+**出处**　[IBM《ThinkPad》](https://www.ibm.com/history/thinkpad)开头讲名字和红色指点杆的来历，末节「ThinkPad lives on」讲品牌易主。对照[联想 X1 Carbon 第 13 代使用说明](https://download.lenovo.com/manual/thinkpad_x1_carbon_gen13/user_guide/en/Use_the_TrackPoint_pointing_device.html)看指点杆和三个按键如何配合。

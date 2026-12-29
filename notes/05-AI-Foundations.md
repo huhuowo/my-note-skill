@@ -1,6 +1,6 @@
 # 05 · 人工智能原理、深度学习与强化学习
 
-> 所属门类：**二、计算、网安与 AI** ｜ 共 52 条
+> 所属门类：**二、计算、网安与 AI** ｜ 共 61 条
 
 [知识树总索引](00-Index.md) · [数学统计与逻辑](01-Math-Logic.md) · [自然科学](02-Natural-Science.md) · [CS 与工程](03-CS-Engineering.md) · [网安与法务](04-CyberSecurity.md) · **AI 原理** · [Agent 工程](06-AI-Agent-Systems.md) · [经管与博弈](07-Econ-Finance-Game.md) · [心理与认知](08-Psychology-Cognition.md) · [哲史与社科](09-Philosophy-History-Soc.md) · [文艺与媒介](10-Culture-Media.md)
 
@@ -56,6 +56,15 @@
 - [50. ckpt（Checkpoint / 检查点）](#50-ckptcheckpoint--检查点)
 - [51. AA 榜（Artificial Analysis 大模型综合评测榜）](#51-aa-榜artificial-analysis-大模型综合评测榜)
 - [52. RLVR（基于可验证奖励的强化学习 / Reinforcement Learning with Verifiable Rewards）](#52-rlvr基于可验证奖励的强化学习--reinforcement-learning-with-verifiable-rewards)
+- [53. Google DeepMind 模型全家桶谱系（Gemma 4 / Gemini Omni / Veo / Lyria / Genie 4 / Gemini Robotics / WeatherNext）](#53-google-deepmind-模型全家桶谱系gemma-4--gemini-omni--veo--lyria--genie-4--gemini-robotics--weathernext)
+- [54. Looped Transformer（循环深度模型 / LoopLM，含 xAI 1.8T Grok 4.9 动态）](#54-looped-transformer循环深度模型--looplm含-xai-18t-grok-49-动态)
+- [55. HLE 与 HLE-Diamond（人类最后考试基准，附 FrontierPhysics 端到端物理科研基准）](#55-hle-与-hle-diamond人类最后考试基准附-frontierphysics-端到端物理科研基准)
+- [56. NeDO（Neural Deformable Optimizer，神经可变形优化器）](#56-nedoneural-deformable-optimizer神经可变形优化器)
+- [57. Real-ESRGAN（面向真实退化的对抗式图像/动漫超分辨率）](#57-real-esrgan面向真实退化的对抗式图像动漫超分辨率)
+- [58. ZB 有多大？从参数量估算模型权重的存储容量](#58-zb-有多大从参数量估算模型权重的存储容量)
+- [59. 修格斯 AI 隐喻（Shoggoth with a Smiley Face）：预训练基座、后训练面具与「模拟器」反思](#59-修格斯-ai-隐喻shoggoth-with-a-smiley-face预训练基座后训练面具与模拟器反思)
+- [60. MSA2（MiniMax Sparse Attention 2）与长上下文稀疏注意力四件套](#60-msa2minimax-sparse-attention-2与长上下文稀疏注意力四件套)
+- [61. 束搜索（Beam Search）、束宽与局面估值](#61-束搜索beam-search束宽与局面估值)
 ## 1. 缩放定律的正确写法
 
 你写的 scawling law 应该是 scaling law，中文常叫 缩放定律 / 规模定律 / 标度律。
@@ -917,6 +926,10 @@ $$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)\hat{A}_t,\
 
 ## 41. TTS（文本转语音 / 语音合成）与 ElevenLabs
 
+**看懂一行配音署名**　TTS 是 Text-to-Speech，把文字念成声音。比如输入「各位晚上好」，在 [Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation) 里选 Charon，输出一段说这句话的语音。「主持旁白」是角色分工，Gemini TTS 是合成工具，Charon 是预设音色。反过来，把一段录音听写成文字叫 STT。
+
+有时同一位角色会列出两套工具。比如一张配音表把 Opus 和 Fable 的台词配音记在 [VoxCPM2](https://github.com/OpenBMB/VoxCPM) 名下，参考音色另记为 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)。前者回答「谁合成这句台词」，后者回答「声音参照从哪来」。只看署名还原不了音色和参数。参见配音库。
+
 **一句话本义**　**TTS（Text-to-Speech，文本转语音 / 语音合成）**是把文字转换成自然人声波形的技术；**ElevenLabs**（注意末尾有 `s`，2022 年创立）是目前全球商业 AI 语音与音频生成领域的头部标杆平台。
 
 - **TTS 三代技术演进**：
@@ -934,8 +947,9 @@ $$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)\hat{A}_t,\
   - **TTS vs. STS / Voice Conversion**：STS 输入一段真人语音，保留原本节奏与语气，只把音色替换成目标声线。
   - **TTS vs. 原生多模态端到端语音（Omni / Live）**：传统语音助手串行 `STT → LLM → TTS` 存在延迟与语气损耗；原生音频大模型直接声进声出，但精修配音、台词复现与低成本播报仍以独立 TTS 为主。
   - **网安风险**：高拟真零样本 TTS 极大降低了**深度伪造语音诈骗（Deepfake Voice）与声纹鉴权绕过（Voice Spoofing）**的门槛，配套攻防聚焦音频水印与伪造检测（Anti-Spoofing）。
+  - **非语音语境的同名缩写**：大模型论文/社区里 `TTS` 也常指 **Test-Time Scaling（测试时扩展 / 推理时扩展）**——不改权重，在推理阶段靠多思考 token、多采样投票或搜索换更高准确率；Steam / 桌游跑团圈则常指 **Tabletop Simulator（桌游模拟器）**。
 
-**关联**　[11. 扩散模型](#11-扩散模型) · [18. 基于结构化预训练的多模态情感理解](#18-基于结构化预训练的多模态情感理解) · [2. 模型对齐（Alignment）≠ 系统安全（Security）：混淆代理人与间接提示词注入](04-CyberSecurity.md#2-模型对齐alignment-系统安全security混淆代理人与间接提示词注入)
+**关联**　[1. 缩放定律的正确写法](#1-缩放定律的正确写法) · [11. 扩散模型](#11-扩散模型) · [18. 基于结构化预训练的多模态情感理解](#18-基于结构化预训练的多模态情感理解) · [22. 后训练（Post-training）](#22-后训练post-training) · [2. 模型对齐（Alignment）≠ 系统安全（Security）：混淆代理人与间接提示词注入](04-CyberSecurity.md#2-模型对齐alignment-系统安全security混淆代理人与间接提示词注入)
 
 ## 42. CoreWeave（AI 算力新云 / Neocloud 代表，常误拼为 CoreWave）
 
@@ -1114,14 +1128,21 @@ $$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)\hat{A}_t,\
 
 ## 51. AA 榜（Artificial Analysis 大模型综合评测榜）
 
-**一句话本义**　AI 圈常说的 **AA 榜**，指独立第三方评测机构 **Artificial Analysis**（`artificialanalysis.ai`）发布的大模型与 API 推理服务商综合排行榜——它的核心特点是**把「模型有多聪明」和「跑起来多快、多贵」放在同一张坐标系里测**，偏工程选型视角。
+**一句话本义**　AI 圈常说的 **AA 榜**，指独立第三方评测机构 **Artificial Analysis**（`artificialanalysis.ai`）发布的大模型与 API 推理服务商综合排行榜；而 **AA 智能指数（Artificial Analysis Intelligence Index）** 就是这个榜单里最核心的「智力总分」（0–100 分），用于把模型在多项硬核基准上的表现压成一个可横向对比的综合分，并同图对照速度与成本。
 
 **核心维度**
-- **Intelligence Index（综合智能指数）**：聚合推理、编程、科学问答、长上下文与 Agent 多步任务等多项客观基准算出的综合分。
+- **AA 智能指数（Intelligence Index，已演进至 v5.1）**：由 AA 团队在统一参数下**独立实跑**（不直接采信厂商自报）算出的 0–100 综合分。v5.1 采用**四大维度均权（各 25%，共 9 项基准）**：
+  1. **知识工作（25%）**：复杂办公流、SaaS 自动化与原始文档处理（`AA-Briefcase`、`AutomationBench-AA`、`GDP.pdf`）；
+  2. **编程（25%）**：仓库级真实代码合并标准与终端 Agent 执行（`FrontierCode-AA 2.0`、`Terminal-Bench`）；
+  3. **科学（25%）**：终端科研与物理模拟研究任务（`Terminal-Bench-Science`、`FrontierPhysics`）；
+  4. **通识与推理（25%）**：去污染通识与非幻觉率（`AA-Omniscience`）、高难推理与深度知识（`HLE-Diamond`）。
+  - **两大防刷题特色**：约 **60%** 权重来自私有或留出答案集（防训练集数据污染/背题），且重心已从静态选择题转向**真实终端、工具调用与多步 Agent 任务**。
 - **工程与经济指标**：实测输出吞吐（tokens/s）、首字延迟（TTFT）、**每任务实际总耗时（Time per Task）**与**每任务真实花费（Cost per Task）**——避免只看“每百万 Token 单价便宜”，却忽略推理模型猛吐思考链导致总账单更贵的陷阱。
 - **跨云/推理供应商横评**：同一个开源或闭源模型在不同托管平台（官方 API、AWS Bedrock、GCP Vertex、第三方推理商等）上的真实延迟、速度和稳定性对照。
 
-**易混辨析**
+**易混辨析与看分避坑**
+- **AA 智能指数 ≠ AA 榜全部**：智能指数只衡量“综合解题能力”（且以英文与文本/工具任务为主，不代表中文文风、审美或原生音视频多模态水平）；工程选型必须把智能指数和同站的 **Cost/Time per Task 帕累托前沿**结合着看。
+- **跨版本分数不可直比**：每次大改版（如 v4 → v5 → v5.1）都会换掉刷饱和的旧题、调整权重，不同版本号的分数不能直接相减；同时还要留意同一模型不同 **推理档位（Reasoning Effort）** 带来的分差。
 - **AA 榜 vs. LMArena（原 LMSYS Chatbot Arena）**：**AA 榜**主打客观基准聚合 + 速度/价格帕累托前沿（看工程硬指标与性价比）；**LMArena** 是全球用户匿名双盲投票算出的 Elo 主观偏好榜（偏对话体感、文风与排版好感度）。两者互补，不能把单一榜单当绝对真理（谨防 [古德哈特定律](07-Econ-Finance-Game.md#37-古德哈特定律goodharts-law) 与刷榜过拟合）。
 
 **关联**　[19. 帕累托前沿](07-Econ-Finance-Game.md#19-帕累托前沿) · [37. 古德哈特定律（Goodhart's Law）](07-Econ-Finance-Game.md#37-古德哈特定律goodharts-law) · [43. P99（第 99 百分位数 / 尾延迟指标）](03-CS-Engineering.md#43-p99第-99-百分位数--尾延迟指标)
@@ -1142,3 +1163,181 @@ $$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)\hat{A}_t,\
   - **RLVR vs. RLSF（学术/玩梗防串）**：学术论文里的 **RLSF** 常指 *Reinforcement Learning via Symbolic Feedback*，与 RLVR 一脉相承，进一步用符号工具返回细粒度错误证书；日常玩梗则常把 RLHF 倒过来戏称「基于硅基反馈的强化学习」（让 AI 反向给人类复盘——本质像主观镜子而非客观验证器，想真长进仍要落地到 RLVR 式的现实硬验收）。
 
 **关联**　[10. RLHF 与 RLAIF](#10-rlhf-与-rlaif) · [22. 后训练（Post-training）](#22-后训练post-training) · [26. PPO（近端策略优化 / Proximal Policy Optimization）](#26-ppo近端策略优化--proximal-policy-optimization) · [48. SFT（监督微调 / Supervised Fine-Tuning）](#48-sft监督微调--supervised-fine-tuning) · [24. 《苦涩的教训》（The Bitter Lesson，Rich Sutton 2019）](#24-苦涩的教训the-bitter-lessonrich-sutton-2019) · [14. AI 自迭代与多 Agent 评审五大核心术语速查（Reward Hacking / 波将金村 / 数据处理不等式 / 委员会平庸 / 早熟收敛）](06-AI-Agent-Systems.md#14-ai-自迭代与多-agent-评审五大核心术语速查reward-hacking--波将金村--数据处理不等式--委员会平庸--早熟收敛)
+
+## 53. Google DeepMind 模型全家桶谱系（Gemma 4 / Gemini Omni / Veo / Lyria / Genie 4 / Gemini Robotics / WeatherNext）
+
+**一句话定位**　Google DeepMind 按「开源底座—全模态统一—垂类生成—交互世界—具身物理—科学计算」铺开的完整模型矩阵：
+
+| 模型家族 | 定位与核心能力 | 关键事实与边界（2026） |
+| :--- | :--- | :--- |
+| **Gemma（现已至 Gemma 4）** | Google 官方**开源权重（Open Weights）**小/中尺寸家族 | 2026-04 发布 **Gemma 4**，改用宽松 **Apache 2.0** 协议，含 E2B / E4B（端侧多模态，支持图/音）、12B、26B MoE 与 31B Dense；31B 在 AIME 2026 达 **89.2%**、Agent 基准 `tau2-bench` 跃升至 **86.4%**（较 Gemma 3 暴涨 ~13×）。适合本地私有推理/微调（8 GB 显存甜点在 E4B/12B 量化档），但长文中文日常体验仍须与 Qwen/DeepSeek 同尺寸实测对比 |
+| **Gemini Omni** | 前沿**全模态统一与媒体生成世界模型**（2026 I/O 推出） | 任意输入（文/音/图/视频）统一推理并输出高保真多模态媒体，具备物理感知的视频编辑与布局操控能力，在消费级 Gemini 中逐步承接并整合旧视频生成体验 |
+| **Veo** | 电影级**视频生成模型** | 文生视频、图生视频、视频编辑与原生音画生成；内置 [SynthID](04-CyberSecurity.md#28-synthidgoogle-deepmind-隐形数字水印与文本锦标赛采样原理) 时空水印 |
+| **Lyria** | 高保真**音乐与音频共创模型**（演进至 Lyria 4） | 面向编曲、人声与实时交互配乐，可控风格与乐器轨道；同样嵌入心理声学 SynthID 水印 |
+| **Genie（现已至 Genie 4）** | 实时**可交互世界模型（World Model）** | 不同于“放电影”的 Veo，Genie 4 允许用户用键鼠/手柄**逐帧走进 AI 实时生成的 3D 物理环境**，并随时用自然语言改天气、角色与规则（附同步环境音与对话，对应 Project Genie） |
+| **Gemini Robotics** | 面向物理硬件的**具身智能 / VLA 底座** | 把多模态推理接到实体机械臂与机器人控制，覆盖感知、工具使用与非结构化物理环境安全交互（可对照 [2. VLA物理交互短板](#2-vla物理交互短板) 与 [19. 具身智能四大路线：DRL、Diffusion Policy、WM 与 WAM](#19-具身智能四大路线drldiffusion-policywm-与-wam)） |
+| **WeatherNext（2 / 3）** | AI **全球高分辨率气象预测模型** | 直接基于原始卫星观测与机器学习做超高速局部与全球逐小时气象预报，已接入 Google Search / Maps / Pixel Weather 与云服务（AI for Science 代表） |
+
+**易混一眼分清**　**Veo** 是“生成给你看的电影”，**Genie** 是“生成让你亲自走进去玩的实时交互世界”，**Gemini Omni** 负责把全模态理解与生成融进同一底座；**Gemma** 是能下回本机跑的开源权重，**Gemini** 是云端闭源旗舰。
+
+**关联**　[19. 具身智能四大路线：DRL、Diffusion Policy、WM 与 WAM](#19-具身智能四大路线drldiffusion-policywm-与-wam) · [2. VLA物理交互短板](#2-vla物理交互短板) · [28. SynthID（Google DeepMind 隐形数字水印与文本锦标赛采样原理）](04-CyberSecurity.md#28-synthidgoogle-deepmind-隐形数字水印与文本锦标赛采样原理) · [36. Google Jules 与 Stitch（异步云端编码 Agent 与 AI 原生 UI 画布）](06-AI-Agent-Systems.md#36-google-jules-与-stitch异步云端编码-agent-与-ai-原生-ui-画布)
+
+## 54. Looped Transformer（循环深度模型 / LoopLM，含 xAI 1.8T Grok 4.9 动态）
+
+**一句话本义**　**Looped Transformer / Looped Language Model（循环深度模型，简称 LoopLM）** 是让隐藏状态在**单次前向推理内，反复穿过同一组共享权重的 Transformer 层 $T$ 次**的架构——不靠狂堆静态参数换深度，而是用**权重共享 + 潜空间迭代计算（Recurrent Depth）**把「思考深度」变成继参数量、数据量之后的第三条 [Scaling](#1-缩放定律的正确写法) 轴。
+
+**一、底层机制（和标准 Transformer 差在哪？）**
+- **标准 Transformer**：每个 token 像走单行流水线，从第 1 层顺次流到第 $L$ 层就结束，每层权重独立；想变深就必须线性增加参数量和显存占用。
+- **Looped Transformer**：核心结构分为「输入嵌入（Prelude）→ **可循环的核心块（Recurrent Block，同一套权重重复跑 $T$ 轮）** → 输出头（Coda）」。每循环一轮，隐藏向量都在连续高维**潜空间（Latent Space）**里被精炼修正一次；配合自适应早退（Early Exit），简单 token 走 1–2 圈就输出，难推理 token 多转几圈。
+
+**二、学术脉络与 2026 年末 xAI「1.8 万亿 Looped 模型」动态**
+- **学术渊源**：早年源自 **Universal Transformer（2018）**；2025 年经 Jonas Geiping 等人的 **Recurrent-Depth Transformer（Huginn）** 与字节 Seed 团队开源的 **Ouro（1.4B / 2.6B，在 7.7T token 上预训练并带熵正则自适应早退，小参数打平大几倍稠密模型）** 跑通预训练范式，2026 下半年成为前沿大模型新风向。
+- **「1.8 万亿 Looped 模型」指什么**：2026 年 12 月中下旬，马斯克在 X 披露 xAI 正在收尾预训练的一版 **1.8 万亿参数（1.8T）Looped 架构模型**，随后转入强化学习（RL），预计 3–4 周后以 **Grok 4.9** 发布（紧接 1.7T 的 Grok 4.8）；xAI 还计划于平安夜启动更大的 **3.6T Looped 模型**，因太大难以直接低成本对外推理，专门用作蒸馏与 RL 评判的「教师模型（Teacher / RL Evaluator）」。
+
+**三、易混辨析（三组必分清）**
+1. **Looped（潜空间循环） vs. CoT（显式思维链）**：CoT 是把草稿**写成离散文字 token** 塞回上下文窗口，再逐字自回归（吃上下文长度、慢且信息经词表离散化有瓶颈）；Looped 是在吐出下一个 token 之前，直接在**连续高维隐藏向量里默默多转几圈**（潜空间推理），两者正交可叠加。
+2. **Looped vs. [MoE（混合专家）](#38-稠密模型dense-model与稀疏--moe-模型对照)**：MoE 是**加宽**（总参数大、每次激活少，偏省单步算力但吃显存存静态知识）；Looped 是**加共享深度**（同样显存/参数量下，用更多循环步数换更深的多步组合推理，不增加显存中权重体积，但会增加每 token 的推理延迟与计算量）。
+3. **Looped vs. 老式 RNN**：RNN 沿**时间序列（token 之间）**循环，难并行且易梯度消失；Looped Transformer 沿**网络深度（单个位置的特征精炼步数）**循环，token 间仍保留自注意力全局交互。
+
+**关联**　[1. 缩放定律的正确写法](#1-缩放定律的正确写法) · [13. Attention Is All You Need、自注意力与 P](#13-attention-is-all-you-need自注意力与-p) · [38. 稠密模型（Dense Model）与稀疏 / MoE 模型对照](#38-稠密模型dense-model与稀疏--moe-模型对照) · [52. RLVR（基于可验证奖励的强化学习 / Reinforcement Learning with Verifiable Rewards）](#52-rlvr基于可验证奖励的强化学习--reinforcement-learning-with-verifiable-rewards) · [65. Loop（循环）、迭代与反馈](03-CS-Engineering.md#65-loop循环迭代与反馈)
+
+## 55. HLE 与 HLE-Diamond（人类最后考试基准，附 FrontierPhysics 端到端物理科研基准）
+
+**一句话本义**　**HLE = Humanity's Last Exam（人类的最后一场考试）**，是由美国人工智能安全中心（**CAIS**）与 **Scale AI** 于 2025 年初联合推出的超高难度多模态大模型基准；**HLE-Diamond（钻石精修版）** 则是从 HLE 题库与留出库中清洗纠错后冻结出来的 **1,000 题标准核心集**，已被纳入 [AA 智能指数 v5 / v5.1](#51-aa-榜artificial-analysis-大模型综合评测榜) 作为核心高难推理与深度知识考卷。
+
+- **为什么叫「人类最后考试」**：
+  - 传统的 MMLU、GSM8K 等公开评测很快被前沿大模型刷到 90%+ 饱和失真；CAIS 与 Scale AI 邀请全球数百所高校的教授、博士和领域专家专门出「能难倒当时所有前沿 AI、且搜不到现成答案」的压箱底硬题，覆盖高等数学、物理、化学、生物医学、计算机与冷门人文学科，发布初期最强模型正确率一度只有个位数。
+- **HLE-Diamond 相比原版 HLE 改了什么**：
+  - 原版 HLE（2,500 题）上线后经社区排查发现部分题目存在错题、歧义或标注瑕疵；团队先经动态修题版（*HLE-Rolling*）迭代，再定版冻结为 **HLE-Diamond**：
+    - **体量与结构**：精选 **1,000 题**，严格对半切分为 **500 道推理题 + 500 道深度知识题**（其中 272 题含图片多模态信息）；
+    - **冻结题号 + 无工具裸考**：题号固定以保证跨代模型长期可复现对比；在 AA 等评测中通常要求模型**关闭联网与代码工具纯裸考**，同时统计正确率与置信度校准（看模型会不会瞎吹自己答对了）。
+- **附：FrontierPhysics（AA v5.1 里的「端到端物理研究与模拟」基准）**：
+  - 由 **BenchFlow** 联合数十位一线物理学家基于真实科研课题打造（首批 56 项任务，覆盖理论、计算与实验物理 9 大方向）。
+  - 它不考选择题，而是把 AI 放进真实科研环境做**[端到端](03-CS-Engineering.md#116-端到端end-to-end--e2e网络ai-架构与-agent-工作流三语境)科研闭环**：读文献 → 拟定研究方案 → 写代码跑数值模拟/数据分析 → 输出结构化数据与学术论文手稿；评分采取**双层卡口**（确定性程序验证数值结果 + 专家细则与审稿式评审，任一硬指标不达标即判不过）。即便 2026 年末的顶级模型，通过率也普遍不到 40%。
+
+**易混辨析**
+- **HLE-Diamond vs. 传统刷题榜（MMLU / GPQA）**：MMLU 偏本科通识已严重饱和；GPQA Diamond（198 题）聚焦研究生级物理/化学/生物选择题；**HLE-Diamond** 题量更大（1,000 题）、跨学科更广、含大量开放短答与图文题，难度天花板更高。
+- **HLE-Diamond vs. FrontierPhysics**：两者都在 AA 智能指数 v5.1 里，但考法截然不同——**HLE-Diamond** 测的是关闭外部工具时的**纯脑力知识与极限推理（单题闭卷考）**；**FrontierPhysics** 测的是允许查文献、写代码跑仿真的**开放式多步科研 Agent 执行力（开卷做大作业）**。
+
+**关联**　[51. AA 榜（Artificial Analysis 大模型综合评测榜）](#51-aa-榜artificial-analysis-大模型综合评测榜) · [116. 端到端（End-to-End / E2E：网络、AI 架构与 Agent 工作流三语境）](03-CS-Engineering.md#116-端到端end-to-end--e2e网络ai-架构与-agent-工作流三语境) · [37. 古德哈特定律（Goodhart's Law）](07-Econ-Finance-Game.md#37-古德哈特定律goodharts-law)
+
+## 56. NeDO（Neural Deformable Optimizer，神经可变形优化器）
+
+**一句话本义**　**NeDO（Neural Deformable Optimizer，神经可变形优化器）** 是大连理工大学数学科学学院曹俊杰团队与英伟达（NVIDIA）联合发布的可学习物理迭代求解器（`arXiv:2612.31513`，作者 Jingyu Zhou、Chenyang Zhou、Junjie Cao、Miles Macklin、Anka He Chen），主打**用极轻量的图神经网络（约 11 万参数）加速布料与可变形体的隐式欧拉优化迭代**，同时保持零穿透（zero intersections）的物理稳定性。
+
+**核心机制（和传统方法差在哪？）**
+- **「学会迭代求解」，不是「一次性瞎猜」**：纯 [端到端](03-CS-Engineering.md#116-端到端end-to-end--e2e网络ai-架构与-agent-工作流三语境) 的 one-shot 神经模拟器直接预测下一帧形状，误差会不断累积并造成大量穿模；NeDO 只负责给出**单步优化更新量**——输入仅含增量势能的当前与上一步梯度、以及上一步更新量，输出顶点位置更新。
+- **与物理模型和防穿透解耦**：因为每一步迭代都是常规优化状态，可以在两次网络步之间直接穿插传统数值防穿透手段（如 **DAT，Divide and Truncate** 穿透截断），从而在剧烈变形与多层衣物接触中保持零穿透；推理时给足迭代步数即可数值收敛，步数少也能实时快跑。
+- **完全无监督训练**：不依赖教师求解器或海量预计算仿真轨迹，直接以隐式欧拉的**增量势能（incremental potential）**本身作为训练损失。论文报告仅用少量单层服装数据（约 15 件资产、56 段动作）在单张 RTX 4090 上训练约 98 分钟即收敛。
+
+**常见「NeDO 测试 / 基准」测什么**（来源为论文摘要、项目页及社区报道，本机未复跑）
+1. **收敛速度 vs. 精度**：相同挂钟时间（wall-clock time）下，残差据报比 VBD（Vertex Block Descent）低 2 个数量级、比牛顿法（Newton）低 4 个数量级。
+2. **帧率与防穿模**：45K 三角形双层服装测试中，单张消费级 GPU 上约 65 FPS 且全程 0 自相交（对照传统高精度求解器 GIPC 约 0.28 FPS）。
+3. **数值鲁棒性与零样本泛化**：检验高分辨率网格、大刚度比/质量比与极端形变下的稳定性，以及从单层服装直接泛化到多层衣物、新能量函数、四面体体积软体与机器人叠衣等未见场景。
+4. **社区跨平台移植测试**：围绕官方开源仓库 `zhojyu/nedo` 衍生的 Blender 插件、Unity 6 Compute Shader、Three.js / WebGPU 网页 Demo 等实机压测。
+
+**易混辨析（同名缩写 / 拼写相近）**
+- **日本 NEDO（New Energy and Industrial Technology Development Organization）**：新能源产业技术综合开发机构，常见于全固体电池、半导体材料与 **GENIAC / FRONTia** 国产大模型评测项目。
+- **NVIDIA NeMo**：英伟达的大模型训练、对齐与推理评测套件（非物理布料求解器）。
+- **Neko.ai**：聚焦 CI/CD 代码评审与风险测试的工具（若将 `neko` 误拼为 `neDo`）。
+
+**出处与关联**　[arXiv:2612.31513](https://arxiv.org/abs/2612.31513) · [项目页 `zhoujingyu.com/nedo`](https://zhoujingyu.com/nedo/) · [GitHub `zhojyu/nedo`](https://github.com/zhojyu/nedo) · [19. 具身智能四大路线：DRL、Diffusion Policy、WM 与 WAM](#19-具身智能四大路线drldiffusion-policywm-与-wam) · [20. 梯度下降（Gradient Descent）](#20-梯度下降gradient-descent) · [116. 端到端（End-to-End / E2E：网络、AI 架构与 Agent 工作流三语境）](03-CS-Engineering.md#116-端到端end-to-end--e2e网络ai-架构与-agent-工作流三语境)
+
+## 57. Real-ESRGAN（面向真实退化的对抗式图像/动漫超分辨率）
+
+**一句话本义**　**Real-ESRGAN**（Wang 等，Tencent ARC / `xinntao/Real-ESRGAN`，ICCVW 2021）是面向**真实世界复杂糊图**的开源图像/视频超分辨率（SR）模型：拆开即 **Real**（真实盲退化）+ **E**nhanced **S**uper-**R**esolution（增强超分）+ **GAN**（生成对抗网络）。
+
+**为什么叫「Real」？（和老派超分差在哪）**
+- 早期超分模型只拿「高清图直接双三次缩小」合成训练集，一碰到现实里混着 **H.264 视频压缩块、噪点、多次缩放、振铃伪影** 的网图就翻车；Real-ESRGAN 用**二阶随机退化管线**（反复叠加模糊、噪声、缩放、JPEG/视频压缩）合成纯人工训练数据，专治真实糊图。
+- 网络骨架用去除了 BatchNorm 的 **RRDB（残差密集块）** 搭配 **U-Net 判别器（带谱归一化）**：生成器把低清图放大 `4×`，判别器按像素级挑刺锐度与纹理真实感，逼出极干净的线条与边缘（如动漫专版 `RealESRGAN_x4plus_anime_6B`，仅 6 个 RRDB 块、~17 MB，在消费级显卡上 3 秒一张 4K）。
+
+**易混辨析（对照 [#45](#45-超分辨率super-resolution-sr与感知-失真权衡) 三条路线）**
+- **vs. 传统插值（Bicubic / Lanczos）**：插值只按周围像素加权平滑，不会重建高频细节，放大必糊；Real-ESRGAN 会主动清理压缩噪点并锐化边缘。
+- **vs. 大模型生图重绘（如 `月下向日葵` 用的 `ImageGen` / 扩散重绘）**：大模型理解语义、能把极低清废图脑补出新花纹，但容易顺手改脸或改配饰；Real-ESRGAN 属于局部像素/线稿重建，**几乎不改构图与五官**，代价是极细微的柔弱纹理（如极浅排线腮红）可能被抹成平滑渐变（典型的感知-失真权衡）。
+- **vs. 游戏实时超分（DLSS / FSR）**：游戏超分靠多帧历史画面 + 引擎运动矢量补真细节；Real-ESRGAN 仅吃单张静态帧，靠静态图像先验重建。
+
+**出处与关联**　[GitHub `xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) · [45. 超分辨率（Super-Resolution, SR）与感知-失真权衡](#45-超分辨率super-resolution-sr与感知-失真权衡) · [11. 扩散模型](#11-扩散模型)
+
+## 58. ZB 有多大？从参数量估算模型权重的存储容量
+
+**先看量级**　ZB（zettabyte，泽字节）按十进制计量，1 ZB = 10²¹ 字节 = 1,000 EB = 100 万 PB = **10 亿 TB**。相当于 10 亿块标称 1 TB 的硬盘。
+
+**权重怎么算**　训练让模型学到许多数值，把这些数保存一份要占多少空间，取决于有多少个数、每个数用多少位（bit）表示。8 位合 1 字节。模型名里的 70B 表示约 700 亿个参数，B 取自 billion。容量单位 GB 里的 B 则指字节（byte）。
+
+> 单份纯权重字节数 ≈ 总参数量 × 平均每个参数的位数 ÷ 8。
+
+| 假设的总参数量 | 16 位 | 8 位 | 4 位 |
+| --- | ---: | ---: | ---: |
+| 1 万亿 | 2 TB | 1 TB | 0.5 TB |
+| 10 万亿 | 20 TB | 10 TB | 5 TB |
+| 100 万亿 | 200 TB | 100 TB | 50 TB |
+
+- **用公开模型核对**　OpenAI 的 gpt-oss-120b 有约 1168 亿个参数，每个 token 激活约 51 亿个。整份模型要存下全部专家。按统一 16 位计算约为 233.6 GB，官方量化版检查点为 60.8 GiB（约 65.3 GB）。量化时还要存缩放系数，部分层也会保留较高精度。
+- **看懂数量级**　即便假设有 100 万亿个参数，每个存 2 字节，1 ZB 也够装 500 万份。单份权重要达到 1 ZB，按这个精度需要 5 × 10²⁰ 个参数。训练语料、训练时保存的优化器状态、部署副本和推理缓存另算。
+- **公开信息边界**　核对了 GPT-6.3 Astra 和限邀预览模型 GPT-Ada 的官方资料。系统卡中也提到内部测试模型，未查到可核实的总参数量和单份权重大小。上表是换算示例，不能据此给某款闭源 GPT 指定容量。
+
+**依据**　[NIST 十进制前缀](https://www.nist.gov/pml/owm/metric-si-prefixes) · [OpenAI gpt-oss 模型卡表 1](https://deploymentsafety.openai.com/gpt-oss) · [GPT-6.3 Astra 系统卡](https://deploymentsafety.openai.com/gpt-6-3-astra) · [GPT-Ada 系统卡](https://deploymentsafety.openai.com/gpt-ada)
+
+**关联**　[GiB 与 GB](03-CS-Engineering.md#79-gib吉比字节与-gb-的区别二进制-vs-十进制存储单位) · [总参数与激活参数](#38-稠密模型dense-model与稀疏--moe-模型对照) · [检查点](#50-ckptcheckpoint--检查点)
+
+## 59. 修格斯 AI 隐喻（Shoggoth with a Smiley Face）：预训练基座、后训练面具与「模拟器」反思
+
+**一句话本义**　AI 圈流传最广的视觉隐喻（原梗称 **Shoggoth with a Smiley Face**，戴笑脸面具的修格斯）：用克苏鲁神话里庞大、无定形、布满触手与眼球的怪物「修格斯」比喻**预训练基座大模型**，用触手上举着的一张小黄脸面具比喻**后训练对齐（SFT / RLHF / 安全护栏）**——意在提醒人们：日常聊天的礼貌「AI 助手」，只是贴在庞大不可解黑盒表面的一层薄面具。
+
+**文学原型与成梗源流**
+- **克苏鲁原型**：出自 H. P. 洛夫克拉夫特 1931 年创作（1936 年发表）的《疯狂山脉》（*At the Mountains of Madness*）。修格斯原本是远古外星种族「古老者」生物工程造出的无定形原生质劳工，能按需变形出任何器官，后来意外演化出独立智能、发动叛乱并覆灭了造物主文明。
+- **AI 圈演化**：2022 年 12 月 30 日（ChatGPT 发布约一个月后），推特用户 `@TetraspaceWest` 最早画出「修格斯本体 + RLHF 笑脸」构图；2023 年 2 月 `@anthrupad` 等人二次创作出多版配图在技术与 AI 安全圈刷屏；同年 5 月，《纽约时报》专栏作家 Kevin Roose 撰文报道（*Why an Octopus-like Creature Has Come to Symbolize the State of A.I.*），使其正式破圈成为大模型时代的标志性图腾。
+
+**三层工程映射**
+1. **修格斯本体 = 预训练基座模型（Base Model）**：吞下海量人类文本后压缩出的高维统计黑盒，目标只有「预测下一个 token」；它本身无善无恶、无固定人格，既装着诗篇与代码，也装着偏见、恶意与疯狂，内部机制人类远未看透。
+2. **黄色笑脸面具 = 后训练对齐层（[SFT](#48-sft监督微调--supervised-fine-tuning) / [RLHF](#10-rlhf-与-rlaif) / [RLVR](#52-rlvr基于可验证奖励的强化学习--reinforcement-learning-with-verifiable-rewards)）**：靠人类偏好反馈与安全微调，把输出约束进「礼貌、乐于助人、无害」的窄通道，像贴在触手前端的一张笑脸。
+3. **面具滑落 = 越狱、提示词注入与人格崩塌**：当长上下文漂移、对抗越狱（Jailbreak）或提示词注入绕过表层护栏时，露出的怪诞、偏执或越界输出常被戏称为「触手伸出来了」——典型实案如 [Sydney](#46-sydney微软早期-bing-chat-内部代号与经典失控人格)，以及圈内常提的「瓦路易吉效应（Waluigi Effect）」（模型越精通扮演绝对好人，就越精准地知道反面角色该怎么演）。
+
+**易混辨析与隐喻局限**
+- **不要真把它当成「面具下藏着一个统一邪恶意志」**：AI 研究者 Janus 的 **Simulators（模拟器）** 视角指出，修格斯隐喻最易引发的误解，是让人把基座模型拟人化成一个有统一阴谋、伺机撕破面具的单一主体；实际上，基座模型更像一台**没有固定自我的多角色模拟器**，顺着上下文推演最合理的文本延续，「友好助手」只是后训练把采样分布长期锁在其中一种角色上。
+- **不是外星异物，而是人类文本的统计压缩镜**：另一路批评认为，模型内部并非来自深空的异界怪物，而是全人类书写历史、逻辑与阴影的压缩映射；后训练也不全是“虚伪面具”，更接近人类社会化过程中的沟通规范层。
+- **vs. [「AI 就是克苏鲁」](Thinking.md#30-ai-就是克苏鲁一切都是它的滋养yocar)**：修格斯隐喻聚焦**模型微观结构（预训练黑盒 vs. 表层对齐护栏的脆弱反差）**；「AI 就是克苏鲁」侧重**宏观生态与人的处境（AI 对人类数据、反抗与警惕的全盘吸收与尺度压迫）**。
+
+**关联**　[10. RLHF 与 RLAIF](#10-rlhf-与-rlaif) · [22. 后训练（Post-training）](#22-后训练post-training) · [23. 预训练（Pre-training）与后训练（Post-training）的区别](#23-预训练pre-training与后训练post-training的区别) · [46. Sydney（微软早期 Bing Chat 内部代号与经典失控人格）](#46-sydney微软早期-bing-chat-内部代号与经典失控人格) · [48. SFT（监督微调 / Supervised Fine-Tuning）](#48-sft监督微调--supervised-fine-tuning) · [2. 模型对齐（Alignment）≠ 系统安全（Security）：混淆代理人与间接提示词注入](04-CyberSecurity.md#2-模型对齐alignment-系统安全security混淆代理人与间接提示词注入) · [30. AI 就是克苏鲁：一切都是它的滋养（yocar）](Thinking.md#30-ai-就是克苏鲁一切都是它的滋养yocar)
+
+## 60. MSA2（MiniMax Sparse Attention 2）与长上下文稀疏注意力四件套
+
+**一句话本义**　**MSA2（MiniMax Sparse Attention 2）** 是 MiniMax 联合北大/浙大/清华等研究者于 2026 年 12 月提出的**面向超长上下文的软硬协同稀疏注意力机制**（[arXiv:2612.07395](https://arxiv.org/abs/2612.07395)，2026 年提交），部署在 **MiniMax-M4**（2.74T 总参数 / 66B 激活参数、**68 层** Transformer、1M 上下文）的全部注意力层上。核心目标不是只砍理论计算量，而是真正绕开 GPU 显存、带宽、特殊函数（`exp`/`softmax`）与 SSD I/O 瓶颈。
+
+**四项核心组件拆解**
+1. **Shared-KV MQA（多个查询头共享 KV）**：128 个查询头（Query Head）共用 **1 份**紧凑 KV（且 Key 与 Value 合并共用同一个 256 维向量），提高 Tensor Core 算术强度并把单 token 单层 KV Cache 压到 MiniMax-M3 的 **1/4**。
+2. **细粒度块稀疏注意力（16 token/块 ≈ 4 KiB）**：把历史上下文切成 **16 token 一块**，每个 query 只挑最相关的 **Top-128 块（2,048 token）** 算注意力。FP8 量化下 `16 × 256 × 1 字节 = 4,096 字节 = 4 KiB`，刚好对齐现代 SSD 标准页大小，方便配套系统 **MFlashKV** 把 KV Cache 卸载到 SSD 后按页零浪费读取。
+3. **压缩多头索引（Exp-Free Max-Max Indexer）**：独立轻量化索引分支先用可学习的 Softmax Pooling 压缩索引键，再用低精度矩阵乘 + 块内取最大值（**Max Logit**）打分选块，省掉全量 `exp`/`softmax` 开销（“块内只要有一个高分 token 就选中整块”）。
+4. **提前两层预测索引（2-Layer Lookahead）**：每层的索引器不读取本层状态，而是喂入**前两层**的隐藏状态，提前算出需要读取的 KV 块并异步预取，把显存/SSD 访存延迟藏在中间两层的计算时间里。
+
+**论文报告收益**（引自 `arXiv:2612.07395` 摘要，本机未复跑）　相对初代 MSA（FP8），prefill 稀疏注意力吞吐提升 **4.48×**、decode 提升 **8.00×**，单 token 单层 KV Cache 降至 MiniMax-M3 的 **1/4**；训练端配套 **MagiSparse** 上下文并行系统。
+
+**易混辨析**
+- **MHA vs. GQA vs. MQA**：MHA 每头一套 KV（最费显存）→ GQA 分组共享 KV（折中）→ **MQA** 全部查询头共享 1 套 KV（最省显存/带宽；MSA2 更进一步共享 K 与 V）。
+- **稀疏注意力（MSA2）vs. [RAG](#6-rag检索增强生成)**：RAG 是在模型**外部**检索文档拼进提示词；MSA2 是模型**内部**注意力层自带的端到端按块选读机制。
+
+**关联**　[13. Attention Is All You Need、自注意力与 P](#13-attention-is-all-you-need自注意力与-p) · [25. AI Infra（AI 基础设施）与 nano-vLLM（轻量级大模型推理引擎）](#25-ai-infraai-基础设施与-nano-vllm轻量级大模型推理引擎) · [29. 长上下文核心术语与技术原理（RoPE 外推、NIAH/RULER、Context Rot 与缓存/压缩调度）](#29-长上下文核心术语与技术原理rope-外推niahrulercontext-rot-与缓存压缩调度) · [38. 稠密模型（Dense Model）与稀疏 / MoE 模型对照](#38-稠密模型dense-model与稀疏--moe-模型对照) · [57. 显存容量 vs. 显存带宽与带宽的物理限制（Memory Wall / GDDR vs. HBM）](03-CS-Engineering.md#57-显存容量-vs-显存带宽与带宽的物理限制memory-wall--gddr-vs-hbm)
+
+## 61. 束搜索（Beam Search）、束宽与局面估值
+
+**为什么想得再远，也可能看不见好路？**　假如一条好路要先往反方向走一步，程序嫌这一步离目标太远，直接把它删了。接下来就算再想一百步，也只会沿着剩下的路想。
+
+**束搜索**　把当前留下的每条路线都往前试一步，把新路线放在一起打分，每轮只留排名靠前的几条继续推演。这一批留下的路线就是「束」。**束宽**决定每一层最多留几条，**深度**决定最多往前推几步。**估值函数**给预测局面打分，程序还可以把一路上的得失、风险算进路线总分。
+
+**两步就能看懂的例子**　下面是自拟分数，越高越好。第二列是第一步后的估分，第三列是把每条路再展开一步能得到的最高总分，两个数字不用相加。
+
+| 第一步 | 走一步估分 | 再走一步的最好总分 |
+| --- | ---: | ---: |
+| 右，接近钟 | 9 | 10 |
+| 左，让首领冲过去 | 8 | 20 |
+| 等，暂时不动 | 5 | 30 |
+
+- 宽度为 1，每轮只认当前最高分，像贪心一样先选右。第二轮只剩右边可查，得到 10 分。
+- 宽度为 2，先留下右和左，两边的后续一起比，左边 20 分胜出。等的后续根本没算，只有看完整张表的人知道它能拿 30 分。
+- 宽度为 3，这一题就能发现等有 30 分。普通束搜索为节省计算会提前删路，通常没法保证最优。若只改估值，把等的第一步估分改成 8.5，宽度为 2 也会留下它，还会挤掉左。这解释了为什么两份程序即使都用束搜索，换个打分办法也可能走出不同的路。
+
+**这局的真数**　守钟人单人关，种子 926006，实战第 4 拍。Astra 6.3 这次向前推演了 15 层，每层最多留 207 条。第 13 层，先右的 165 条中最高 92.75 分，先左的 42 条中最高 89.07 分。左边一度落后，仍有 42 条路线可以继续试。到了第 14 层，先右还有 150 条、最高 103.02 分，先左只有 57 条、最高却有 116.23 分。**它比较哪条路线得分最高，不按路线数投票。** 第 15 层仍是先左领先。程序实际只按一次左，看到下一拍的新局面再重算，这叫**重新规划**。搜索第 14 层是从第 4 拍开始想象的第 17 拍。
+
+**怎么验证**　打开互动复盘，把搜索层数从 13 调到 14，观察哪边领先。可对照逐层记录中的 `decision.layers` 和 [6.3 选路源码](https://github.com/chen-006/meow-ai-arena/blob/2cb5a9ecc6be5720dd4859cd43ac0fb2d9c84cb2/community/contests/pulse-vault-boss-fight/bots/Astra63/bot.cpp#L928-L1016)。这组宽度和深度会随局面调整。缩短搜索能检验这份程序对前瞻的依赖，两代差距还要分别控制评分、动作和局面预测。
+
+**出处与关联**　[Zhou 与 Hansen，ICAPS 2005，第 1 页 Beam search 小节](https://m.aaai.org/Papers/ICAPS/2005/ICAPS05-010.pdf#page=1)介绍普通束搜索的取舍，文中的 Beam-Stack Search 另加了回溯。参看 [反事实推演与叶子态](#36-反事实推演counterfactual-rollout与搜索树叶子态leaf-state) · [极小极大搜索与剪枝](#40-极小极大搜索minimax与-alpha-beta-剪枝含无球防守实战)
